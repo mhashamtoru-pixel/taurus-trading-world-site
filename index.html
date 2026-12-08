@@ -12,23 +12,25 @@
     *{box-sizing:border-box}
     body{margin:0;background:linear-gradient(180deg,#fafbfc,#eff2f6);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
     button,input,textarea{font:inherit}
-    .shell{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
-    aside{background:var(--navy);color:#fff;padding:27px 20px;display:flex;flex-direction:column;gap:18px}
-    .brand{width:150px;height:auto;max-width:100%;align-self:center}
-    .brand-caption{margin-top:-7px;text-align:center;color:#b9c4d0;font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+    .shell{min-height:100vh;display:grid;grid-template-columns:256px minmax(0,1fr)}
+    aside{background:linear-gradient(165deg,#142238,#101a2a 72%);color:#fff;padding:24px 18px 19px;display:flex;flex-direction:column;gap:13px;border-right:1px solid #2b3b52;box-shadow:8px 0 28px #0b14230a}
+    .brand{width:146px;height:auto;max-width:100%;align-self:center;filter:drop-shadow(0 8px 16px #0003)}
+    .brand-caption{margin-top:-8px;text-align:center;color:#d3b66d;font-size:10px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
     .side-rule{height:1px;background:#34445a;border:0;width:100%;margin:3px 0}
-    .side-chip{align-self:flex-start;background:#f3ead7;color:#735b2c;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:700;letter-spacing:.12em}
-    .side-copy{margin:0;color:#b9c4d0;font-size:12px}
-    .side-bottom{margin-top:auto;color:#8291a3;font-size:11px}
+    .side-chip{align-self:flex-start;background:#f3ead7;color:#735b2c;border-radius:99px;padding:5px 9px;font-size:9px;font-weight:800;letter-spacing:.12em}
+    .side-copy{margin:0;color:#b9c4d0;font-size:11px;line-height:1.55}
+    .side-heading{font-size:9px;font-weight:800;letter-spacing:.18em;color:#8392a6;margin:0 0 3px;padding-left:9px;text-transform:uppercase}
+    .side-nav{display:grid;gap:4px;margin-top:1px}
+    .side-nav button{width:100%;text-align:left;border:1px solid transparent;background:transparent;color:#c4ced9;border-radius:8px;padding:10px 11px;font-size:12px;font-weight:650;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+    .side-nav button:hover{background:#1d3048;color:#fff;border-color:#34465f}
+    .side-nav button[aria-selected=true]{background:#f4ecd9;color:#17283f;border-color:#dec98f;box-shadow:inset 3px 0 #b18b43}
+    .side-nav button:focus-visible{outline:2px solid #e5c879;outline-offset:2px}
+    .side-bottom{margin-top:auto;color:#8291a3;font-size:9px;line-height:1.6;letter-spacing:.08em;border-top:1px solid #2c3c52;padding-top:13px}
     main{min-width:0;max-width:1220px;width:100%;margin:auto;padding:34px clamp(22px,5vw,76px) 42px}
     .eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#96763b;font-weight:700}
     h1{font-size:clamp(27px,3.4vw,38px);letter-spacing:-.04em;line-height:1.12;color:var(--navy);margin:8px 0}
     .lead{color:var(--muted);margin:0 0 16px;max-width:760px}
     .notice{font-size:11px;color:#738195;margin:0 0 20px}
-    .tabs{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;background:#fff;border:1px solid var(--line);padding:5px;border-radius:11px;box-shadow:0 2px 8px #16263a09;margin:22px 0 26px}
-    .tabs button{border:0;background:transparent;color:#536174;border-radius:8px;padding:9px 15px;font-size:13px;font-weight:650;cursor:pointer}
-    .tabs button:hover{background:#f1f4f7;color:var(--navy)}
-    .tabs button[aria-selected=true]{background:var(--navy);color:#fff;box-shadow:0 2px 5px #1422382e}
     .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 28px}
     .metric,.panel,.signal{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 12px #16263a08}
     .metric{padding:16px 18px}
@@ -66,8 +68,8 @@
     .empty{padding:15px;color:var(--muted);font-size:13px}
     .foot{border-top:1px solid var(--line);padding-top:16px;margin-top:30px;color:#738195;font-size:11px}
     [hidden]{display:none!important}
-    @media(max-width:820px){.shell{grid-template-columns:1fr}aside{display:none}main{padding-top:24px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.two-col,.signal-grid,.form-grid{grid-template-columns:1fr}.tabs button{padding:8px 11px}.panel{padding:16px}.metrics{gap:9px}.metric{padding:13px}.metric strong{font-size:21px}}
+    @media(max-width:820px){.shell{grid-template-columns:1fr}aside{padding:12px 18px 14px;gap:8px;border-right:0;border-bottom:1px solid #2b3b52;box-shadow:0 8px 24px #0b14230a}.brand{width:88px}.brand-caption{margin-top:-5px}.side-chip,.side-copy,.side-rule,.side-heading,.side-bottom{display:none}.side-nav{display:flex;gap:4px;overflow-x:auto;padding:3px 0 2px}.side-nav button{flex:0 0 auto;width:auto;padding:8px 12px}.side-nav button[aria-selected=true]{box-shadow:inset 0 -3px #b18b43}main{padding-top:24px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.two-col,.signal-grid,.form-grid{grid-template-columns:1fr}.panel{padding:16px}.metrics{gap:9px}.metric{padding:13px}.metric strong{font-size:21px}}
   </style>
 </head>
 <body>
@@ -78,6 +80,16 @@
       <hr class="side-rule">
       <span class="side-chip">PUBLIC EDUCATIONAL DEMO</span>
       <p class="side-copy">This hosted version cannot connect to the MT5 terminal on your computer. No account details or trades are accessed.</p>
+      <hr class="side-rule">
+      <p class="side-heading">Workspace</p>
+      <nav class="side-nav" aria-label="Workspace tabs" role="tablist">
+        <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-page="overview">Overview</button>
+        <button role="tab" id="tab-watchlist" aria-controls="panel-watchlist" aria-selected="false" data-page="watchlist">Watchlist</button>
+        <button role="tab" id="tab-signals" aria-controls="panel-signals" aria-selected="false" data-page="signals">Signals</button>
+        <button role="tab" id="tab-risk" aria-controls="panel-risk" aria-selected="false" data-page="risk">Risk planner</button>
+        <button role="tab" id="tab-journal" aria-controls="panel-journal" aria-selected="false" data-page="journal">Journal</button>
+        <button role="tab" id="tab-mt5" aria-controls="panel-mt5" aria-selected="false" data-page="mt5">MT5 charts</button>
+      </nav>
       <div class="side-bottom">TAURUS TRADING WORLD · PRACTICE WITH A PLAN</div>
     </aside>
     <main>
@@ -85,15 +97,6 @@
       <h1 id="page-title">Stay sharp. Trade your plan.</h1>
       <p class="lead" id="page-subtitle">A focused workspace for watching markets and reviewing your process.</p>
       <p class="notice">PUBLIC DEMO · Study examples only. This site does not provide trade recommendations.</p>
-
-      <nav class="tabs" aria-label="Workspace tabs" role="tablist">
-        <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-page="overview">Overview</button>
-        <button role="tab" id="tab-watchlist" aria-controls="panel-watchlist" aria-selected="false" data-page="watchlist">Watchlist</button>
-        <button role="tab" id="tab-signals" aria-controls="panel-signals" aria-selected="false" data-page="signals">Signals</button>
-        <button role="tab" id="tab-risk" aria-controls="panel-risk" aria-selected="false" data-page="risk">Risk</button>
-        <button role="tab" id="tab-journal" aria-controls="panel-journal" aria-selected="false" data-page="journal">Journal</button>
-        <button role="tab" id="tab-mt5" aria-controls="panel-mt5" aria-selected="false" data-page="mt5">MT5</button>
-      </nav>
 
       <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
         <div class="metrics">
