@@ -17,6 +17,7 @@
   let profile = null;
   let signals = [];
   let passwordRecovery = false;
+  let startingBalance = 1000;
 
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const setMessage = (text) => { authMessage.textContent = text || ''; };
@@ -81,6 +82,7 @@
     $('vip-signal-form').hidden = !data.is_admin;
     $('signout-button').hidden = false;
     if (!isVip) $('vip-locked').setAttribute('aria-live', 'polite');
+    if (isVip) await loadPerformanceSettings();
     await loadSignals();
   }
 
@@ -91,10 +93,27 @@
   async function loadSignals() {
     if (!profile || !(profile.is_admin || profile.vip_access)) return;
     signalsList.innerHTML = '<p class="empty">Loading shared signal posts…</p>';
-    const { data, error } = await client.from('vip_signals').select('id,title,symbol,timeframe,notes,outcome,created_at,vip_signal_files(id,object_path,file_name,content_type,size_bytes)').order('created_at', { ascending: false });
+    const { data, error } = await client.from('vip_signals').select('id,title,symbol,timeframe,notes,direction,entry_price,target_price,stop_loss,pip_size,usd_per_pip,outcome,created_at,vip_signal_files(id,object_path,file_name,content_type,size_bytes)').order('created_at', { ascending: false });
     if (error) { signalsList.innerHTML = `<p class="empty">Could not load signals: ${escapeHtml(error.message)}</p>`; return; }
     signals = data || [];
     await renderSignals();
+  }
+
+  const amountText = (value, digits = 2) => Number(value).toLocaleString(undefined, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  function calculateSignal(signal) {
+    const entry = Number(signal.entry_price), pipSize = Number(signal.pip_size);
+    if (!Number.isFinite(entry) || entry <= 0 || !Number.isFinite(pipSize) || pipSize <= 0 || signal.outcome === 'Pending') return null;
+    const isBuy = signal.direction === 'Buy';
+    let exit;
+    if (signal.outcome === 'Win') exit = Number(signal.target_price);
+    else if (signal.outcome === 'Loss') exit = Number(signal.stop_loss);
+    else if (signal.outcome === 'Breakeven') exit = entry;
+    else return null;
+    if (!Number.isFinite(exit) || exit <= 0) return null;
+    const pips = ((exit - entry) * (isBuy ? 1 : -1)) / pipSize;
+    const hasUsdPerPip = signal.usd_per_pip !== null && signal.usd_per_pip !== undefined && String(signal.usd_per_pip).trim() !== '';
+    const usdPerPip = hasUsdPerPip ? Number(signal.usd_per_pip) : NaN;
+    return { pips, usd: Number.isFinite(usdPerPip) && usdPerPip >= 0 ? pips * usdPerPip : null };
   }
 
   async function renderSignals() {
@@ -104,14 +123,30 @@
     $('vip-total').textContent = String(signals.length).padStart(2, '0');
     $('vip-reviewed').textContent = String(reviewed.length).padStart(2, '0');
     $('vip-win-rate').textContent = reviewed.length ? `${Math.round(reviewed.filter((s) => s.outcome === 'Win').length / reviewed.length * 100)}%` : '—';
+    const calculated = reviewed.map((s) => calculateSignal(s)).filter(Boolean);
+    const totalPips = calculated.reduce((sum, result) => sum + result.pips, 0);
+    const usdResults = calculated.filter((result) => result.usd !== null);
+    const totalUsd = usdResults.reduce((sum, result) => sum + result.usd, 0);
+    $('vip-start-balance').textContent = `${amountText(startingBalance)} USDT`;
+    $('vip-total-pips').textContent = calculated.length ? amountText(totalPips, 1) : '—';
+    $('vip-total-usd').textContent = usdResults.length ? `${totalUsd >= 0 ? '+' : ''}$${amountText(totalUsd)}` : '—';
+    $('vip-current-balance').textContent = usdResults.length ? `${amountText(startingBalance + totalUsd)} USDT` : `${amountText(startingBalance)} USDT`;
     const performance = $('vip-performance-list');
-    performance.innerHTML = signals.length ? '<table><thead><tr><th>Signal</th><th>Symbol</th><th>Status</th><th>Files</th></tr></thead><tbody>' + signals.map((s) => `<tr><td>${escapeHtml(s.title)}</td><td>${escapeHtml(s.symbol)}</td><td>${escapeHtml(s.outcome)}</td><td>${s.vip_signal_files?.length || 0}</td></tr>`).join('') + '</tbody></table>' : '<p class="empty">Signal results will appear here.</p>';
+    performance.innerHTML = signals.length ? '<table><thead><tr><th>Signal</th><th>Symbol / side</th><th>Entry · target · stop</th><th>Result</th><th>Net pips</th><th>Est. P/L USD</th></tr></thead><tbody>' + signals.map((s) => {
+      const result = calculateSignal(s);
+      const levels = [s.entry_price, s.target_price, s.stop_loss].map((v) => v == null ? '—' : escapeHtml(v)).join(' · ');
+      const pipsText = result ? `${result.pips >= 0 ? '+' : ''}${amountText(result.pips, 1)}` : s.outcome === 'Pending' ? 'Open' : 'Add execution details';
+      const usdText = result?.usd != null ? `${result.usd >= 0 ? '+' : ''}$${amountText(result.usd)}` : '—';
+      return `<tr><td>${escapeHtml(s.title)}</td><td>${escapeHtml(s.symbol)} · ${escapeHtml(s.direction || 'Buy')}</td><td>${levels}</td><td>${escapeHtml(s.outcome)}</td><td>${pipsText}</td><td>${usdText}</td></tr>`;
+    }).join('') + '</tbody></table>' : '<p class="empty">Signal results will appear here.</p>';
     for (const signal of signals) {
       const card = document.createElement('article'); card.className = 'upload-card';
       const title = document.createElement('h3'); title.textContent = signal.title;
-      const meta = document.createElement('p'); meta.className = 'upload-meta'; meta.textContent = [signal.symbol, signal.timeframe, signal.outcome, new Date(signal.created_at).toLocaleString()].filter(Boolean).join(' · ');
+      const result = calculateSignal(signal);
+      const meta = document.createElement('p'); meta.className = 'upload-meta'; meta.textContent = [signal.symbol, signal.direction || 'Buy', signal.timeframe, signal.outcome, new Date(signal.created_at).toLocaleString()].filter(Boolean).join(' · ');
       const notes = document.createElement('p'); notes.className = 'muted'; notes.textContent = signal.notes || 'No notes added.';
-      card.append(title, meta, notes);
+      const levels = document.createElement('p'); levels.className = 'muted'; levels.textContent = `Entry ${signal.entry_price ?? '—'} · Target ${signal.target_price ?? '—'} · Stop ${signal.stop_loss ?? '—'}${result ? ` · ${result.pips >= 0 ? '+' : ''}${amountText(result.pips, 1)} pips${result.usd != null ? ` · ${result.usd >= 0 ? '+' : ''}$${amountText(result.usd)}` : ''}` : ''}`;
+      card.append(title, meta, levels, notes);
       const fileWrap = document.createElement('div'); fileWrap.className = 'upload-files';
       for (const file of signal.vip_signal_files || []) {
         const { data, error } = await client.storage.from(BUCKET).createSignedUrl(file.object_path, 600);
@@ -123,7 +158,7 @@
       if (profile?.is_admin) {
         const actions = document.createElement('div'); actions.className = 'upload-actions';
         const status = document.createElement('select'); status.className = 'vip-status'; status.setAttribute('aria-label', `Review status for ${signal.title}`);
-        for (const value of ['Pending','Win','Loss','Breakeven']) { const option = document.createElement('option'); option.value = value; option.textContent = value; option.selected = value === signal.outcome; status.append(option); }
+        for (const [value, label] of [['Pending','Pending'],['Win','Win · target reached'],['Loss','Loss · stop reached'],['Breakeven','Breakeven']]) { const option = document.createElement('option'); option.value = value; option.textContent = label; option.selected = value === signal.outcome; status.append(option); }
         status.addEventListener('change', async () => { status.disabled = true; const { error } = await client.from('vip_signals').update({ outcome: status.value }).eq('id', signal.id); if (error) alert(`Could not update result: ${error.message}`); await loadSignals(); });
         const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'secondary'; remove.textContent = 'Remove post';
         remove.addEventListener('click', async () => { if (!confirm('Remove this signal and its attached files?')) return; const paths = (signal.vip_signal_files || []).map((f) => f.object_path); if (paths.length) { const { error: storageError } = await client.storage.from(BUCKET).remove(paths); if (storageError) { alert(`Could not remove attached files: ${storageError.message}`); return; } } const { error } = await client.from('vip_signals').delete().eq('id', signal.id); if (error) alert(`Could not remove signal: ${error.message}`); await loadSignals(); });
@@ -142,7 +177,12 @@
     const button = signalForm.querySelector('button[type=submit]'); button.disabled = true; button.textContent = 'Uploading…';
     let signalId = null; const uploaded = [];
     try {
-      const { data: created, error } = await client.from('vip_signals').insert({ title: $('vip-title').value.trim(), symbol: $('vip-symbol').value.trim().toUpperCase(), timeframe: $('vip-timeframe').value.trim(), outcome: $('vip-outcome').value, notes: $('vip-notes').value.trim(), created_by: currentUser.id }).select('id').single();
+      const entry = Number($('vip-entry').value), target = Number($('vip-target').value), stop = Number($('vip-stop').value), pipSize = Number($('vip-pip-size').value), usdPerPip = Number($('vip-usd-per-pip').value);
+      const direction = $('vip-direction').value;
+      const targetDistance = (target - entry) * (direction === 'Buy' ? 1 : -1);
+      const stopDistance = (stop - entry) * (direction === 'Buy' ? 1 : -1);
+      if ([entry,target,stop,pipSize,usdPerPip].some((v) => !Number.isFinite(v) || v <= 0) || targetDistance <= 0 || stopDistance >= 0) throw new Error('Check the entry, target, stop, pip size, and USD per pip. Target must be beyond entry in the selected direction, and stop must be on the risk side.');
+      const { data: created, error } = await client.from('vip_signals').insert({ title: $('vip-title').value.trim(), symbol: $('vip-symbol').value.trim().toUpperCase(), timeframe: $('vip-timeframe').value.trim(), direction, entry_price: entry, target_price: target, stop_loss: stop, pip_size: pipSize, usd_per_pip: usdPerPip, outcome: $('vip-outcome').value, notes: $('vip-notes').value.trim(), created_by: currentUser.id }).select('id').single();
       if (error) throw error;
       signalId = created.id;
       for (const file of chosen) {
@@ -162,6 +202,7 @@
 
   async function loadAdminUsers() {
     if (!profile?.is_admin) return;
+    await loadPerformanceSettings();
     const host = $('admin-user-list'); host.innerHTML = '<p class="empty">Loading members…</p>';
     const { data, error } = await client.from('profiles').select('user_id,email,is_admin,vip_access,created_at').order('created_at', { ascending: true });
     if (error) { host.innerHTML = `<p class="empty">Could not load members: ${escapeHtml(error.message)}</p>`; return; }
@@ -178,6 +219,29 @@
     }
     table.append(body); host.replaceChildren(table);
   }
+
+  async function loadPerformanceSettings() {
+    const { data, error } = await client.from('vip_performance_settings').select('starting_balance_usdt').eq('id', true).single();
+    const message = $('performance-settings-message');
+    if (error) { if (message) message.textContent = `Performance settings are not available yet. Apply supabase/migrations/20261208_signal_performance.sql. (${error.message})`; return; }
+    startingBalance = Number(data.starting_balance_usdt);
+    $('vip-start-balance').textContent = `${amountText(startingBalance)} USDT`;
+    $('vip-current-balance').textContent = `${amountText(startingBalance)} USDT`;
+    if (profile?.is_admin && $('starting-balance-usdt')) $('starting-balance-usdt').value = String(startingBalance);
+  }
+
+  $('performance-settings-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!profile?.is_admin) return;
+    const value = Number($('starting-balance-usdt').value);
+    const message = $('performance-settings-message');
+    if (!Number.isFinite(value) || value < 0) { message.textContent = 'Enter a balance of zero or more.'; return; }
+    const { error } = await client.from('vip_performance_settings').update({ starting_balance_usdt: value }).eq('id', true);
+    if (error) { message.textContent = `Could not save: ${error.message}`; return; }
+    startingBalance = value;
+    await renderSignals();
+    message.textContent = 'Starting balance saved.';
+  });
 
   async function syncSession(session) {
     if (!session?.user) { showAuth(); return; }

@@ -81,7 +81,7 @@
     .secondary{background:#fff;color:#59687b;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-weight:650;cursor:pointer}
     .file-hint{font-size:11px;color:var(--muted);margin:5px 0 0}
     .vip-status{width:auto;max-width:160px;border:1px solid var(--line);border-radius:7px;background:#fff;padding:7px 9px;color:var(--ink)}
-    .vip-performance-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .vip-performance-metrics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
     .pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 8px;color:#526176;font-size:10px;font-weight:700;letter-spacing:.05em;margin-top:12px}
     .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     .field{display:grid;gap:6px;color:#425167;font-size:12px;font-weight:650}
@@ -140,6 +140,7 @@
         <button role="tab" id="tab-vip" aria-controls="panel-vip" aria-selected="false" data-page="vip">VIP</button>
         <button role="tab" id="tab-risk" aria-controls="panel-risk" aria-selected="false" data-page="risk">Risk planner</button>
         <button role="tab" id="tab-journal" aria-controls="panel-journal" aria-selected="false" data-page="journal">Journal</button>
+        <button role="tab" id="tab-news" aria-controls="panel-news" aria-selected="false" data-page="news">News</button>
         <button role="tab" id="tab-charts" aria-controls="panel-charts" aria-selected="false" data-page="charts">Live charts</button>
       </nav>
       <div class="side-bottom">TAURUS TRADING WORLD · PRACTICE WITH A PLAN</div>
@@ -207,26 +208,43 @@
                 <label class="field">Signal title<input id="vip-title" maxlength="100" placeholder="e.g. Gold chart review" required></label>
                 <label class="field">Market / symbol<input id="vip-symbol" maxlength="24" placeholder="e.g. XAU/USD" required></label>
                 <label class="field">Timeframe<input id="vip-timeframe" maxlength="24" placeholder="e.g. 1H or Daily"></label>
+                <label class="field">Direction<select id="vip-direction"><option value="Buy">Buy / Long</option><option value="Sell">Sell / Short</option></select></label>
+                <label class="field">Entry price<input id="vip-entry" type="number" min="0.00000001" step="any" placeholder="e.g. 1.08500" required></label>
+                <label class="field">Target price<input id="vip-target" type="number" min="0.00000001" step="any" placeholder="Take-profit price" required></label>
+                <label class="field">Stop-loss price<input id="vip-stop" type="number" min="0.00000001" step="any" placeholder="Stop-loss price" required></label>
+                <label class="field">Pip / point size<input id="vip-pip-size" type="number" min="0.00000001" step="any" placeholder="e.g. 0.0001 or 0.01" required></label>
+                <label class="field">USD per pip at this position size<input id="vip-usd-per-pip" type="number" min="0.00000001" step="any" placeholder="e.g. 1.00" required></label>
                 <label class="field">Review status<select id="vip-outcome"><option value="Pending">Pending</option><option value="Win">Win</option><option value="Loss">Loss</option><option value="Breakeven">Breakeven</option></select></label>
               </div>
+              <p class="file-hint">Set pip / point size and USD-per-pip for this instrument and position. These vary by market and size; results are estimates and exclude fees and slippage.</p>
               <label class="field" style="margin-top:14px">Signal notes<textarea id="vip-notes" maxlength="1200" placeholder="Write your educational context and invalidation notes."></textarea></label>
               <label class="field" style="margin-top:14px">Attach pictures or documents<input id="vip-files" type="file" accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,text/plain,.doc,.docx" multiple><span class="file-hint">Up to 5 files per post, 10 MB each. Images and PDFs can be previewed.</span></label>
               <button class="primary" style="margin-top:13px" type="submit">Publish signal for VIP members</button>
             </form>
-            <div id="vip-signal-list" class="upload-list" aria-live="polite"><p class="empty">No signal posts in this session yet.</p></div>
+            <div id="vip-signal-list" class="upload-list" aria-live="polite"><p class="empty">No VIP signals have been posted yet.</p></div>
           </div>
           <div id="vip-panel-performance" role="tabpanel" aria-labelledby="vip-tab-performance" hidden>
             <h2 class="section-title">Signal performance</h2>
-            <p class="muted">A summary of the outcomes entered by the admin. It is not a verified trading record.</p>
+            <p class="muted">Illustrative tracker starting at 1,000 USDT. Admins mark a signal as Win (target), Loss (stop), or Breakeven to record the result. Pips use each signal’s own pip / point size. The estimated USDT balance adds USD P/L 1:1; actual conversion, fees, and slippage are excluded. This is not a wallet balance.</p>
           <div class="metrics vip-performance-metrics">
-              <div class="metric"><small>Posts</small><strong id="vip-total">00</strong></div>
+              <div class="metric"><small>Starting balance</small><strong id="vip-start-balance">1,000 USDT</strong></div>
+              <div class="metric"><small>Signals</small><strong id="vip-total">00</strong></div>
               <div class="metric"><small>Reviewed</small><strong id="vip-reviewed">00</strong></div>
               <div class="metric"><small>Wins / reviewed</small><strong id="vip-win-rate">—</strong></div>
+              <div class="metric"><small>Total realized pips*</small><strong id="vip-total-pips">—</strong></div>
+              <div class="metric"><small>Estimated P/L</small><strong id="vip-total-usd">—</strong></div>
+              <div class="metric"><small>Estimated balance</small><strong id="vip-current-balance">1,000 USDT</strong></div>
             </div>
+            <p class="file-hint">*Pips use different market-specific point sizes, so compare them within the same instrument.</p>
             <div id="vip-performance-list" class="table-wrap"><p class="empty">Signal results will appear here.</p></div>
           </div>
           <div id="vip-panel-admin" role="tabpanel" aria-labelledby="vip-tab-admin" hidden>
             <h2 class="section-title">Member access</h2><p class="muted">Grant or remove VIP access. Only an admin can change this setting.</p>
+            <form id="performance-settings-form" class="form-grid" style="margin-top:14px">
+              <label class="field">Starting balance (USDT)<input id="starting-balance-usdt" type="number" min="0" step="0.01" value="1000" required></label>
+              <div style="align-self:end"><button class="primary" type="submit">Save starting balance</button></div>
+            </form>
+            <p id="performance-settings-message" class="file-hint" aria-live="polite"></p>
             <div id="admin-user-list" class="table-wrap"><p class="empty">Loading member list…</p></div>
           </div>
           </div>
@@ -257,6 +275,17 @@
         </div>
       </section>
 
+      <section id="panel-news" role="tabpanel" aria-labelledby="tab-news" hidden>
+        <div class="panel"><h2>Forex Factory news &amp; calendar</h2>
+          <p class="muted">Open Forex Factory’s live economic calendar or curated news directly from its source. The site updates its own schedule and lets you set time-zone and event filters.</p>
+          <p class="vip-note"><strong>Source note:</strong> Forex Factory’s calendar content is copyrighted and its notices prohibit copying or redistributing it. This page links to their live pages instead of copying or storing their event data.</p>
+          <div class="auth-actions">
+            <a class="primary" href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Open live Forex Factory calendar ↗</a>
+            <a class="secondary" href="https://www.forexfactory.com/news" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Open Forex Factory news ↗</a>
+          </div>
+        </div>
+      </section>
+
       <section id="panel-charts" role="tabpanel" aria-labelledby="tab-charts" hidden>
         <div class="panel"><h2>Live market charts</h2><p class="muted">Interactive chart and selected-symbol stats are supplied by TradingView. Chart refresh follows the provider feed.</p>
           <div class="chart-controls"><label for="chart-symbol">Choose market</label><select id="chart-symbol"><option value="OANDA:XAUUSD">Gold · XAU/USD</option><option value="FX:EURUSD">EUR/USD</option><option value="BINANCE:BTCUSDT">Bitcoin · BTC/USDT</option><option value="SP:SPX">S&amp;P 500</option></select><span class="feed-badge"><span class="feed-dot"></span> PROVIDER FEED</span></div>
@@ -271,7 +300,7 @@
   </div>
   <script>
     (()=>{
-      const titles={overview:["Stay sharp. Trade your plan.","A focused workspace for watching markets and reviewing your process."],watchlist:["Your market radar.","Keep the instruments you follow and your observations in one place."],vip:["Your VIP signal desk.","Shared educational signals, private attachments, and performance reviews."],risk:["Know the numbers before the idea.","Explore hypothetical position sizing with sample inputs."],journal:["Build a better review habit.","Capture what you observed and reflect on your process."],charts:["Read the market in context.","Live charts and instrument statistics from the selected provider feed."]};
+      const titles={overview:["Stay sharp. Trade your plan.","A focused workspace for watching markets and reviewing your process."],watchlist:["Your market radar.","Keep the instruments you follow and your observations in one place."],vip:["Your VIP signal desk.","Shared educational signals, private attachments, and performance reviews."],risk:["Know the numbers before the idea.","Explore hypothetical position sizing with sample inputs."],journal:["Build a better review habit.","Capture what you observed and reflect on your process."],news:["Keep up with market events.","Read the live Forex Factory calendar and news from the original source."],charts:["Read the market in context.","Live charts and instrument statistics from the selected provider feed."]};
       let chartLoaded=false;
       const tabs=[...document.querySelectorAll('.side-nav [role=tab]')];
       function show(page){tabs.forEach(t=>{const active=t.dataset.page===page;t.setAttribute('aria-selected',String(active));document.getElementById(t.getAttribute('aria-controls')).hidden=!active});document.getElementById('page-title').textContent=titles[page][0];document.getElementById('page-subtitle').textContent=titles[page][1];if(page==='charts')requestAnimationFrame(()=>{if(!chartLoaded)loadChart();else window.dispatchEvent(new Event('resize'))})}

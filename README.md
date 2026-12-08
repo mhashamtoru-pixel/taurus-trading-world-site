@@ -9,6 +9,8 @@ This folder contains the public static site published with GitHub Pages. Member 
 - The risk calculator is hypothetical.
 - Journal notes are stored in the visitor's browser only.
 - Journals and checklist state stay in the visitor's browser. Supabase stores account profiles and VIP posts/files.
+- VIP performance shows estimated pips and USD P/L from each signal's entry, target, stop, and admin-recorded outcome. Its starting balance is 1,000 USDT; it is an illustrative tracker, not an account balance.
+- The News tab opens Forex Factory's live calendar and news pages at their source. It does not copy or store Forex Factory's calendar data.
 
 The widgets load from TradingView, so visitors need an internet connection and the provider must be reachable for quote and chart updates.
 
