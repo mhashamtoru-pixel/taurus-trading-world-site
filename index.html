@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142238">
+  <meta name="description" content="TAURUS TRADING WORLD — a public educational market desk and trading journal demo.">
+  <title>TAURUS TRADING WORLD</title>
+  <link rel="icon" href="assets/taurus-trading-world-logo.png" type="image/png">
+  <style>
+    :root{--navy:#142238;--navy2:#203650;--gold:#b18b43;--gold2:#e5c879;--ink:#1b293b;--muted:#68778a;--line:#dce2e9;--paper:#fff;--bg:#f3f5f8;--teal:#347b73}
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#fafbfc,#eff2f6);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input,textarea{font:inherit}
+    .shell{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+    aside{background:var(--navy);color:#fff;padding:27px 20px;display:flex;flex-direction:column;gap:18px}
+    .brand{width:150px;height:auto;max-width:100%;align-self:center}
+    .brand-caption{margin-top:-7px;text-align:center;color:#b9c4d0;font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+    .side-rule{height:1px;background:#34445a;border:0;width:100%;margin:3px 0}
+    .side-chip{align-self:flex-start;background:#f3ead7;color:#735b2c;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:700;letter-spacing:.12em}
+    .side-copy{margin:0;color:#b9c4d0;font-size:12px}
+    .side-bottom{margin-top:auto;color:#8291a3;font-size:11px}
+    main{min-width:0;max-width:1220px;width:100%;margin:auto;padding:34px clamp(22px,5vw,76px) 42px}
+    .eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#96763b;font-weight:700}
+    h1{font-size:clamp(27px,3.4vw,38px);letter-spacing:-.04em;line-height:1.12;color:var(--navy);margin:8px 0}
+    .lead{color:var(--muted);margin:0 0 16px;max-width:760px}
+    .notice{font-size:11px;color:#738195;margin:0 0 20px}
+    .tabs{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;background:#fff;border:1px solid var(--line);padding:5px;border-radius:11px;box-shadow:0 2px 8px #16263a09;margin:22px 0 26px}
+    .tabs button{border:0;background:transparent;color:#536174;border-radius:8px;padding:9px 15px;font-size:13px;font-weight:650;cursor:pointer}
+    .tabs button:hover{background:#f1f4f7;color:var(--navy)}
+    .tabs button[aria-selected=true]{background:var(--navy);color:#fff;box-shadow:0 2px 5px #1422382e}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 28px}
+    .metric,.panel,.signal{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 12px #16263a08}
+    .metric{padding:16px 18px}
+    .metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+    .metric strong{font-size:24px;letter-spacing:-.03em;color:var(--navy)}
+    .panel{padding:20px;margin:16px 0}
+    .panel h2,.section-title{font-size:16px;color:var(--navy);margin:0 0 5px}
+    .muted{color:var(--muted);font-size:12px}
+    .table-wrap{overflow-x:auto;margin-top:15px}
+    table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+    th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #e7ebef;white-space:nowrap}
+    th{background:#f7f8fa;color:#637186;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+    td:last-child{color:#69788b}
+    .feed-badge{display:inline-flex;align-items:center;gap:7px;color:#8a6a2f;background:#f6efdf;padding:6px 10px;border-radius:99px;font-size:11px;font-weight:700}
+    .feed-dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+    .chart{height:165px;width:100%;display:block;margin-top:14px}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+    .checklist{display:grid;gap:12px;margin-top:12px;color:#405066;font-size:13px}
+    .checklist label{display:flex;gap:9px;align-items:center}
+    input[type=checkbox]{accent-color:var(--gold)}
+    .signal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}
+    .signal{border-top:3px solid var(--gold);padding:18px}
+    .signal .label{color:#8b6d31;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .signal h3{font-size:18px;color:var(--navy);margin:8px 0 4px}
+    .pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 8px;color:#526176;font-size:10px;font-weight:700;letter-spacing:.05em;margin-top:12px}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .field{display:grid;gap:6px;color:#425167;font-size:12px;font-weight:650}
+    input,textarea{width:100%;border:1px solid #d4dce5;border-radius:8px;background:#fff;color:var(--ink);padding:10px 11px;outline:none}
+    input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b18b4320}
+    textarea{min-height:100px;resize:vertical}
+    .primary{background:var(--navy);color:white;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
+    .primary:hover{background:var(--navy2)}
+    .calc-result{background:#f6f8fa;border:1px solid var(--line);padding:16px;border-radius:10px;margin-top:15px;color:#435268}
+    .calc-result strong{color:var(--navy);font-size:22px;display:block}
+    .empty{padding:15px;color:var(--muted);font-size:13px}
+    .foot{border-top:1px solid var(--line);padding-top:16px;margin-top:30px;color:#738195;font-size:11px}
+    [hidden]{display:none!important}
+    @media(max-width:820px){.shell{grid-template-columns:1fr}aside{display:none}main{padding-top:24px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.two-col,.signal-grid,.form-grid{grid-template-columns:1fr}.tabs button{padding:8px 11px}.panel{padding:16px}.metrics{gap:9px}.metric{padding:13px}.metric strong{font-size:21px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside aria-label="Brand and information">
+      <img class="brand" src="assets/taurus-trading-world-logo.png" alt="Taurus Trading World logo">
+      <div class="brand-caption">Your market desk</div>
+      <hr class="side-rule">
+      <span class="side-chip">PUBLIC EDUCATIONAL DEMO</span>
+      <p class="side-copy">This hosted version cannot connect to the MT5 terminal on your computer. No account details or trades are accessed.</p>
+      <div class="side-bottom">TAURUS TRADING WORLD · PRACTICE WITH A PLAN</div>
+    </aside>
+    <main>
+      <div class="eyebrow">TAURUS / MARKET DESK</div>
+      <h1 id="page-title">Stay sharp. Trade your plan.</h1>
+      <p class="lead" id="page-subtitle">A focused workspace for watching markets and reviewing your process.</p>
+      <p class="notice">PUBLIC DEMO · Study examples only. This site does not provide trade recommendations.</p>
+
+      <nav class="tabs" aria-label="Workspace tabs" role="tablist">
+        <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-page="overview">Overview</button>
+        <button role="tab" id="tab-watchlist" aria-controls="panel-watchlist" aria-selected="false" data-page="watchlist">Watchlist</button>
+        <button role="tab" id="tab-signals" aria-controls="panel-signals" aria-selected="false" data-page="signals">Signals</button>
+        <button role="tab" id="tab-risk" aria-controls="panel-risk" aria-selected="false" data-page="risk">Risk</button>
+        <button role="tab" id="tab-journal" aria-controls="panel-journal" aria-selected="false" data-page="journal">Journal</button>
+        <button role="tab" id="tab-mt5" aria-controls="panel-mt5" aria-selected="false" data-page="mt5">MT5</button>
+      </nav>
+
+      <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="metrics">
+          <div class="metric"><small>Markets on radar</small><strong>04</strong></div>
+          <div class="metric"><small>Journal entries</small><strong id="journal-count">00</strong></div>
+          <div class="metric"><small>Risk planner</small><strong>Ready</strong></div>
+          <div class="metric"><small>Live alerts</small><strong>OFF</strong></div>
+        </div>
+        <div class="panel">
+          <h2>Market pulse <span class="muted">· MT5 available in the local app only</span></h2>
+          <p class="muted">A public website cannot read the publisher’s local MT5 terminal. This page shows no invented prices.</p>
+          <div class="table-wrap"><table aria-label="Market pulse"><thead><tr><th>Market</th><th>MT5 symbol</th><th>Hosted quote</th><th>Source</th></tr></thead><tbody>
+            <tr><td>Gold · XAU/USD</td><td>XAUUSD</td><td>Not connected</td><td>Local MT5 only</td></tr>
+            <tr><td>EUR/USD</td><td>EURUSD</td><td>Not connected</td><td>Local MT5 only</td></tr>
+            <tr><td>Bitcoin · BTC/USD</td><td>BTCUSD</td><td>Not connected</td><td>Local MT5 only</td></tr>
+            <tr><td>S&amp;P 500 · US500</td><td>US500</td><td>Not connected</td><td>Local MT5 only</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="two-col">
+          <div class="panel"><h2>Session checklist</h2><p class="muted">Keep the routine simple and repeatable.</p><div class="checklist">
+            <label><input type="checkbox"> Check the calendar</label><label><input type="checkbox"> Mark key levels</label><label><input type="checkbox"> Set a max risk limit</label><label><input type="checkbox"> Write a post-session note</label>
+          </div></div>
+          <div class="panel"><h2>Sample price path <span class="muted">· fictional illustration</span></h2>
+            <svg class="chart" viewBox="0 0 600 165" preserveAspectRatio="none" role="img" aria-label="Fictional sample price path">
+              <path d="M0 140H600M0 95H600M0 50H600" stroke="#e4e9ee" fill="none"/>
+              <path d="M0 125 L55 116 L110 129 L165 89 L220 100 L275 70 L330 86 L385 54 L440 68 L495 38 L550 53 L600 30 L600 165 L0 165Z" fill="#b18b4318"/>
+              <path d="M0 125 L55 116 L110 129 L165 89 L220 100 L275 70 L330 86 L385 54 L440 68 L495 38 L550 53 L600 30" stroke="#b18b43" stroke-width="3" fill="none"/>
+            </svg><p class="muted">Illustration only; not current market data.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-watchlist" role="tabpanel" aria-labelledby="tab-watchlist" hidden>
+        <div class="panel"><h2>Your market radar</h2><p class="muted">A shortlist of instruments to research. Quotes are not provided by this public demo.</p>
+          <div class="table-wrap"><table><thead><tr><th>Market</th><th>MT5 symbol candidates</th><th>Note</th></tr></thead><tbody>
+            <tr><td>Gold · XAU/USD</td><td>XAUUSD, GOLD</td><td>Check broker symbol details</td></tr><tr><td>EUR/USD</td><td>EURUSD</td><td>Check broker symbol details</td></tr><tr><td>Bitcoin · BTC/USD</td><td>BTCUSD</td><td>Check broker symbol details</td></tr><tr><td>S&amp;P 500 · US500</td><td>US500, SPX500</td><td>Check broker symbol details</td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+
+      <section id="panel-signals" role="tabpanel" aria-labelledby="tab-signals" hidden>
+        <div class="panel"><h2>Setup research board</h2><p class="muted">Educational prompts using fictional examples. They are not verified live signals or instructions to buy or sell.</p>
+          <div class="signal-grid">
+            <article class="signal"><span class="label">XAU/USD · PATTERN STUDY</span><h3>Range retest</h3><p class="muted">Study how price behaves near a prior range edge.</p><span class="pill">STUDY ONLY</span></article>
+            <article class="signal"><span class="label">EUR/USD · PATTERN STUDY</span><h3>Higher-low sequence</h3><p class="muted">Compare successive swing lows on a chart.</p><span class="pill">STUDY ONLY</span></article>
+            <article class="signal"><span class="label">BTC/USD · PATTERN STUDY</span><h3>Volatility expansion</h3><p class="muted">Notice whether candle ranges expand after consolidation.</p><span class="pill">STUDY ONLY</span></article>
+            <article class="signal"><span class="label">US500 · PATTERN STUDY</span><h3>Gap context</h3><p class="muted">Compare a new session open with the prior close.</p><span class="pill">STUDY ONLY</span></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-risk" role="tabpanel" aria-labelledby="tab-risk" hidden>
+        <div class="panel"><h2>Hypothetical risk planner</h2><p class="muted">A basic learning calculator, not a recommendation. Example inputs stay in this browser.</p>
+          <div class="form-grid">
+            <label class="field">Example balance<input id="balance" type="number" min="0" step="100" value="10000"></label>
+            <label class="field">Risk per idea (%)<input id="risk-percent" type="number" min="0" max="100" step="0.1" value="0.5"></label>
+            <label class="field">Example entry<input id="entry" type="number" min="0" step="0.01" value="2340"></label>
+            <label class="field">Example stop<input id="stop" type="number" min="0" step="0.01" value="2328"></label>
+          </div>
+          <div class="calc-result"><span>Illustrative risk amount</span><strong id="risk-amount">50.00</strong><span id="units-result" class="muted">Simple estimate: 4.17 units before contract rules, fees, and conversion.</span></div>
+        </div>
+      </section>
+
+      <section id="panel-journal" role="tabpanel" aria-labelledby="tab-journal" hidden>
+        <div class="panel"><h2>Trade journal</h2><p class="muted">Entries are saved only in this browser on this device. They are not sent to the site.</p>
+          <form id="journal-form">
+            <div class="form-grid"><label class="field">Date<input id="journal-date" type="date" required></label><label class="field">Symbol<input id="journal-symbol" placeholder="XAUUSD" required></label></div>
+            <label class="field" style="margin-top:14px">Setup / observation<input id="journal-setup" placeholder="e.g. prior range level"></label>
+            <label class="field" style="margin-top:14px">Review note<textarea id="journal-note" placeholder="Record what you observed."></textarea></label>
+            <button class="primary" style="margin-top:13px" type="submit">Save note on this device</button>
+          </form>
+          <div id="journal-list" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="panel-mt5" role="tabpanel" aria-labelledby="tab-mt5" hidden>
+        <div class="panel"><h2>MT5 connection</h2><span class="feed-badge"><span class="feed-dot"></span> LOCAL DESKTOP ONLY</span>
+          <p>Live prices and charts require MetaTrader 5 running on the same Windows computer as the Python app. A static public website cannot access that terminal.</p>
+          <p class="muted">The public demo does not read account details, positions, or orders, and cannot send trades. Use the local desktop app for its MT5 charts.</p>
+        </div>
+      </section>
+
+      <footer class="foot">TAURUS TRADING WORLD · Educational organization tool · Markets involve risk. Examples are fictional; no trade advice is provided.</footer>
+    </main>
+  </div>
+  <script>
+    (()=>{
+      const titles={overview:["Stay sharp. Trade your plan.","A focused workspace for watching markets and reviewing your process."],watchlist:["Your market radar.","Keep the instruments you follow and your observations in one place."],signals:["Study the setup. Skip the guesswork.","An educational board of fictional chart patterns to observe."],risk:["Know the numbers before the idea.","Explore hypothetical position sizing with sample inputs."],journal:["Build a better review habit.","Capture what you observed and reflect on your process."],mt5:["Market charts from your local terminal.","Read-only MT5 symbols, quotes, and candles are available in the desktop app."]};
+      const tabs=[...document.querySelectorAll('[role=tab]')];
+      function show(page){tabs.forEach(t=>{const active=t.dataset.page===page;t.setAttribute('aria-selected',String(active));document.getElementById(t.getAttribute('aria-controls')).hidden=!active});document.getElementById('page-title').textContent=titles[page][0];document.getElementById('page-subtitle').textContent=titles[page][1]}
+      tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>show(tab.dataset.page));tab.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const d=e.key==='ArrowRight'?1:-1;const next=tabs[(i+d+tabs.length)%tabs.length];next.focus();show(next.dataset.page)}})});
+      const ids=['balance','risk-percent','entry','stop'];
+      function calculate(){const [balance,risk,entry,stop]=ids.map(id=>Number(document.getElementById(id).value)||0);const cash=balance*risk/100;const distance=Math.abs(entry-stop);document.getElementById('risk-amount').textContent=cash.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});document.getElementById('units-result').textContent=distance?`Simple estimate: ${(cash/distance).toLocaleString(undefined,{maximumFractionDigits:2})} units before contract rules, fees, and currency conversion.`:'Enter different example prices to calculate a distance.'}
+      ids.forEach(id=>document.getElementById(id).addEventListener('input',calculate));calculate();
+      const key='taurus-public-demo-journal';let entries=[];try{entries=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
+      const list=document.getElementById('journal-list');const count=document.getElementById('journal-count');
+      function render(){count.textContent=String(entries.length).padStart(2,'0');if(!entries.length){list.innerHTML='<p class="empty">No notes saved on this device yet.</p>';return}list.innerHTML='<table><thead><tr><th>Date</th><th>Symbol</th><th>Observation</th><th>Note</th></tr></thead><tbody>'+entries.map(e=>`<tr><td>${escapeHtml(e.date)}</td><td>${escapeHtml(e.symbol)}</td><td>${escapeHtml(e.setup||'—')}</td><td>${escapeHtml(e.note||'—')}</td></tr>`).join('')+'</tbody></table>'}
+      function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+      const date=document.getElementById('journal-date');date.value=new Date().toISOString().slice(0,10);
+      document.getElementById('journal-form').addEventListener('submit',e=>{e.preventDefault();entries.unshift({date:date.value,symbol:document.getElementById('journal-symbol').value.trim().toUpperCase(),setup:document.getElementById('journal-setup').value.trim(),note:document.getElementById('journal-note').value.trim()});try{localStorage.setItem(key,JSON.stringify(entries));render();e.target.reset();date.value=new Date().toISOString().slice(0,10)}catch{alert('Could not save in this browser.')}});render();
+    })();
+  </script>
+</body>
+</html>
