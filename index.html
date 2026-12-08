@@ -47,6 +47,12 @@
     .feed-badge{display:inline-flex;align-items:center;gap:7px;color:#8a6a2f;background:#f6efdf;padding:6px 10px;border-radius:99px;font-size:11px;font-weight:700}
     .feed-dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
     .chart{height:165px;width:100%;display:block;margin-top:14px}
+    .market-tape{min-height:74px;margin:16px 0 8px}
+    .chart-frame{height:560px;width:100%;border:0;display:block}
+    .chart-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 8px}
+    .chart-controls label{font-size:12px;font-weight:700;color:#425167}
+    .chart-controls select{border:1px solid #d4dce5;border-radius:8px;background:#fff;color:var(--ink);padding:9px 12px;min-width:220px}
+    .chart-credit{font-size:11px;color:var(--muted);text-align:right;margin:5px 0 0}
     .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
     .checklist{display:grid;gap:12px;margin-top:12px;color:#405066;font-size:13px}
     .checklist label{display:flex;gap:9px;align-items:center}
@@ -79,7 +85,7 @@
       <div class="brand-caption">Your market desk</div>
       <hr class="side-rule">
       <span class="side-chip">PUBLIC EDUCATIONAL DEMO</span>
-      <p class="side-copy">This hosted version cannot connect to the MT5 terminal on your computer. No account details or trades are accessed.</p>
+      <p class="side-copy">Follow selected markets with free hosted quotes and interactive charts. No broker account is connected.</p>
       <hr class="side-rule">
       <p class="side-heading">Workspace</p>
       <nav class="side-nav" aria-label="Workspace tabs" role="tablist">
@@ -88,7 +94,7 @@
         <button role="tab" id="tab-signals" aria-controls="panel-signals" aria-selected="false" data-page="signals">Signals</button>
         <button role="tab" id="tab-risk" aria-controls="panel-risk" aria-selected="false" data-page="risk">Risk planner</button>
         <button role="tab" id="tab-journal" aria-controls="panel-journal" aria-selected="false" data-page="journal">Journal</button>
-        <button role="tab" id="tab-mt5" aria-controls="panel-mt5" aria-selected="false" data-page="mt5">MT5 charts</button>
+        <button role="tab" id="tab-charts" aria-controls="panel-charts" aria-selected="false" data-page="charts">Live charts</button>
       </nav>
       <div class="side-bottom">TAURUS TRADING WORLD · PRACTICE WITH A PLAN</div>
     </aside>
@@ -100,39 +106,37 @@
 
       <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
         <div class="metrics">
-          <div class="metric"><small>Markets on radar</small><strong>04</strong></div>
+          <div class="metric"><small>Markets tracked</small><strong>04</strong></div>
           <div class="metric"><small>Journal entries</small><strong id="journal-count">00</strong></div>
-          <div class="metric"><small>Risk planner</small><strong>Ready</strong></div>
-          <div class="metric"><small>Live alerts</small><strong>OFF</strong></div>
+          <div class="metric"><small>Quote provider</small><strong>TradingView</strong></div>
+          <div class="metric"><small>Chart updates</small><strong>Automatic</strong></div>
         </div>
         <div class="panel">
-          <h2>Market pulse <span class="muted">· MT5 available in the local app only</span></h2>
-          <p class="muted">A public website cannot read the publisher’s local MT5 terminal. This page shows no invented prices.</p>
-          <div class="table-wrap"><table aria-label="Market pulse"><thead><tr><th>Market</th><th>MT5 symbol</th><th>Hosted quote</th><th>Source</th></tr></thead><tbody>
-            <tr><td>Gold · XAU/USD</td><td>XAUUSD</td><td>Not connected</td><td>Local MT5 only</td></tr>
-            <tr><td>EUR/USD</td><td>EURUSD</td><td>Not connected</td><td>Local MT5 only</td></tr>
-            <tr><td>Bitcoin · BTC/USD</td><td>BTCUSD</td><td>Not connected</td><td>Local MT5 only</td></tr>
-            <tr><td>S&amp;P 500 · US500</td><td>US500</td><td>Not connected</td><td>Local MT5 only</td></tr>
-          </tbody></table></div>
+          <h2>Market pulse <span class="muted">· live quotes from the selected provider feed</span></h2>
+          <p class="muted">Quotes and daily moves load from TradingView and refresh automatically when its feed updates.</p>
+          <div class="market-tape">
+            <div class="tradingview-widget-container">
+              <div class="tradingview-widget-container__widget"></div>
+              <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">Track all markets on TradingView</span></a></div>
+              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+              {"symbols":[{"proName":"OANDA:XAUUSD","title":"Gold / USD"},{"proName":"FX:EURUSD","title":"EUR / USD"},{"proName":"BINANCE:BTCUSDT","title":"Bitcoin / USD"},{"proName":"SP:SPX","title":"S&P 500"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"adaptive","colorTheme":"light","locale":"en"}
+              </script>
+            </div>
+          </div>
+          <p class="muted">Market feeds can be delayed or unavailable for some symbols. Values shown are for information and learning, not trading decisions.</p>
         </div>
         <div class="two-col">
           <div class="panel"><h2>Session checklist</h2><p class="muted">Keep the routine simple and repeatable.</p><div class="checklist">
             <label><input type="checkbox"> Check the calendar</label><label><input type="checkbox"> Mark key levels</label><label><input type="checkbox"> Set a max risk limit</label><label><input type="checkbox"> Write a post-session note</label>
           </div></div>
-          <div class="panel"><h2>Sample price path <span class="muted">· fictional illustration</span></h2>
-            <svg class="chart" viewBox="0 0 600 165" preserveAspectRatio="none" role="img" aria-label="Fictional sample price path">
-              <path d="M0 140H600M0 95H600M0 50H600" stroke="#e4e9ee" fill="none"/>
-              <path d="M0 125 L55 116 L110 129 L165 89 L220 100 L275 70 L330 86 L385 54 L440 68 L495 38 L550 53 L600 30 L600 165 L0 165Z" fill="#b18b4318"/>
-              <path d="M0 125 L55 116 L110 129 L165 89 L220 100 L275 70 L330 86 L385 54 L440 68 L495 38 L550 53 L600 30" stroke="#b18b43" stroke-width="3" fill="none"/>
-            </svg><p class="muted">Illustration only; not current market data.</p>
-          </div>
+          <div class="panel"><h2>Open the live charts</h2><p class="muted">Interactive candles and timeframes are available on the Live charts tab.</p><button class="primary" type="button" data-open-page="charts">View live charts</button></div>
         </div>
       </section>
 
       <section id="panel-watchlist" role="tabpanel" aria-labelledby="tab-watchlist" hidden>
-        <div class="panel"><h2>Your market radar</h2><p class="muted">A shortlist of instruments to research. Quotes are not provided by this public demo.</p>
-          <div class="table-wrap"><table><thead><tr><th>Market</th><th>MT5 symbol candidates</th><th>Note</th></tr></thead><tbody>
-            <tr><td>Gold · XAU/USD</td><td>XAUUSD, GOLD</td><td>Check broker symbol details</td></tr><tr><td>EUR/USD</td><td>EURUSD</td><td>Check broker symbol details</td></tr><tr><td>Bitcoin · BTC/USD</td><td>BTCUSD</td><td>Check broker symbol details</td></tr><tr><td>S&amp;P 500 · US500</td><td>US500, SPX500</td><td>Check broker symbol details</td></tr>
+        <div class="panel"><h2>Your market radar</h2><p class="muted">Select a market to open its live chart. Provider symbols may differ from a broker’s symbols.</p>
+          <div class="table-wrap"><table><thead><tr><th>Market</th><th>Chart symbol</th><th>Provider</th></tr></thead><tbody>
+            <tr><td>Gold · XAU/USD</td><td>OANDA:XAUUSD</td><td>TradingView</td></tr><tr><td>EUR/USD</td><td>FX:EURUSD</td><td>TradingView</td></tr><tr><td>Bitcoin · BTC/USD</td><td>BINANCE:BTCUSDT</td><td>TradingView</td></tr><tr><td>S&amp;P 500</td><td>SP:SPX</td><td>TradingView</td></tr>
           </tbody></table></div>
         </div>
       </section>
@@ -172,11 +176,13 @@
         </div>
       </section>
 
-      <section id="panel-mt5" role="tabpanel" aria-labelledby="tab-mt5" hidden>
-        <div class="panel"><h2>MT5 connection</h2><span class="feed-badge"><span class="feed-dot"></span> LOCAL DESKTOP ONLY</span>
-          <p>Live prices and charts require MetaTrader 5 running on the same Windows computer as the Python app. A static public website cannot access that terminal.</p>
-          <p class="muted">The public demo does not read account details, positions, or orders, and cannot send trades. Use the local desktop app for its MT5 charts.</p>
+      <section id="panel-charts" role="tabpanel" aria-labelledby="tab-charts" hidden>
+        <div class="panel"><h2>Live market charts</h2><p class="muted">Interactive chart and selected-symbol stats are supplied by TradingView. Chart refresh follows the provider feed.</p>
+          <div class="chart-controls"><label for="chart-symbol">Choose market</label><select id="chart-symbol"><option value="OANDA:XAUUSD">Gold · XAU/USD</option><option value="FX:EURUSD">EUR/USD</option><option value="BINANCE:BTCUSDT">Bitcoin · BTC/USDT</option><option value="SP:SPX">S&amp;P 500</option></select><span class="feed-badge"><span class="feed-dot"></span> PROVIDER FEED</span></div>
+          <div id="advanced-chart" aria-label="Interactive market chart"></div>
+          <p class="chart-credit">Charts provided by <a href="https://www.tradingview.com/" target="_blank" rel="noopener nofollow">TradingView</a>.</p>
         </div>
+        <div class="panel"><h2>About market data</h2><p class="muted">This free hosted chart uses TradingView’s available data for each instrument. Exchange, instrument, and feed determine whether prices are real-time or delayed; some instruments may be unavailable. Check the provider’s displayed market status before relying on a quote.</p></div>
       </section>
 
       <footer class="foot">TAURUS TRADING WORLD · Educational organization tool · Markets involve risk. Examples are fictional; no trade advice is provided.</footer>
@@ -184,10 +190,15 @@
   </div>
   <script>
     (()=>{
-      const titles={overview:["Stay sharp. Trade your plan.","A focused workspace for watching markets and reviewing your process."],watchlist:["Your market radar.","Keep the instruments you follow and your observations in one place."],signals:["Study the setup. Skip the guesswork.","An educational board of fictional chart patterns to observe."],risk:["Know the numbers before the idea.","Explore hypothetical position sizing with sample inputs."],journal:["Build a better review habit.","Capture what you observed and reflect on your process."],mt5:["Market charts from your local terminal.","Read-only MT5 symbols, quotes, and candles are available in the desktop app."]};
+      const titles={overview:["Stay sharp. Trade your plan.","A focused workspace for watching markets and reviewing your process."],watchlist:["Your market radar.","Keep the instruments you follow and your observations in one place."],signals:["Study the setup. Skip the guesswork.","An educational board of fictional chart patterns to observe."],risk:["Know the numbers before the idea.","Explore hypothetical position sizing with sample inputs."],journal:["Build a better review habit.","Capture what you observed and reflect on your process."],charts:["Read the market in context.","Live charts and instrument statistics from the selected provider feed."]};
+      let chartLoaded=false;
       const tabs=[...document.querySelectorAll('[role=tab]')];
-      function show(page){tabs.forEach(t=>{const active=t.dataset.page===page;t.setAttribute('aria-selected',String(active));document.getElementById(t.getAttribute('aria-controls')).hidden=!active});document.getElementById('page-title').textContent=titles[page][0];document.getElementById('page-subtitle').textContent=titles[page][1]}
+      function show(page){tabs.forEach(t=>{const active=t.dataset.page===page;t.setAttribute('aria-selected',String(active));document.getElementById(t.getAttribute('aria-controls')).hidden=!active});document.getElementById('page-title').textContent=titles[page][0];document.getElementById('page-subtitle').textContent=titles[page][1];if(page==='charts')requestAnimationFrame(()=>{if(!chartLoaded)loadChart();else window.dispatchEvent(new Event('resize'))})}
       tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>show(tab.dataset.page));tab.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const d=e.key==='ArrowRight'?1:-1;const next=tabs[(i+d+tabs.length)%tabs.length];next.focus();show(next.dataset.page)}})});
+      document.querySelectorAll('[data-open-page]').forEach(button=>button.addEventListener('click',()=>{show(button.dataset.openPage);document.getElementById('tab-'+button.dataset.openPage).focus()}));
+      const chartSymbol=document.getElementById('chart-symbol');
+      function loadChart(){const host=document.getElementById('advanced-chart');host.replaceChildren();const container=document.createElement('div');container.className='tradingview-widget-container';container.style.width='100%';container.style.height='560px';const widget=document.createElement('div');widget.className='tradingview-widget-container__widget';widget.style.height='calc(100% - 32px)';widget.style.width='100%';const credit=document.createElement('div');credit.className='tradingview-widget-copyright';credit.innerHTML='<a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">View chart on TradingView</a>';const script=document.createElement('script');script.async=true;script.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';script.textContent=JSON.stringify({autosize:true,symbol:chartSymbol.value,interval:'60',timezone:'Etc/UTC',theme:'light',style:'1',locale:'en',allow_symbol_change:true,calendar:false,support_host:'https://www.tradingview.com'});script.onerror=()=>{chartLoaded=false;host.innerHTML='<p class="empty">The chart could not load. Check your connection or <a href="https://www.tradingview.com/chart/" target="_blank" rel="noopener nofollow">open TradingView</a>.</p>'};container.append(widget,credit,script);host.append(container);chartLoaded=true}
+      chartSymbol.addEventListener('change',loadChart);
       const ids=['balance','risk-percent','entry','stop'];
       function calculate(){const [balance,risk,entry,stop]=ids.map(id=>Number(document.getElementById(id).value)||0);const cash=balance*risk/100;const distance=Math.abs(entry-stop);document.getElementById('risk-amount').textContent=cash.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});document.getElementById('units-result').textContent=distance?`Simple estimate: ${(cash/distance).toLocaleString(undefined,{maximumFractionDigits:2})} units before contract rules, fees, and currency conversion.`:'Enter different example prices to calculate a distance.'}
       ids.forEach(id=>document.getElementById(id).addEventListener('input',calculate));calculate();
