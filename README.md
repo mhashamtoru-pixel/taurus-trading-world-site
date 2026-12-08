@@ -1,14 +1,17 @@
 # TAURUS TRADING WORLD — Public Static Site
 
-This folder contains the public static site published with GitHub Pages. It has no Python backend, sign-in system, API keys, or broker account connection.
+This folder contains the public static site published with GitHub Pages. Member sign-in and private VIP content use the connected Supabase project; the page itself remains static and has no broker account connection.
 
 - The market pulse and interactive charts use free TradingView widgets. Their available symbols and update timing depend on the provider and market; some feeds may be delayed or unavailable.
-- The VIP tab lets visitors create signal posts with image or document attachments and review their outcomes for a simple session performance summary. These posts and file previews stay in the current browser tab and disappear when it is refreshed or closed; the public static site has no sign-in or shared file storage.
+- Visitors must sign in with a confirmed email account before entering the site. New accounts can use regular tabs. Admins can grant or remove VIP access in the VIP Admin section.
+- Admins publish shared VIP signals with images or documents and record signal outcomes. VIP members can view these posts, attachments, and the shared performance summary. Access is enforced by Supabase row-level security and private storage policies.
 - Signal content is user-provided and should be educational. It is not verified or financial advice.
 - The risk calculator is hypothetical.
 - Journal notes are stored in the visitor's browser only.
-- This public site has no member permissions or admin monitoring.
+- Journals and checklist state stay in the visitor's browser. Supabase stores account profiles and VIP posts/files.
 
 The widgets load from TradingView, so visitors need an internet connection and the provider must be reachable for quote and chart updates.
+
+The Supabase schema and first-admin instructions are kept in the project folder's `supabase/` directory.
 
 To publish, place the contents of this folder at the root of a public GitHub repository and enable Pages from the `main` branch and `/(root)` source.

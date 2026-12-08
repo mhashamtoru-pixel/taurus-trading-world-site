@@ -48,15 +48,19 @@
     .feed-dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
     .chart{height:165px;width:100%;display:block;margin-top:14px}
     .market-tape{min-height:74px;margin:16px 0 8px}
-    .chart-frame{height:560px;width:100%;border:0;display:block}
+    #advanced-chart{height:min(80vh,760px);min-height:620px;width:100%;margin-top:14px}
     .chart-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 8px}
     .chart-controls label{font-size:12px;font-weight:700;color:#425167}
     .chart-controls select{border:1px solid #d4dce5;border-radius:8px;background:#fff;color:var(--ink);padding:9px 12px;min-width:220px}
     .chart-credit{font-size:11px;color:var(--muted);text-align:right;margin:5px 0 0}
     .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-    .checklist{display:grid;gap:12px;margin-top:12px;color:#405066;font-size:13px}
-    .checklist label{display:flex;gap:9px;align-items:center}
-    input[type=checkbox]{accent-color:var(--gold)}
+    .checklist{display:grid;gap:8px;margin-top:12px;color:#405066;font-size:13px}
+    .checklist label{display:flex;gap:10px;align-items:center;min-height:42px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:#fafbfd;cursor:pointer}
+    .checklist label:has(input:checked){background:#f6f2e8;border-color:#dec98f;color:var(--navy)}
+    input[type=checkbox]{width:17px;height:17px;flex:0 0 17px;accent-color:var(--gold)}
+    .checklist-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:11px}
+    .checklist-summary progress{height:8px;min-width:120px;flex:1;accent-color:var(--gold)}
+    .checklist-summary .secondary{padding:6px 9px;font-size:11px}
     .signal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}
     .signal{border-top:3px solid var(--gold);padding:18px}
     .signal .label{color:#8b6d31;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
@@ -89,14 +93,39 @@
     .calc-result{background:#f6f8fa;border:1px solid var(--line);padding:16px;border-radius:10px;margin-top:15px;color:#435268}
     .calc-result strong{color:var(--navy);font-size:22px;display:block}
     .empty{padding:15px;color:var(--muted);font-size:13px}
+    .auth-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 10%,#e7dcc0 0,transparent 28%),linear-gradient(140deg,#101a2a,#203650)}
+    .auth-card{width:min(100%,480px);background:#fff;border:1px solid #e3e8ee;border-radius:18px;padding:clamp(22px,5vw,38px);box-shadow:0 24px 70px #07101d55}
+    .auth-brand{width:88px;height:88px;object-fit:contain;float:right}
+    .auth-card h1{font-size:29px;margin-top:8px}
+    .auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .auth-message{min-height:24px;color:#506076;font-size:13px;margin-top:12px}
+    .account-bar{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin:-10px 0 18px;color:var(--muted);font-size:12px}
     .foot{border-top:1px solid var(--line);padding-top:16px;margin-top:30px;color:#738195;font-size:11px}
     [hidden]{display:none!important}
     @media(max-width:820px){.shell{grid-template-columns:1fr}aside{padding:12px 18px 14px;gap:8px;border-right:0;border-bottom:1px solid #2b3b52;box-shadow:0 8px 24px #0b14230a}.brand{width:88px}.brand-caption{margin-top:-5px}.side-chip,.side-copy,.side-rule,.side-heading,.side-bottom{display:none}.side-nav{display:flex;gap:4px;overflow-x:auto;padding:3px 0 2px}.side-nav button{flex:0 0 auto;width:auto;padding:8px 12px}.side-nav button[aria-selected=true]{box-shadow:inset 0 -3px #b18b43}main{padding-top:24px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.two-col,.signal-grid,.form-grid{grid-template-columns:1fr}.panel{padding:16px}.metrics{gap:9px}.metric{padding:13px}.metric strong{font-size:21px}}
+    @media(max-width:560px){.two-col,.signal-grid,.form-grid{grid-template-columns:1fr}.panel{padding:16px}.metrics{gap:9px}.metric{padding:13px}.metric strong{font-size:21px}#advanced-chart{height:560px;min-height:560px}}
   </style>
 </head>
 <body>
-  <div class="shell">
+  <section id="auth-screen" class="auth-wrap" aria-labelledby="auth-title">
+    <div class="auth-card">
+      <img class="auth-brand" src="taurus-trading-world-logo.png" alt="">
+      <div class="eyebrow">TAURUS / MEMBER ACCESS</div>
+      <h1 id="auth-title">Sign in to your market desk</h1>
+      <p class="muted">Create an account with your email, then confirm it from your inbox. New accounts can use the regular tabs. VIP access is granted by an admin.</p>
+      <form id="auth-form">
+        <label class="field">Email<input id="auth-email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label class="field" style="margin-top:12px">Password<input id="auth-password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label>
+        <div class="auth-actions"><button class="primary" type="submit" id="auth-submit">Sign in</button><button class="secondary" type="button" id="auth-signup">Create account</button><button class="secondary" type="button" id="auth-reset">Reset password</button></div>
+      </form>
+      <form id="recovery-form" hidden>
+        <label class="field">New password<input id="new-password" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></label>
+        <button class="primary" style="margin-top:14px" type="submit">Save new password</button>
+      </form>
+      <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+  <div class="shell" id="site-shell" hidden>
     <aside aria-label="Brand and information">
       <img class="brand" src="taurus-trading-world-logo.png" alt="Taurus Trading World logo">
       <div class="brand-caption">Your market desk</div>
@@ -120,6 +149,7 @@
       <h1 id="page-title">Stay sharp. Trade your plan.</h1>
       <p class="lead" id="page-subtitle">A focused workspace for watching markets and reviewing your process.</p>
       <p class="notice">PUBLIC DEMO · Study examples only. This site does not provide trade recommendations.</p>
+      <div class="account-bar"><span id="account-label"></span><button class="secondary" type="button" id="signout-button">Sign out</button></div>
 
       <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
         <div class="metrics">
@@ -143,9 +173,9 @@
           <p class="muted">Market feeds can be delayed or unavailable for some symbols. Values shown are for information and learning, not trading decisions.</p>
         </div>
         <div class="two-col">
-          <div class="panel"><h2>Session checklist</h2><p class="muted">Keep the routine simple and repeatable.</p><div class="checklist">
+          <div class="panel"><h2>Session checklist</h2><p class="muted">Keep the routine simple and repeatable.</p><div class="checklist" id="session-checklist">
             <label><input type="checkbox"> Check the calendar</label><label><input type="checkbox"> Mark key levels</label><label><input type="checkbox"> Set a max risk limit</label><label><input type="checkbox"> Write a post-session note</label>
-          </div></div>
+          </div><div class="checklist-summary"><span id="checklist-status" aria-live="polite">0 of 4 complete</span><progress id="checklist-progress" max="4" value="0" aria-label="Checklist progress"></progress><button class="secondary" id="checklist-reset" type="button">Reset</button></div></div>
           <div class="panel"><h2>Open the live charts</h2><p class="muted">Interactive candles and timeframes are available on the Live charts tab.</p><button class="primary" type="button" data-open-page="charts">View live charts</button></div>
         </div>
       </section>
@@ -162,14 +192,16 @@
         <div class="panel">
           <h2>VIP signal desk</h2>
           <p class="muted">Create and review signal posts with notes and supporting files.</p>
-          <div class="vip-note"><strong>Public demo:</strong> this site has no login or server storage. Posts and selected files stay only in this browser tab and disappear when it is refreshed or closed. Visitors cannot see your uploads. Don’t add private, account, or personal documents here.</div>
+          <div id="vip-locked" class="vip-note" hidden><strong>VIP access required.</strong> Your account can use the regular site tabs. Ask the site admin to enable VIP for your account.</div>
+          <div id="vip-content" hidden>
           <div class="vip-tabs" role="tablist" aria-label="VIP sections">
             <button type="button" role="tab" id="vip-tab-signals" aria-controls="vip-panel-signals" aria-selected="true" data-vip-view="signals">Signals</button>
             <button type="button" role="tab" id="vip-tab-performance" aria-controls="vip-panel-performance" aria-selected="false" data-vip-view="performance">Performance</button>
+            <button type="button" role="tab" id="vip-tab-admin" aria-controls="vip-panel-admin" aria-selected="false" data-vip-view="admin" hidden>Admin</button>
           </div>
           <div id="vip-panel-signals" role="tabpanel" aria-labelledby="vip-tab-signals">
             <h2 class="section-title">Create a signal post</h2>
-            <p class="muted">Add your own educational post and attach charts, pictures, or documents. Files are not sent to a server.</p>
+            <p class="muted">Admins can share educational posts and supporting files with VIP members.</p>
             <form id="vip-signal-form">
               <div class="form-grid">
                 <label class="field">Signal title<input id="vip-title" maxlength="100" placeholder="e.g. Gold chart review" required></label>
@@ -179,19 +211,24 @@
               </div>
               <label class="field" style="margin-top:14px">Signal notes<textarea id="vip-notes" maxlength="1200" placeholder="Write your educational context and invalidation notes."></textarea></label>
               <label class="field" style="margin-top:14px">Attach pictures or documents<input id="vip-files" type="file" accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,text/plain,.doc,.docx" multiple><span class="file-hint">Up to 5 files per post, 10 MB each. Images and PDFs can be previewed.</span></label>
-              <button class="primary" style="margin-top:13px" type="submit">Add signal to this session</button>
+              <button class="primary" style="margin-top:13px" type="submit">Publish signal for VIP members</button>
             </form>
             <div id="vip-signal-list" class="upload-list" aria-live="polite"><p class="empty">No signal posts in this session yet.</p></div>
           </div>
           <div id="vip-panel-performance" role="tabpanel" aria-labelledby="vip-tab-performance" hidden>
-            <h2 class="section-title">Session performance</h2>
-            <p class="muted">A simple summary of the signal posts created in this browser session. It is not a verified trading record.</p>
+            <h2 class="section-title">Signal performance</h2>
+            <p class="muted">A summary of the outcomes entered by the admin. It is not a verified trading record.</p>
           <div class="metrics vip-performance-metrics">
               <div class="metric"><small>Posts</small><strong id="vip-total">00</strong></div>
               <div class="metric"><small>Reviewed</small><strong id="vip-reviewed">00</strong></div>
               <div class="metric"><small>Wins / reviewed</small><strong id="vip-win-rate">—</strong></div>
             </div>
-            <div id="vip-performance-list" class="table-wrap"><p class="empty">Add signal posts in the Signals section to see a session summary.</p></div>
+            <div id="vip-performance-list" class="table-wrap"><p class="empty">Signal results will appear here.</p></div>
+          </div>
+          <div id="vip-panel-admin" role="tabpanel" aria-labelledby="vip-tab-admin" hidden>
+            <h2 class="section-title">Member access</h2><p class="muted">Grant or remove VIP access. Only an admin can change this setting.</p>
+            <div id="admin-user-list" class="table-wrap"><p class="empty">Loading member list…</p></div>
+          </div>
           </div>
         </div>
       </section>
@@ -234,7 +271,7 @@
   </div>
   <script>
     (()=>{
-      const titles={overview:["Stay sharp. Trade your plan.","A focused workspace for watching markets and reviewing your process."],watchlist:["Your market radar.","Keep the instruments you follow and your observations in one place."],vip:["Your VIP signal desk.","Create session-only signal posts with your supporting charts and documents."],risk:["Know the numbers before the idea.","Explore hypothetical position sizing with sample inputs."],journal:["Build a better review habit.","Capture what you observed and reflect on your process."],charts:["Read the market in context.","Live charts and instrument statistics from the selected provider feed."]};
+      const titles={overview:["Stay sharp. Trade your plan.","A focused workspace for watching markets and reviewing your process."],watchlist:["Your market radar.","Keep the instruments you follow and your observations in one place."],vip:["Your VIP signal desk.","Shared educational signals, private attachments, and performance reviews."],risk:["Know the numbers before the idea.","Explore hypothetical position sizing with sample inputs."],journal:["Build a better review habit.","Capture what you observed and reflect on your process."],charts:["Read the market in context.","Live charts and instrument statistics from the selected provider feed."]};
       let chartLoaded=false;
       const tabs=[...document.querySelectorAll('.side-nav [role=tab]')];
       function show(page){tabs.forEach(t=>{const active=t.dataset.page===page;t.setAttribute('aria-selected',String(active));document.getElementById(t.getAttribute('aria-controls')).hidden=!active});document.getElementById('page-title').textContent=titles[page][0];document.getElementById('page-subtitle').textContent=titles[page][1];if(page==='charts')requestAnimationFrame(()=>{if(!chartLoaded)loadChart();else window.dispatchEvent(new Event('resize'))})}
@@ -243,35 +280,16 @@
       const vipTabs=[...document.querySelectorAll('[data-vip-view]')];
       function showVipView(view){vipTabs.forEach(tab=>{const active=tab.dataset.vipView===view;tab.setAttribute('aria-selected',String(active));document.getElementById(tab.getAttribute('aria-controls')).hidden=!active})}
       vipTabs.forEach((tab,i)=>{tab.addEventListener('click',()=>showVipView(tab.dataset.vipView));tab.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const d=e.key==='ArrowRight'?1:-1;const next=vipTabs[(i+d+vipTabs.length)%vipTabs.length];next.focus();showVipView(next.dataset.vipView)}})});
-      const vipSignals=[];let vipNextId=1;
-      const vipForm=document.getElementById('vip-signal-form');
-      const vipFileInput=document.getElementById('vip-files');
-      const vipList=document.getElementById('vip-signal-list');
-      function renderVip(){
-        document.getElementById('vip-total').textContent=String(vipSignals.length).padStart(2,'0');
-        const reviewed=vipSignals.filter(s=>s.outcome!=='Pending');
-        document.getElementById('vip-reviewed').textContent=String(reviewed.length).padStart(2,'0');
-        document.getElementById('vip-win-rate').textContent=reviewed.length?`${Math.round(reviewed.filter(s=>s.outcome==='Win').length/reviewed.length*100)}%`:'—';
-        const performance=document.getElementById('vip-performance-list');
-        if(!vipSignals.length){vipList.innerHTML='<p class="empty">No signal posts in this session yet.</p>';performance.innerHTML='<p class="empty">Add signal posts in the Signals section to see a session summary.</p>';return}
-        vipList.replaceChildren();
-        vipSignals.forEach(signal=>{
-          const card=document.createElement('article');card.className='upload-card';
-          const title=document.createElement('h3');title.textContent=signal.title;
-          const meta=document.createElement('p');meta.className='upload-meta';meta.textContent=[signal.symbol,signal.timeframe,signal.outcome].filter(Boolean).join(' · ');
-          const notes=document.createElement('p');notes.className='muted';notes.textContent=signal.notes||'No notes added.';
-          card.append(title,meta,notes);
-          if(signal.files.length){const fileWrap=document.createElement('div');fileWrap.className='upload-files';signal.files.forEach(file=>{const link=document.createElement('a');link.className='upload-file';link.href=file.url;link.target='_blank';link.rel='noopener';link.textContent=`${file.name} · ${file.size}`;fileWrap.append(link);if(file.type.startsWith('image/')){const img=document.createElement('img');img.className='upload-preview';img.src=file.url;img.alt=`Preview: ${file.name}`;card.append(img)}});card.append(fileWrap)}
-          const actions=document.createElement('div');actions.className='upload-actions';const id=document.createElement('span');id.className='upload-meta';id.textContent=`Added ${signal.addedAt}`;const status=document.createElement('select');status.className='vip-status';status.setAttribute('aria-label',`Review status for ${signal.title}`);['Pending','Win','Loss','Breakeven'].forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;option.selected=value===signal.outcome;status.append(option)});status.addEventListener('change',()=>{signal.outcome=status.value;renderVip()});const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='Remove post';remove.addEventListener('click',()=>{signal.files.forEach(file=>URL.revokeObjectURL(file.url));vipSignals.splice(vipSignals.indexOf(signal),1);renderVip()});actions.append(id,status,remove);card.append(actions);vipList.append(card)
-        });
-        performance.innerHTML='<div class="table-wrap"><table><thead><tr><th>Signal</th><th>Symbol</th><th>Status</th><th>Files</th></tr></thead><tbody>'+vipSignals.map(s=>`<tr><td>${escapeHtml(s.title)}</td><td>${escapeHtml(s.symbol)}</td><td>${escapeHtml(s.outcome)}</td><td>${s.files.length}</td></tr>`).join('')+'</tbody></table></div>';
-      }
-      vipForm.addEventListener('submit',e=>{e.preventDefault();const chosen=[...vipFileInput.files];const allowed=new Set(['image/png','image/jpeg','image/gif','image/webp','application/pdf','text/plain','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document']);if(chosen.length>5){alert('Choose no more than 5 files for one signal.');return}if(chosen.some(f=>f.size>10*1024*1024)){alert('Each file must be 10 MB or smaller.');return}if(chosen.some(f=>!allowed.has(f.type))){alert('Use PNG, JPG, GIF, WebP, PDF, TXT, DOC, or DOCX files.');return}const signal={id:vipNextId++,title:document.getElementById('vip-title').value.trim(),symbol:document.getElementById('vip-symbol').value.trim().toUpperCase(),timeframe:document.getElementById('vip-timeframe').value.trim(),outcome:document.getElementById('vip-outcome').value,notes:document.getElementById('vip-notes').value.trim(),addedAt:new Date().toLocaleString(),files:chosen.map(file=>({name:file.name,type:file.type,size:file.size<1024*1024?`${Math.max(1,Math.round(file.size/1024))} KB`:`${(file.size/1024/1024).toFixed(1)} MB`,url:URL.createObjectURL(file)}))};vipSignals.unshift(signal);vipForm.reset();renderVip()});
-      renderVip();
       const chartSymbol=document.getElementById('chart-symbol');
-      function loadChart(){const host=document.getElementById('advanced-chart');host.replaceChildren();const container=document.createElement('div');container.className='tradingview-widget-container';container.style.width='100%';container.style.height='560px';const widget=document.createElement('div');widget.className='tradingview-widget-container__widget';widget.style.height='calc(100% - 32px)';widget.style.width='100%';const credit=document.createElement('div');credit.className='tradingview-widget-copyright';credit.innerHTML='<a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">View chart on TradingView</a>';const script=document.createElement('script');script.async=true;script.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';script.textContent=JSON.stringify({autosize:true,symbol:chartSymbol.value,interval:'60',timezone:'Etc/UTC',theme:'light',style:'1',locale:'en',allow_symbol_change:true,calendar:false,support_host:'https://www.tradingview.com'});script.onerror=()=>{chartLoaded=false;host.innerHTML='<p class="empty">The chart could not load. Check your connection or <a href="https://www.tradingview.com/chart/" target="_blank" rel="noopener nofollow">open TradingView</a>.</p>'};container.append(widget,credit,script);host.append(container);chartLoaded=true}
+      function loadChart(){const host=document.getElementById('advanced-chart');host.replaceChildren();const container=document.createElement('div');container.className='tradingview-widget-container';container.style.width='100%';container.style.height='100%';const widget=document.createElement('div');widget.className='tradingview-widget-container__widget';widget.style.height='calc(100% - 32px)';widget.style.width='100%';const credit=document.createElement('div');credit.className='tradingview-widget-copyright';credit.innerHTML='<a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">View chart on TradingView</a>';const script=document.createElement('script');script.async=true;script.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';script.textContent=JSON.stringify({autosize:true,symbol:chartSymbol.value,interval:'60',timezone:'Etc/UTC',theme:'light',style:'1',locale:'en',allow_symbol_change:true,calendar:false,support_host:'https://www.tradingview.com'});script.onerror=()=>{chartLoaded=false;host.innerHTML='<p class="empty">The chart could not load. Check your connection or <a href="https://www.tradingview.com/chart/" target="_blank" rel="noopener nofollow">open TradingView</a>.</p>'};container.append(widget,credit,script);host.append(container);chartLoaded=true}
       chartSymbol.addEventListener('change',loadChart);
       const ids=['balance','risk-percent','entry','stop'];
+      const checklistBoxes=[...document.querySelectorAll('#session-checklist input[type=checkbox]')];
+      const checklistKey='taurus-session-checklist';
+      try{const saved=JSON.parse(localStorage.getItem(checklistKey)||'[]');checklistBoxes.forEach((box,i)=>{box.checked=Boolean(saved[i])})}catch{}
+      function updateChecklist(){const done=checklistBoxes.filter(box=>box.checked).length;document.getElementById('checklist-status').textContent=`${done} of ${checklistBoxes.length} complete`;document.getElementById('checklist-progress').value=done;try{localStorage.setItem(checklistKey,JSON.stringify(checklistBoxes.map(box=>box.checked)))}catch{}}
+      checklistBoxes.forEach(box=>box.addEventListener('change',updateChecklist));
+      document.getElementById('checklist-reset').addEventListener('click',()=>{checklistBoxes.forEach(box=>{box.checked=false});updateChecklist()});updateChecklist();
       function calculate(){const [balance,risk,entry,stop]=ids.map(id=>Number(document.getElementById(id).value)||0);const cash=balance*risk/100;const distance=Math.abs(entry-stop);document.getElementById('risk-amount').textContent=cash.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});document.getElementById('units-result').textContent=distance?`Simple estimate: ${(cash/distance).toLocaleString(undefined,{maximumFractionDigits:2})} units before contract rules, fees, and currency conversion.`:'Enter different example prices to calculate a distance.'}
       ids.forEach(id=>document.getElementById(id).addEventListener('input',calculate));calculate();
       const key='taurus-public-demo-journal';let entries=[];try{entries=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
@@ -282,5 +300,7 @@
       document.getElementById('journal-form').addEventListener('submit',e=>{e.preventDefault();entries.unshift({date:date.value,symbol:document.getElementById('journal-symbol').value.trim().toUpperCase(),setup:document.getElementById('journal-setup').value.trim(),note:document.getElementById('journal-note').value.trim()});try{localStorage.setItem(key,JSON.stringify(entries));render();e.target.reset();date.value=new Date().toISOString().slice(0,10)}catch{alert('Could not save in this browser.')}});render();
     })();
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase-client.js" defer></script>
 </body>
 </html>
