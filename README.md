@@ -3,7 +3,8 @@
 This folder contains the public static site published with GitHub Pages. It has no Python backend, sign-in system, API keys, or broker account connection.
 
 - The market pulse and interactive charts use free TradingView widgets. Their available symbols and update timing depend on the provider and market; some feeds may be delayed or unavailable.
-- Signals are educational pattern prompts, not live calls or trade recommendations.
+- The VIP tab lets visitors create signal posts with image or document attachments and review their outcomes for a simple session performance summary. These posts and file previews stay in the current browser tab and disappear when it is refreshed or closed; the public static site has no sign-in or shared file storage.
+- Signal content is user-provided and should be educational. It is not verified or financial advice.
 - The risk calculator is hypothetical.
 - Journal notes are stored in the visitor's browser only.
 - This public site has no member permissions or admin monitoring.

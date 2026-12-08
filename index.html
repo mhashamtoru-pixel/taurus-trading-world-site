@@ -11,7 +11,7 @@
     :root{--navy:#142238;--navy2:#203650;--gold:#b18b43;--gold2:#e5c879;--ink:#1b293b;--muted:#68778a;--line:#dce2e9;--paper:#fff;--bg:#f3f5f8;--teal:#347b73}
     *{box-sizing:border-box}
     body{margin:0;background:linear-gradient(180deg,#fafbfc,#eff2f6);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-    button,input,textarea{font:inherit}
+    button,input,textarea,select{font:inherit}
     .shell{min-height:100vh;display:grid;grid-template-columns:256px minmax(0,1fr)}
     aside{background:linear-gradient(165deg,#142238,#101a2a 72%);color:#fff;padding:24px 18px 19px;display:flex;flex-direction:column;gap:13px;border-right:1px solid #2b3b52;box-shadow:8px 0 28px #0b14230a}
     .brand{width:146px;height:auto;max-width:100%;align-self:center;filter:drop-shadow(0 8px 16px #0003)}
@@ -61,11 +61,28 @@
     .signal{border-top:3px solid var(--gold);padding:18px}
     .signal .label{color:#8b6d31;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
     .signal h3{font-size:18px;color:var(--navy);margin:8px 0 4px}
+    .vip-tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin:14px 0}
+    .vip-tabs button{border:1px solid var(--line);border-radius:8px;background:#fff;color:#526176;padding:8px 13px;font-weight:700;cursor:pointer}
+    .vip-tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+    .vip-note{border-left:3px solid var(--gold);background:#fbf8ef;color:#635638;border-radius:6px;padding:11px 13px;font-size:12px;margin:12px 0}
+    .upload-list{display:grid;gap:14px;margin-top:18px}
+    .upload-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+    .upload-card h3{margin:0;color:var(--navy);font-size:17px}
+    .upload-meta{font-size:11px;color:var(--muted);margin:4px 0 10px}
+    .upload-files{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+    .upload-file{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:7px;padding:7px 9px;color:#34445a;font-size:12px;text-decoration:none}
+    .upload-file:hover{border-color:var(--gold);color:var(--navy)}
+    .upload-preview{display:block;max-width:100%;max-height:270px;border-radius:8px;margin-top:11px;border:1px solid var(--line)}
+    .upload-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .secondary{background:#fff;color:#59687b;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-weight:650;cursor:pointer}
+    .file-hint{font-size:11px;color:var(--muted);margin:5px 0 0}
+    .vip-status{width:auto;max-width:160px;border:1px solid var(--line);border-radius:7px;background:#fff;padding:7px 9px;color:var(--ink)}
+    .vip-performance-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
     .pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 8px;color:#526176;font-size:10px;font-weight:700;letter-spacing:.05em;margin-top:12px}
     .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     .field{display:grid;gap:6px;color:#425167;font-size:12px;font-weight:650}
-    input,textarea{width:100%;border:1px solid #d4dce5;border-radius:8px;background:#fff;color:var(--ink);padding:10px 11px;outline:none}
-    input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b18b4320}
+    input,textarea,select{width:100%;border:1px solid #d4dce5;border-radius:8px;background:#fff;color:var(--ink);padding:10px 11px;outline:none}
+    input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b18b4320}
     textarea{min-height:100px;resize:vertical}
     .primary{background:var(--navy);color:white;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
     .primary:hover{background:var(--navy2)}
@@ -91,7 +108,7 @@
       <nav class="side-nav" aria-label="Workspace tabs" role="tablist">
         <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-page="overview">Overview</button>
         <button role="tab" id="tab-watchlist" aria-controls="panel-watchlist" aria-selected="false" data-page="watchlist">Watchlist</button>
-        <button role="tab" id="tab-signals" aria-controls="panel-signals" aria-selected="false" data-page="signals">Signals</button>
+        <button role="tab" id="tab-vip" aria-controls="panel-vip" aria-selected="false" data-page="vip">VIP</button>
         <button role="tab" id="tab-risk" aria-controls="panel-risk" aria-selected="false" data-page="risk">Risk planner</button>
         <button role="tab" id="tab-journal" aria-controls="panel-journal" aria-selected="false" data-page="journal">Journal</button>
         <button role="tab" id="tab-charts" aria-controls="panel-charts" aria-selected="false" data-page="charts">Live charts</button>
@@ -141,13 +158,40 @@
         </div>
       </section>
 
-      <section id="panel-signals" role="tabpanel" aria-labelledby="tab-signals" hidden>
-        <div class="panel"><h2>Setup research board</h2><p class="muted">Educational prompts using fictional examples. They are not verified live signals or instructions to buy or sell.</p>
-          <div class="signal-grid">
-            <article class="signal"><span class="label">XAU/USD · PATTERN STUDY</span><h3>Range retest</h3><p class="muted">Study how price behaves near a prior range edge.</p><span class="pill">STUDY ONLY</span></article>
-            <article class="signal"><span class="label">EUR/USD · PATTERN STUDY</span><h3>Higher-low sequence</h3><p class="muted">Compare successive swing lows on a chart.</p><span class="pill">STUDY ONLY</span></article>
-            <article class="signal"><span class="label">BTC/USD · PATTERN STUDY</span><h3>Volatility expansion</h3><p class="muted">Notice whether candle ranges expand after consolidation.</p><span class="pill">STUDY ONLY</span></article>
-            <article class="signal"><span class="label">US500 · PATTERN STUDY</span><h3>Gap context</h3><p class="muted">Compare a new session open with the prior close.</p><span class="pill">STUDY ONLY</span></article>
+      <section id="panel-vip" role="tabpanel" aria-labelledby="tab-vip" hidden>
+        <div class="panel">
+          <h2>VIP signal desk</h2>
+          <p class="muted">Create and review signal posts with notes and supporting files.</p>
+          <div class="vip-note"><strong>Public demo:</strong> this site has no login or server storage. Posts and selected files stay only in this browser tab and disappear when it is refreshed or closed. Visitors cannot see your uploads. Don’t add private, account, or personal documents here.</div>
+          <div class="vip-tabs" role="tablist" aria-label="VIP sections">
+            <button type="button" role="tab" id="vip-tab-signals" aria-controls="vip-panel-signals" aria-selected="true" data-vip-view="signals">Signals</button>
+            <button type="button" role="tab" id="vip-tab-performance" aria-controls="vip-panel-performance" aria-selected="false" data-vip-view="performance">Performance</button>
+          </div>
+          <div id="vip-panel-signals" role="tabpanel" aria-labelledby="vip-tab-signals">
+            <h2 class="section-title">Create a signal post</h2>
+            <p class="muted">Add your own educational post and attach charts, pictures, or documents. Files are not sent to a server.</p>
+            <form id="vip-signal-form">
+              <div class="form-grid">
+                <label class="field">Signal title<input id="vip-title" maxlength="100" placeholder="e.g. Gold chart review" required></label>
+                <label class="field">Market / symbol<input id="vip-symbol" maxlength="24" placeholder="e.g. XAU/USD" required></label>
+                <label class="field">Timeframe<input id="vip-timeframe" maxlength="24" placeholder="e.g. 1H or Daily"></label>
+                <label class="field">Review status<select id="vip-outcome"><option value="Pending">Pending</option><option value="Win">Win</option><option value="Loss">Loss</option><option value="Breakeven">Breakeven</option></select></label>
+              </div>
+              <label class="field" style="margin-top:14px">Signal notes<textarea id="vip-notes" maxlength="1200" placeholder="Write your educational context and invalidation notes."></textarea></label>
+              <label class="field" style="margin-top:14px">Attach pictures or documents<input id="vip-files" type="file" accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,text/plain,.doc,.docx" multiple><span class="file-hint">Up to 5 files per post, 10 MB each. Images and PDFs can be previewed.</span></label>
+              <button class="primary" style="margin-top:13px" type="submit">Add signal to this session</button>
+            </form>
+            <div id="vip-signal-list" class="upload-list" aria-live="polite"><p class="empty">No signal posts in this session yet.</p></div>
+          </div>
+          <div id="vip-panel-performance" role="tabpanel" aria-labelledby="vip-tab-performance" hidden>
+            <h2 class="section-title">Session performance</h2>
+            <p class="muted">A simple summary of the signal posts created in this browser session. It is not a verified trading record.</p>
+          <div class="metrics vip-performance-metrics">
+              <div class="metric"><small>Posts</small><strong id="vip-total">00</strong></div>
+              <div class="metric"><small>Reviewed</small><strong id="vip-reviewed">00</strong></div>
+              <div class="metric"><small>Wins / reviewed</small><strong id="vip-win-rate">—</strong></div>
+            </div>
+            <div id="vip-performance-list" class="table-wrap"><p class="empty">Add signal posts in the Signals section to see a session summary.</p></div>
           </div>
         </div>
       </section>
@@ -190,12 +234,40 @@
   </div>
   <script>
     (()=>{
-      const titles={overview:["Stay sharp. Trade your plan.","A focused workspace for watching markets and reviewing your process."],watchlist:["Your market radar.","Keep the instruments you follow and your observations in one place."],signals:["Study the setup. Skip the guesswork.","An educational board of fictional chart patterns to observe."],risk:["Know the numbers before the idea.","Explore hypothetical position sizing with sample inputs."],journal:["Build a better review habit.","Capture what you observed and reflect on your process."],charts:["Read the market in context.","Live charts and instrument statistics from the selected provider feed."]};
+      const titles={overview:["Stay sharp. Trade your plan.","A focused workspace for watching markets and reviewing your process."],watchlist:["Your market radar.","Keep the instruments you follow and your observations in one place."],vip:["Your VIP signal desk.","Create session-only signal posts with your supporting charts and documents."],risk:["Know the numbers before the idea.","Explore hypothetical position sizing with sample inputs."],journal:["Build a better review habit.","Capture what you observed and reflect on your process."],charts:["Read the market in context.","Live charts and instrument statistics from the selected provider feed."]};
       let chartLoaded=false;
-      const tabs=[...document.querySelectorAll('[role=tab]')];
+      const tabs=[...document.querySelectorAll('.side-nav [role=tab]')];
       function show(page){tabs.forEach(t=>{const active=t.dataset.page===page;t.setAttribute('aria-selected',String(active));document.getElementById(t.getAttribute('aria-controls')).hidden=!active});document.getElementById('page-title').textContent=titles[page][0];document.getElementById('page-subtitle').textContent=titles[page][1];if(page==='charts')requestAnimationFrame(()=>{if(!chartLoaded)loadChart();else window.dispatchEvent(new Event('resize'))})}
       tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>show(tab.dataset.page));tab.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const d=e.key==='ArrowRight'?1:-1;const next=tabs[(i+d+tabs.length)%tabs.length];next.focus();show(next.dataset.page)}})});
       document.querySelectorAll('[data-open-page]').forEach(button=>button.addEventListener('click',()=>{show(button.dataset.openPage);document.getElementById('tab-'+button.dataset.openPage).focus()}));
+      const vipTabs=[...document.querySelectorAll('[data-vip-view]')];
+      function showVipView(view){vipTabs.forEach(tab=>{const active=tab.dataset.vipView===view;tab.setAttribute('aria-selected',String(active));document.getElementById(tab.getAttribute('aria-controls')).hidden=!active})}
+      vipTabs.forEach((tab,i)=>{tab.addEventListener('click',()=>showVipView(tab.dataset.vipView));tab.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const d=e.key==='ArrowRight'?1:-1;const next=vipTabs[(i+d+vipTabs.length)%vipTabs.length];next.focus();showVipView(next.dataset.vipView)}})});
+      const vipSignals=[];let vipNextId=1;
+      const vipForm=document.getElementById('vip-signal-form');
+      const vipFileInput=document.getElementById('vip-files');
+      const vipList=document.getElementById('vip-signal-list');
+      function renderVip(){
+        document.getElementById('vip-total').textContent=String(vipSignals.length).padStart(2,'0');
+        const reviewed=vipSignals.filter(s=>s.outcome!=='Pending');
+        document.getElementById('vip-reviewed').textContent=String(reviewed.length).padStart(2,'0');
+        document.getElementById('vip-win-rate').textContent=reviewed.length?`${Math.round(reviewed.filter(s=>s.outcome==='Win').length/reviewed.length*100)}%`:'—';
+        const performance=document.getElementById('vip-performance-list');
+        if(!vipSignals.length){vipList.innerHTML='<p class="empty">No signal posts in this session yet.</p>';performance.innerHTML='<p class="empty">Add signal posts in the Signals section to see a session summary.</p>';return}
+        vipList.replaceChildren();
+        vipSignals.forEach(signal=>{
+          const card=document.createElement('article');card.className='upload-card';
+          const title=document.createElement('h3');title.textContent=signal.title;
+          const meta=document.createElement('p');meta.className='upload-meta';meta.textContent=[signal.symbol,signal.timeframe,signal.outcome].filter(Boolean).join(' · ');
+          const notes=document.createElement('p');notes.className='muted';notes.textContent=signal.notes||'No notes added.';
+          card.append(title,meta,notes);
+          if(signal.files.length){const fileWrap=document.createElement('div');fileWrap.className='upload-files';signal.files.forEach(file=>{const link=document.createElement('a');link.className='upload-file';link.href=file.url;link.target='_blank';link.rel='noopener';link.textContent=`${file.name} · ${file.size}`;fileWrap.append(link);if(file.type.startsWith('image/')){const img=document.createElement('img');img.className='upload-preview';img.src=file.url;img.alt=`Preview: ${file.name}`;card.append(img)}});card.append(fileWrap)}
+          const actions=document.createElement('div');actions.className='upload-actions';const id=document.createElement('span');id.className='upload-meta';id.textContent=`Added ${signal.addedAt}`;const status=document.createElement('select');status.className='vip-status';status.setAttribute('aria-label',`Review status for ${signal.title}`);['Pending','Win','Loss','Breakeven'].forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;option.selected=value===signal.outcome;status.append(option)});status.addEventListener('change',()=>{signal.outcome=status.value;renderVip()});const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='Remove post';remove.addEventListener('click',()=>{signal.files.forEach(file=>URL.revokeObjectURL(file.url));vipSignals.splice(vipSignals.indexOf(signal),1);renderVip()});actions.append(id,status,remove);card.append(actions);vipList.append(card)
+        });
+        performance.innerHTML='<div class="table-wrap"><table><thead><tr><th>Signal</th><th>Symbol</th><th>Status</th><th>Files</th></tr></thead><tbody>'+vipSignals.map(s=>`<tr><td>${escapeHtml(s.title)}</td><td>${escapeHtml(s.symbol)}</td><td>${escapeHtml(s.outcome)}</td><td>${s.files.length}</td></tr>`).join('')+'</tbody></table></div>';
+      }
+      vipForm.addEventListener('submit',e=>{e.preventDefault();const chosen=[...vipFileInput.files];const allowed=new Set(['image/png','image/jpeg','image/gif','image/webp','application/pdf','text/plain','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document']);if(chosen.length>5){alert('Choose no more than 5 files for one signal.');return}if(chosen.some(f=>f.size>10*1024*1024)){alert('Each file must be 10 MB or smaller.');return}if(chosen.some(f=>!allowed.has(f.type))){alert('Use PNG, JPG, GIF, WebP, PDF, TXT, DOC, or DOCX files.');return}const signal={id:vipNextId++,title:document.getElementById('vip-title').value.trim(),symbol:document.getElementById('vip-symbol').value.trim().toUpperCase(),timeframe:document.getElementById('vip-timeframe').value.trim(),outcome:document.getElementById('vip-outcome').value,notes:document.getElementById('vip-notes').value.trim(),addedAt:new Date().toLocaleString(),files:chosen.map(file=>({name:file.name,type:file.type,size:file.size<1024*1024?`${Math.max(1,Math.round(file.size/1024))} KB`:`${(file.size/1024/1024).toFixed(1)} MB`,url:URL.createObjectURL(file)}))};vipSignals.unshift(signal);vipForm.reset();renderVip()});
+      renderVip();
       const chartSymbol=document.getElementById('chart-symbol');
       function loadChart(){const host=document.getElementById('advanced-chart');host.replaceChildren();const container=document.createElement('div');container.className='tradingview-widget-container';container.style.width='100%';container.style.height='560px';const widget=document.createElement('div');widget.className='tradingview-widget-container__widget';widget.style.height='calc(100% - 32px)';widget.style.width='100%';const credit=document.createElement('div');credit.className='tradingview-widget-copyright';credit.innerHTML='<a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">View chart on TradingView</a>';const script=document.createElement('script');script.async=true;script.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';script.textContent=JSON.stringify({autosize:true,symbol:chartSymbol.value,interval:'60',timezone:'Etc/UTC',theme:'light',style:'1',locale:'en',allow_symbol_change:true,calendar:false,support_host:'https://www.tradingview.com'});script.onerror=()=>{chartLoaded=false;host.innerHTML='<p class="empty">The chart could not load. Check your connection or <a href="https://www.tradingview.com/chart/" target="_blank" rel="noopener nofollow">open TradingView</a>.</p>'};container.append(widget,credit,script);host.append(container);chartLoaded=true}
       chartSymbol.addEventListener('change',loadChart);
