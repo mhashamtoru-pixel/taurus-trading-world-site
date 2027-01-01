@@ -49,21 +49,22 @@ Deno.serve(async (req: Request) => {
     // The messages come from the database, never from the page.
     const authorization = req.headers.get('Authorization') ?? '';
     if (!authorization) return reply(401, { error: 'sign_in' });
-    const who = await fetch(`${site}/auth/v1/user`, { headers: { apikey: req.headers.get('apikey') ?? '', Authorization: authorization }, signal: AbortSignal.timeout(10000) });
+    const asMember = { apikey: req.headers.get('apikey') ?? '', Authorization: authorization, 'Content-Type': 'application/json' };
+    const who = await fetch(`${site}/auth/v1/user`, { headers: asMember, signal: AbortSignal.timeout(10000) });
     const member = who.ok ? String((await who.json()).id ?? '') : '';
     if (!member) return reply(401, { error: 'sign_in' });
     // The admin can try a question with {"test": "..."}. Nothing is saved.
     const input = await req.text().then((t) => t.length < 5000 ? JSON.parse(t) : {}).catch(() => ({}));
     const test = typeof input?.test === 'string' ? input.test.trim().slice(0, 600) : '';
     if (test) {
-      const me = await fetch(`${site}/rest/v1/profiles?select=is_admin&user_id=eq.${member}`, { headers, signal: AbortSignal.timeout(10000) });
-      if (!me.ok || (await me.json())[0]?.is_admin !== true) return reply(403, { error: 'admins' });
+      const me = await fetch(`${site}/rest/v1/rpc/ttw_is_admin`, { method: 'POST', body: '{}', headers: asMember, signal: AbortSignal.timeout(10000) });
+      if (!me.ok || await me.json() !== true) return reply(403, { error: 'admins' });
     }
     const context: { upto: number; vip: boolean; request: string | null; history: { me: boolean; text: string }[] } | null = test ? { upto: 0, vip: false, request: null, history: [{ me: true, text: test }] } : await rpc('ttw_ai_context', { p_member: member });
     if (!context) return reply(200, { quiet: true });
     if (!await rpc('ttw_ai_take', { p_who: member, p_guest: false })) return reply(429, { error: 'limit' });
 
-    const brokers = await fetch(`${site}/rest/v1/brokers?select=name,referral_url,partner_code&is_active=eq.true&order=id`, { headers, signal: AbortSignal.timeout(10000) }).then((r) => r.ok ? r.json() : []).catch(() => []);
+    const brokers = await fetch(`${site}/rest/v1/brokers?select=name,referral_url,partner_code&is_active=eq.true&order=id`, { headers: asMember, signal: AbortSignal.timeout(10000) }).then((r) => r.ok ? r.json() : []).catch(() => []);
     const system = `You are the AI assistant in the message box of Taurus Trading World. Answer questions about the site using only the facts below.
 ${FACTS}
 BROKERS LISTED NOW: ${brokers.map((b: { name: string; referral_url: string; partner_code: string }) => `${b.name}${b.referral_url ? `, link ${b.referral_url}` : ''}${b.partner_code ? `, partner code ${b.partner_code}` : ''}`).join('; ') || 'see the Join VIP page'}.
