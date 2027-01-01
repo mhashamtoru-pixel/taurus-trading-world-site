@@ -11,17 +11,23 @@
   const configs = {
     'ticker-tape': () => ({ symbols: MARKETS.map(([proName, title]) => ({ proName, title })), showSymbolLogo: true, displayMode: 'adaptive' }),
     'market-quotes': () => ({ symbolsGroups: [{ name: 'Taurus watchlist', symbols: MARKETS.map(([name, displayName]) => ({ name, displayName })) }], showSymbolLogo: true }),
+    'mini-symbol-overview': (host) => ({ symbol: host.dataset.symbol, dateRange: '1D', autosize: true, noTimeScale: true }),
+    'technical-analysis': (host) => ({ symbol: host.dataset.symbol, interval: '1h', showIntervalTabs: true, displayMode: 'single' }),
+    'forex-heat-map': () => ({ currencies: ['USD', 'EUR', 'GBP', 'JPY', 'CHF', 'AUD', 'CAD'] }),
     'forex-cross-rates': () => ({ currencies: ['EUR', 'USD', 'JPY', 'GBP', 'CHF', 'AUD', 'CAD', 'NZD'] }),
-    timeline: () => ({ feedMode: 'market', market: $('news-market').value, displayMode: 'regular' }),
+    timeline: (host) => ({ feedMode: 'market', market: host.dataset.fixed || $('news-market').value, displayMode: 'regular' }),
     events: (host) => host.dataset.fixed === 'usd' ? { importanceFilter: '1', countryFilter: 'us' } : { importanceFilter: $('calendar-impact').value, countryFilter: $('calendar-currency').value }
   };
+  const theme = () => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
   function mount(host, name, config) {
     const box = document.createElement('div'), inner = document.createElement('div'), script = document.createElement('script');
     box.className = 'tradingview-widget-container'; box.style.cssText = 'width:100%;height:100%';
     inner.className = 'tradingview-widget-container__widget'; inner.style.cssText = 'width:100%;height:100%';
     script.async = true; script.src = `https://s3.tradingview.com/external-embedding/embed-widget-${name}.js`;
-    script.textContent = JSON.stringify({ colorTheme: 'dark', isTransparent: true, locale: 'en', width: '100%', height: '100%', ...config });
-    script.onerror = () => { host.innerHTML = '<p class="empty">This did not load. Check your connection and refresh, or <a href="https://www.tradingview.com/" target="_blank" rel="noopener nofollow">open TradingView</a>.</p>'; };
+    script.textContent = JSON.stringify({ colorTheme: theme(), isTransparent: true, locale: 'en', width: '100%', height: '100%', ...config });
+    script.onerror = () => {
+      const spare = host.dataset.fallback; if (spare) { delete host.dataset.fallback; host.dataset.widget = spare; mountNamed(host); return; }
+      host.innerHTML = '<p class="empty">This did not load. Check your connection and refresh, or <a href="https://www.tradingview.com/" target="_blank" rel="noopener nofollow">open TradingView</a>.</p>'; };
     box.append(inner, script); host.replaceChildren(box); host.dataset.ready = '1';
   }
   const mountNamed = (host) => mount(host, host.dataset.widget, configs[host.dataset.widget](host));
@@ -29,7 +35,7 @@
   const chartSymbol = $('chart-symbol');
   chartSymbol.replaceChildren(...MARKETS.map(([value, label]) => new Option(label, value)));
   function loadChart() {
-    mount($('advanced-chart'), 'advanced-chart', { autosize: true, symbol: chartSymbol.value, interval: '60', timezone: zone, theme: 'dark', style: '1', backgroundColor: '#0c1b2e', gridColor: 'rgba(120,150,190,0.12)', allow_symbol_change: true, calendar: false, support_host: 'https://www.tradingview.com' });
+    mount($('advanced-chart'), 'advanced-chart', { autosize: true, symbol: chartSymbol.value, interval: '60', timezone: zone, theme: theme(), style: '1', allow_symbol_change: true, calendar: false, support_host: 'https://www.tradingview.com' });
     mount($('technical-widget'), 'technical-analysis', { symbol: chartSymbol.value, interval: '1h', showIntervalTabs: true, displayMode: 'single' });
   }
   chartSymbol.addEventListener('change', loadChart);
@@ -37,23 +43,36 @@
   for (const id of ['calendar-impact', 'calendar-currency']) $(id).addEventListener('change', () => mountNamed($('calendar-widget')));
 
   // ---- navigation ----
+  // page: [title, subtitle, panel (when it is not the page's own), VIP view]
   const titles = {
-    overview: ['Stay sharp. Trade your plan.', 'Live markets, news and sessions, free for everyone.'],
-    news: ['Market news.', 'Headlines as they are published, and updates from Taurus.'],
+    overview: ['', ''],
+    news: ['Live news.', 'Headlines as they are published, and updates from Taurus.'],
     calendar: ['Economic calendar.', 'See the important news before it hits your trade.'],
-    charts: ['Read the market in context.', 'Interactive charts and a technical summary.'],
-    watchlist: ['Your market radar.', 'Quotes and currency cross rates in one place.'],
-    risk: ['Know the numbers before the idea.', 'Work out lot size, loss and reward before you place a trade.'],
-    vip: ['VIP signal desk.', 'Study ideas, charts and the full results record.'],
-    join: ['Get VIP access.', 'Open a trading account through a Taurus referral link and VIP is included.'],
-    journal: ['Build a better review habit.', 'Write down what you saw and how you decided.'],
+    trump: ['Trump news.', 'Recent coverage of what he says and does on trade, the Fed and the economy.'],
+    fed: ['Fed watch.', 'When the Federal Reserve decides on rates, and what is being reported.'],
+    charts: ['Live charts.', 'Interactive charts and a technical summary.'],
+    watchlist: ['Market quotes.', 'Prices and currency cross rates in one place.'],
+    risk: ['Lot size calculator.', 'Work out lot size, loss and reward before you place a trade.'],
+    'vip-updates': ['VIP announcements.', 'Messages and live session links from Taurus.', 'vip', 'updates'],
+    vip: ['VIP signals.', 'Study ideas with entry, target and stop levels.', 'vip', 'signals'],
+    'vip-report': ['Signal report.', 'Every recorded result, wins and losses.', 'vip', 'performance'],
+    challenges: ['Challenges.', 'Follow an account from its starting balance to its target.', 'vip', 'challenges'],
+    videos: ['Learning videos.', 'Lessons for VIP members.', 'vip', 'videos'],
+    admin: ['Admin.', 'Requests, members, brokers, updates and backup.', 'vip', 'admin'],
+    join: ['Join VIP.', 'Open a trading account through a Taurus referral link and VIP is included.'],
+    support: ['Support team.', 'Send the TTW Team a message.'],
+    journal: ['Journal.', 'Write down what you saw and how you decided.'],
     app: ['Taurus on your phone.', 'Download the Android app.']
   };
   if (navigator.userAgent.includes('TaurusApp')) $('tab-app').hidden = true;
-  const tabs = [...document.querySelectorAll('.side-nav [role=tab]')].filter((t) => !t.hidden);
+  const tabs = [...document.querySelectorAll('.side-nav [data-page]')];
+  const panels = [...document.querySelectorAll('main > section')];
+  const openGroup = (button, open) => { button.setAttribute('aria-expanded', String(open)); $(button.getAttribute('aria-controls')).hidden = !open; };
+  const parents = [...document.querySelectorAll('.nav-parent')];
+  parents.forEach((b) => b.addEventListener('click', () => openGroup(b, b.getAttribute('aria-expanded') !== 'true')));
   const menu = $('menu-button');
-  const closeMenu = () => { $('top').classList.remove('menu-open'); menu.setAttribute('aria-expanded', 'false'); };
-  menu.addEventListener('click', () => { const open = $('top').classList.toggle('menu-open'); menu.setAttribute('aria-expanded', String(open)); });
+  const closeMenu = () => { document.body.classList.remove('menu-open'); menu.setAttribute('aria-expanded', 'false'); };
+  menu.addEventListener('click', () => { const open = document.body.classList.toggle('menu-open'); menu.setAttribute('aria-expanded', String(open)); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 
   // The 3D scene loads after the page. A still picture stays in its place without WebGL, on data saver, or with reduced motion.
@@ -62,47 +81,89 @@
     if (sceneStarted || navigator.connection?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     sceneStarted = true;
     const logo = new Image();
-    logo.onload = async () => { try { const { start } = await import('./scene.js'); start($('hero'), logo); $('hero').classList.add('live'); } catch { /* the still picture remains */ } };
+    logo.onload = async () => { try { const { start } = await import('./scene.js?v=4'); start($('hero'), logo); $('hero').classList.add('live'); } catch { /* the still picture remains */ } };
     logo.src = 'taurus-trading-world-logo.png';
   }
 
+  let current = 'overview';
+  const mountPage = (page) => {
+    for (const host of $(`panel-${titles[page][2] || page}`).querySelectorAll('[data-widget]')) if (!host.dataset.ready) mountNamed(host);
+    if (page === 'charts' && !$('advanced-chart').dataset.ready) loadChart();
+    if (page === 'trump' || page === 'fed') loadHeadlines(page);
+  };
+  $('theme-button').addEventListener('click', () => {
+    document.documentElement.dataset.theme = theme() === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('taurus-theme', theme()); } catch { /* the choice lasts for this visit only */ }
+    document.querySelectorAll('[data-ready]').forEach((host) => delete host.dataset.ready); // Widgets cannot change colour in place.
+    mountPage(current);
+  });
+
   function show(page, push = true) {
-    if (!tabs.some((t) => t.dataset.page === page)) page = 'overview';
-    for (const t of tabs) { const active = t.dataset.page === page; t.setAttribute('aria-selected', String(active)); $(t.getAttribute('aria-controls')).hidden = !active; }
-    for (const b of document.querySelectorAll('.dock [data-open-page]')) b.dataset.openPage === page ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+    if (!titles[page]) page = 'overview';
+    const panel = `panel-${titles[page][2] || page}`, view = titles[page][3];
+    for (const p of panels) p.hidden = p.id !== panel;
+    if (view) document.querySelectorAll('[data-vip-view]').forEach((v) => { v.hidden = v.dataset.vipView !== view; });
+    const mark = (b, on) => on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+    for (const t of tabs) mark(t, t.dataset.page === page);
+    for (const b of document.querySelectorAll('.vip-tabs [data-open-page]')) mark(b, b.dataset.openPage === page);
+    for (const b of document.querySelectorAll('.dock [data-open-page]')) mark(b, b.dataset.openPage === page || b.dataset.openPage === 'vip' && panel === 'panel-vip');
+    for (const b of parents) { const here = Boolean($(b.getAttribute('aria-controls')).querySelector('[aria-current]')); b.classList.toggle('here', here); if (here) openGroup(b, true); }
     closeMenu();
     $('page-head').hidden = page === 'overview';
     [$('page-title').textContent, $('page-subtitle').textContent] = titles[page];
     if (page === 'overview') startScene();
-    for (const host of $(`panel-${page}`).querySelectorAll('[data-widget]')) if (!host.dataset.ready) mountNamed(host);
-    if (page === 'charts' && !$('advanced-chart').dataset.ready) loadChart();
+    current = page; mountPage(page);
+    window.dispatchEvent(new CustomEvent('taurus:page', { detail: page }));
     if (push && location.hash !== `#${page}`) { history.pushState(null, '', `#${page}`); window.scrollTo(0, 0); }
   }
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => show(tab.dataset.page));
-    tab.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const next = tabs[(i + d + tabs.length) % tabs.length]; next.focus(); show(next.dataset.page); });
-  });
+  tabs.forEach((tab) => tab.addEventListener('click', () => show(tab.dataset.page)));
   document.querySelectorAll('[data-open-page]').forEach((b) => b.addEventListener('click', () => show(b.dataset.openPage)));
   window.addEventListener('popstate', () => { const page = location.hash.slice(1); if (!page || titles[page]) show(page, false); });
 
-  const vipTabs = [...document.querySelectorAll('[data-vip-view]')];
-  for (const tab of vipTabs) tab.addEventListener('click', () => vipTabs.forEach((t) => { t.setAttribute('aria-selected', String(t === tab)); $(t.getAttribute('aria-controls')).hidden = t !== tab; }));
+  // ---- search: pages and markets ----
+  const search = $('search'), find = $('search-text');
+  const names = () => [...tabs.filter((t) => !t.hidden).map((t) => ({ label: t.textContent.trim(), kind: 'Page', words: `${t.textContent} ${titles[t.dataset.page].slice(0, 2).join(' ')}`, go: () => show(t.dataset.page) })),
+    ...MARKETS.map(([value, label]) => ({ label, kind: 'Live chart', words: `${label} ${value} ${value.split(':')[1]}`, go: () => { chartSymbol.value = value; delete $('advanced-chart').dataset.ready; show('charts'); } }))];
+  function drawSearch() {
+    const q = find.value.trim().toLowerCase(), hits = names().filter((n) => n.words.toLowerCase().includes(q)).slice(0, 9), list = $('search-list');
+    list.replaceChildren(...hits.map((n) => { const b = document.createElement('button'), kind = document.createElement('small'); b.type = 'button'; kind.textContent = n.kind; b.append(n.label, kind); b.addEventListener('click', () => { search.close(); n.go(); }); return b; }));
+    if (!hits.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Nothing matches that.'; list.append(p); }
+  }
+  const openSearch = () => { find.value = ''; drawSearch(); search.showModal(); find.focus(); };
+  $('search-button').addEventListener('click', openSearch); find.addEventListener('input', drawSearch);
+  find.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('search-list').querySelector('button')?.click(); } });
+  search.addEventListener('click', (e) => { if (e.target === search) search.close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === '/' && !e.target.closest('input,textarea,select') && !search.open) { e.preventDefault(); openSearch(); } });
 
   // ---- market sessions: typical hours, Monday to Friday in each city's own time ----
   const SESSIONS = [['Sydney', 'Australia/Sydney', 7, 16], ['Tokyo', 'Asia/Tokyo', 9, 18], ['London', 'Europe/London', 8, 17], ['New York', 'America/New_York', 8, 17]];
-  const isOpen = (at, tz, from, to) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: tz, weekday: 'short', hour: '2-digit', hourCycle: 'h23' }).formatToParts(at).map((x) => [x.type, x.value])); return !['Sat', 'Sun'].includes(p.weekday) && Number(p.hour) >= from && Number(p.hour) < to; };
+  const formats = Object.fromEntries(SESSIONS.map(([, tz]) => [tz, new Intl.DateTimeFormat('en-GB', { timeZone: tz, weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', hourCycle: 'h23' })]));
+  const local = (at, tz) => Object.fromEntries(formats[tz].formatToParts(at).map((x) => [x.type, x.value]));
+  const holiday = (p, name) => (p.month === '1' || p.month === '01') && Number(p.day) === 1 || p.month === '12' && p.day === '25' && name !== 'Tokyo';
+  const inHours = (p, from, to) => Number(p.hour) >= from && Number(p.hour) < to;
+  const isOpen = (at, [name, tz, from, to]) => { const p = local(at, tz); return !['Sat', 'Sun'].includes(p.weekday) && !holiday(p, name) && inHours(p, from, to); };
+  function nextChange(now, session, open) { const step = 900000; let t = Math.ceil((now + 1) / step) * step; while (isOpen(t, session) === open) t += step; return t; }
+  const span = (ms) => { const m = Math.max(1, Math.round(ms / 60000)); return m >= 60 ? `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m` : `${m}m`; };
+  const join = (names) => names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
   function drawSessions() {
-    const now = Date.now(), step = 900000;
-    $('sessions').innerHTML = SESSIONS.map(([name, tz, from, to]) => {
-      const open = isOpen(now, tz, from, to);
-      let t = Math.ceil((now + 1) / step) * step;
-      while (isOpen(t, tz, from, to) === open) t += step;
-      const when = new Intl.DateTimeFormat('en-GB', { ...(open ? {} : { weekday: 'short' }), hour: '2-digit', minute: '2-digit' }).format(t);
-      return `<div class="session${open ? ' open' : ''}"><em>${open ? 'Open' : 'Closed'}</em><b>${name}</b><small>${open ? 'Closes' : 'Opens'} ${when}</small></div>`;
+    const now = Date.now(), day = new Date(now); day.setHours(0, 0, 0, 0);
+    const at = (t) => (t - day) / 864e5 * 100, all = SESSIONS.map((s) => { const open = isOpen(now, s); return { s, open, change: nextChange(now, s, open), off: holiday(local(now, s[1]), s[0]) }; });
+    const rows = all.map(({ s, open, off }) => {
+      // Each bar is drawn from the visitor's midnight to midnight, so a session that crosses midnight has two parts.
+      const bars = []; let from = null;
+      for (let q = 0; q <= 96; q++) { const on = q < 96 && inHours(local(day.getTime() + q * 9e5, s[1]), s[2], s[3]); if (on && from === null) from = q; if (!on && from !== null) { bars.push([from, q]); from = null; } }
+      const main = bars.reduce((a, b) => b[1] - b[0] > a[1] - a[0] ? b : a, bars[0]);
+      return `<div class="track">${bars.map(([a, b]) => `<div class="bar${open ? ' on' : ''}" style="left:${a / .96}%;width:${(b - a) / .96}%"></div>`).join('')}<span style="${main[0] / .96 > 66 ? `right:${100 - main[1] / .96}%;padding:0 12px 0 0` : `left:${main[0] / .96 + (Math.abs(main[0] / .96 - at(now)) < 2 ? 1.5 : 0)}%`}">${s[0]}${off ? ', holiday' : ''}</span></div>`;
     }).join('');
+    const clock = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' }).format(now), x = at(now);
+    $('sessions').innerHTML = `${rows}<div class="now" style="left:${x}%"><b${x < 8 ? ' style="left:0;transform:none"' : x > 92 ? ' style="left:auto;right:0;transform:none"' : ''}>Now ${clock}</b></div><div class="hours">${['00', '03', '06', '09', '12', '15', '18', '21', '24'].map((h) => `<span>${h}</span>`).join('')}</div>`;
+    const open = all.filter((a) => a.open), next = (open.length ? open : all).reduce((a, b) => b.change < a.change ? b : a);
+    $('session-count').textContent = span(next.change - now);
+    $('session-who').textContent = `until ${next.s[0]} ${open.length ? 'closes' : 'opens'}`;
+    $('session-line').textContent = open.length ? `${join(open.map((a) => a.s[0]))} ${open.length > 1 ? 'are' : 'is'} open now.` : `All sessions are closed. ${next.s[0]} opens in ${span(next.change - now)}.`;
   }
-  $('sessions-note').textContent = `Typical session hours, shown in your time (${zone}). Public holidays are not included.`;
-  drawSessions(); setInterval(drawSessions, 60000);
+  $('sessions-note').textContent = `Typical hours in your time (${zone}). Weekends, 1 January and 25 December are counted as closed; other local holidays are not shown.`;
+  drawSessions(); setInterval(drawSessions, 30000);
 
   // ---- guide to the regular US releases, with their usual New York time shown in the visitor's time ----
   const RELEASES = [
@@ -116,14 +177,60 @@
     ['medium', 'Producer prices (PPI)', 8, 30, 'Prices charged by producers, an early sign of inflation.'],
     ['medium', 'Weekly jobless claims', 8, 30, 'New unemployment claims, usually every Thursday.']
   ];
-  function newYorkTime(hour, minute) {
-    const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(Date.now());
+  function newYork(day, hour, minute) { // the instant of a New York clock time on a given date
     const guess = Date.parse(`${day}T${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}:00Z`);
     const offset = [4, 5].find((h) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'America/New_York', hour: '2-digit', hourCycle: 'h23' }).format(guess + h * 3600000)) === hour);
-    return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' }).format(guess + offset * 3600000);
+    return guess + offset * 3600000;
   }
+  const newYorkTime = (h, m) => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' }).format(newYork(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(Date.now()), h, m));
   $('event-guide').innerHTML = '<table><thead><tr><th>Importance</th><th>News</th><th>Usual time</th><th>What it tells you</th></tr></thead><tbody>' + RELEASES.map(([level, name, h, m, why]) => `<tr><td><span class="impact ${level}">${level === 'high' ? 'High' : 'Medium'}</span></td><td>${name}</td><td>${newYorkTime(h, m)}</td><td>${why}</td></tr>`).join('') + '</tbody></table>';
   $('event-note').textContent = `Usual times, shown in your time (${zone}). They shift by an hour when US clocks change, so check the calendar above for the exact date and time.`;
+
+  // ---- Fed watch: decision days from the Federal Reserve's revised 2027 schedule (12 November 2026). 26-27 October has no decision. ----
+  const FED = ['2027-01-27', '2027-03-17', '2027-04-28', '2027-06-09', '2027-07-28', '2027-09-15', '2027-11-17'].map((d) => newYork(d, 14, 0));
+  function drawFed() {
+    const next = FED.find((t) => t > Date.now()), long = new Intl.DateTimeFormat(document.documentElement.lang === 'ur' ? 'ur-PK-u-nu-latn' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+    if (!next) { $('fed-count').textContent = 'To be announced'; $('fed-when').textContent = 'Check the Federal Reserve calendar for the next schedule.'; $('fed-dates').replaceChildren(); return; }
+    const hours = Math.floor((next - Date.now()) / 3600000);
+    $('fed-count').textContent = hours >= 48 ? `${Math.floor(hours / 24)} days` : `${hours}h ${Math.floor((next - Date.now()) / 60000) % 60}m`;
+    $('fed-when').textContent = `${long.format(next)}, your time`;
+    $('fed-dates').innerHTML = FED.filter((t) => t > Date.now()).map((t) => `<li><span>${long.format(t)}</span></li>`).join('');
+  }
+  drawFed(); setInterval(drawFed, 60000);
+
+  // ---- Headlines from GDELT, a free public news index. It allows about one request every five seconds. ----
+  const SOURCES = ['reuters.com', 'apnews.com', 'cnbc.com', 'bloomberg.com', 'bbc.com', 'cnn.com', 'theguardian.com', 'aljazeera.com', 'marketwatch.com', 'foxbusiness.com', 'politico.com', 'yahoo.com'];
+  const TOPICS = { trump: 'trump (tariff OR tariffs OR fed OR dollar OR economy OR trade OR oil OR china OR sanctions)', fed: '("federal reserve" OR fomc OR "interest rates")' };
+  const waiting = {}; let lastRequest = 0;
+  function drawHeadlines(topic, items, at) {
+    const host = document.querySelector(`[data-headlines=${topic}]`), list = document.createElement('ul'), when = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    list.className = 'headlines';
+    for (const item of items) { const li = document.createElement('li'), time = document.createElement('time'), box = document.createElement('div'), a = document.createElement('a'), source = document.createElement('small'); time.textContent = when.format(item.at); a.href = item.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = item.title; source.textContent = item.source; box.append(a, source); li.append(time, box); list.append(li); }
+    const note = document.createElement('p'); note.className = 'muted'; note.textContent = `Found by GDELT, checked ${when.format(at)}. Times show when each story was found.`;
+    host.replaceChildren(list, note);
+  }
+  async function loadHeadlines(topic) {
+    const key = `taurus-headlines-${topic}`, saved = store.get(key, null);
+    if (saved?.items?.length) drawHeadlines(topic, saved.items, saved.at);
+    if (waiting[topic] || saved && Date.now() - saved.at < 600000) return;
+    waiting[topic] = true;
+    try {
+      const pause = Math.max(0, lastRequest + 6000 - Date.now()); lastRequest = Date.now() + pause;
+      if (pause) await new Promise((ok) => setTimeout(ok, pause));
+      const query = `${TOPICS[topic]} (${SOURCES.map((d) => `domainis:${d}`).join(' OR ')}) sourcelang:english`;
+      const response = await fetch(`https://api.gdeltproject.org/api/v2/doc/doc?${new URLSearchParams({ query, mode: 'artlist', format: 'json', sort: 'datedesc', timespan: '3d', maxrecords: '60' })}`, { signal: AbortSignal.timeout(20000) });
+      const seen = new Set(), items = [];
+      for (const a of (await response.json()).articles || []) {
+        const title = String(a.title || '').replace(/\s+([,.:;!?'’%])/g, '$1').trim(), id = title.toLowerCase().slice(0, 60), d = String(a.seendate).match(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)/);
+        if (!title || !d || seen.has(id) || !/^https?:\/\//.test(a.url)) continue;
+        seen.add(id); items.push({ title, url: a.url, source: a.domain, at: Date.UTC(d[1], d[2] - 1, d[3], d[4], d[5]) }); if (items.length === 20) break;
+      }
+      if (!items.length) throw new Error('empty');
+      store.set(key, { at: Date.now(), items }); drawHeadlines(topic, items, Date.now());
+    } catch {
+      if (!saved?.items?.length) document.querySelector(`[data-headlines=${topic}]`).innerHTML = `<p class="empty">Headlines did not load. Try again in a minute, or <a href="https://news.google.com/search?q=${topic === 'trump' ? 'Trump%20economy' : 'Federal%20Reserve'}" target="_blank" rel="noopener noreferrer">open Google News</a>.</p>`;
+    } finally { waiting[topic] = false; }
+  }
 
   // ---- lot size calculator ----
   // label: [contract size, pip size, quoted in JPY, sample entry, sample stop]
@@ -161,6 +268,7 @@
   const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
   function drawJournal() {
     $('journal-count').textContent = String(entries.length).padStart(2, '0');
+    $('journal-latest').innerHTML = entries.length ? entries.slice(0, 4).map((e) => `<li><span><b>${escapeHtml(e.symbol)}</b><small>${escapeHtml((e.setup || e.note || 'No details').slice(0, 60))}</small></span><small class="end">${escapeHtml(e.date)}</small></li>`).join('') : '<li><small>Your latest trade notes appear here.</small></li>';
     $('journal-list').innerHTML = entries.length ? '<table><thead><tr><th>Date</th><th>Symbol</th><th>Observation</th><th>Note</th><th></th></tr></thead><tbody>' + entries.map((e, i) => `<tr><td>${escapeHtml(e.date)}</td><td>${escapeHtml(e.symbol)}</td><td>${escapeHtml(e.setup || '—')}</td><td style="white-space:normal">${escapeHtml(e.note || '—')}</td><td><button class="secondary" type="button" data-delete="${i}">Delete</button></td></tr>`).join('') + '</tbody></table>' : '<p class="empty">No notes saved on this device yet.</p>';
   }
   $('journal-list').addEventListener('click', (e) => { const i = e.target.dataset?.delete; if (i === undefined || !confirm('Delete this note?')) return; entries.splice(Number(i), 1); store.set(JOURNAL, entries); drawJournal(); });

@@ -28,6 +28,9 @@
     currentUser = null; profile = null; signals = []; signalsList.replaceChildren(); $('vip-performance-list').replaceChildren(); $('admin-user-list').replaceChildren(); $('request-list').replaceChildren();
     $('account-label').textContent = ''; $('signin-button').hidden = false; $('signout-button').hidden = true;
     $('vip-locked').hidden = false; $('vip-content').hidden = true; $('vip-invite').hidden = false;
+    $('tab-admin').hidden = true; document.querySelectorAll('.admin-only').forEach((el) => { el.hidden = true; }); for (const id of ['vip-update-list', 'vip-video-list', 'challenge-list']) $(id).replaceChildren();
+    $('home-report').hidden = true; $('home-report-body').replaceChildren();
+    resetChat(); loadNotices();
     renderClaims([]);
   };
 
@@ -90,17 +93,22 @@
     const isVip = Boolean(data.is_admin || data.vip_access);
     $('vip-locked').hidden = isVip;
     $('vip-content').hidden = !isVip;
-    $('vip-tab-admin').hidden = !data.is_admin;
+    $('vip-tab-admin').hidden = $('tab-admin').hidden = !data.is_admin;
+    document.querySelectorAll('.admin-only').forEach((el) => { el.hidden = !data.is_admin; });
     $('vip-signal-form').hidden = !data.is_admin; $('vip-create-title').hidden = !data.is_admin;
     $('vip-invite').hidden = isVip;
     $('signout-button').hidden = false;
     if (isVip) await loadPerformanceSettings();
-    await Promise.all([loadSignals(), loadCommunity()]);
+    await Promise.all([loadSignals(), loadCommunity(), loadRooms(), loadNotices(), resetChat()]);
+    if (data.is_admin && location.hash === '#admin') loadAdminUsers();
   }
 
-  $('tab-vip').addEventListener('click', () => {
-    if (profile?.is_admin) loadAdminUsers();
+  window.addEventListener('taurus:page', ({ detail }) => {
+    if (detail === 'admin') loadAdminUsers();
+    if (['vip-updates', 'videos', 'challenges'].includes(detail)) loadRooms();
+    if (detail === 'support' && !chatOpen()) toggleChat(true);
   });
+  $('support-open').addEventListener('click', () => toggleChat(true));
 
   async function loadSignals() {
     if (!profile || !(profile.is_admin || profile.vip_access)) return;
@@ -145,6 +153,11 @@
     $('vip-total-pips').textContent = calculated.length ? amountText(totalPips, 1) : '—';
     $('vip-total-usd').textContent = usdResults.length ? `${totalUsd >= 0 ? '+' : ''}$${amountText(totalUsd)}` : '—';
     $('vip-current-balance').textContent = usdResults.length ? `${amountText(startingBalance + totalUsd)} USDT` : `${amountText(startingBalance)} USDT`;
+    const wins = reviewed.filter((s) => s.outcome === 'Win').length, losses = reviewed.filter((s) => s.outcome === 'Loss').length, even = reviewed.length - wins - losses;
+    $('home-report').hidden = !(profile?.is_admin || profile?.vip_access);
+    $('home-report-body').innerHTML = `<div class="stats"><div><small>Win rate</small><strong>${reviewed.length ? `${Math.round(wins / reviewed.length * 100)}%` : '—'}</strong></div><div><small>Signals</small><strong>${signals.length}</strong></div><div><small>Closed</small><strong>${reviewed.length}</strong></div><div><small>Open</small><strong>${signals.length - reviewed.length}</strong></div></div>`
+      + (reviewed.length ? `<div class="ratio"><i class="w" style="flex:${wins}"></i><i class="b" style="flex:${even}"></i><i class="l" style="flex:${losses}"></i></div><div class="ratio-key"><span>${wins} wins</span><span>${even} breakeven</span><span>${losses} losses</span></div>` : '<p class="empty">Results appear after the first signal closes.</p>')
+      + `<ul class="rows">${reviewed.slice(0, 4).map((s) => { const c = calculateSignal(s); return `<li><span><b>${escapeHtml(s.symbol)}</b><small>${escapeHtml(s.direction || '')}</small></span><span class="end"><b class="${s.outcome === 'Win' ? 'up' : s.outcome === 'Loss' ? 'down' : ''}">${c ? `${c.pips >= 0 ? '+' : ''}${amountText(c.pips, 1)} pips` : escapeHtml(s.outcome)}</b><small>${escapeHtml(s.outcome)}</small></span></li>`; }).join('')}</ul>`;
     const performance = $('vip-performance-list');
     performance.innerHTML = signals.length ? '<table><thead><tr><th>Signal</th><th>Symbol / side</th><th>Entry · target · stop</th><th>Result</th><th>Net pips</th><th>Est. P/L USD</th></tr></thead><tbody>' + signals.map((s) => {
       const result = calculateSignal(s);
@@ -437,8 +450,147 @@
     say('referral-message', `${numbers.length} account numbers saved.`); await loadRequests();
   });
 
+  // ---- The bell: public updates, and VIP announcements for members who can read them ----
+  let noticeRun = 0;
+  async function loadNotices() {
+    const run = ++noticeRun, vip = profile && (profile.is_admin || profile.vip_access);
+    const [open, members] = await Promise.all([client.from('announcements').select('id,title,body,created_at').order('id', { ascending: false }).limit(15), vip ? client.from('vip_posts').select('id,title,body,created_at').eq('kind', 'announcement').order('id', { ascending: false }).limit(15) : { data: [] }]);
+    if (run !== noticeRun) return;
+    const all = [...(open.data || []).map((n) => ({ ...n, page: 'news', who: 'For everyone' })), ...(members.data || []).map((n) => ({ ...n, page: 'vip-updates', who: 'VIP members' }))].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)).slice(0, 15);
+    let seen = 0; try { seen = Number(localStorage.getItem('taurus-notices-seen')) || 0; } catch { /* count everything */ }
+    const fresh = all.filter((n) => Date.parse(n.created_at) > seen).length;
+    $('bell-badge').hidden = !fresh; $('bell-badge').textContent = fresh; $('bell').dataset.newest = all.length ? Date.parse(all[0].created_at) : '';
+    $('bell-list').replaceChildren(...(all.length ? all.map((n) => { const b = node('button', '', Date.parse(n.created_at) > seen ? 'new' : ''); b.type = 'button'; b.append(node('b', n.title, 'note-title')); if (n.body) b.append(node('span', n.body.slice(0, 110), 'note-title')); b.append(node('small', n.who), node('small', new Date(n.created_at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))); b.addEventListener('click', () => { toggleBell(false); document.getElementById(`tab-${n.page}`).click(); }); return b; }) : [node('p', 'Nothing new right now.', 'empty')]));
+  }
+  function toggleBell(open) {
+    $('bell').hidden = !open; $('bell-button').setAttribute('aria-expanded', String(open));
+    if (open && $('bell').dataset.newest) { try { localStorage.setItem('taurus-notices-seen', $('bell').dataset.newest); } catch { /* it will show as new again */ } $('bell-badge').hidden = true; }
+  }
+  $('bell-button').addEventListener('click', () => toggleBell($('bell').hidden));
+  document.addEventListener('click', (e) => { if (!$('bell').hidden && !e.target.closest('#bell,#bell-button')) toggleBell(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleBell(false); });
+  setInterval(() => { if (!document.hidden && $('bell').hidden) loadNotices(); }, 120000);
+
+  // ---- VIP rooms: announcements, learning videos and challenges ----
+  const youtubeId = (value) => { try { const u = new URL(value), host = u.hostname.replace(/^(www|m)\./, ''); const id = host === 'youtu.be' ? u.pathname.slice(1) : host === 'youtube.com' ? u.searchParams.get('v') || u.pathname.match(/^\/(?:shorts|live|embed)\/([^/]+)/)?.[1] : ''; return /^[\w-]{11}$/.test(id || '') ? id : ''; } catch { return ''; } };
+  const money = (v) => `$${Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+  const press = (label, style, action) => { const b = node('button', label, style); b.type = 'button'; b.addEventListener('click', action); return b; };
+  const outLink = (label, url) => { const a = node('a', label, 'secondary'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
+  const removeRow = (table, id, what) => press('Delete', 'secondary', async () => { if (!confirm(`Delete ${what}?`)) return; const { error } = await client.from(table).delete().eq('id', id); if (error) alert(error.message); await loadRooms(); });
+
+  async function loadRooms() {
+    if (!profile || !(profile.is_admin || profile.vip_access)) return;
+    const [posts, challenges, updates] = await Promise.all([
+      client.from('vip_posts').select('*').order('id', { ascending: false }).limit(100),
+      client.from('challenges').select('*').order('id', { ascending: false }).limit(30),
+      client.from('challenge_updates').select('*').order('id', { ascending: false }).limit(900)
+    ]);
+    if (!profile) return;
+    const problem = posts.error || challenges.error || updates.error;
+    if (problem) { for (const id of ['vip-update-list', 'vip-video-list', 'challenge-list']) $(id).replaceChildren(node('p', chatProblem(problem), 'empty')); return; }
+    const notes = posts.data.filter((p) => p.kind === 'announcement'), videos = posts.data.filter((p) => p.kind === 'video');
+    $('vip-update-list').replaceChildren(...(notes.length ? notes.map((p) => {
+      const card = node('article', '', 'notice-card'), row = node('div', '', 'row'), url = safeUrl(p.url); card.append(node('h3', p.title), node('small', new Date(p.created_at).toLocaleString(), 'muted'));
+      if (p.body) card.append(node('p', p.body)); if (url) row.append(outLink(/zoom\.us/.test(new URL(url).hostname) ? 'Join on Zoom' : 'Open link', url)); if (profile.is_admin) row.append(removeRow('vip_posts', p.id, `“${p.title}”`)); card.append(row); return card;
+    }) : [node('p', 'No announcements yet.', 'empty')]));
+    $('vip-video-list').replaceChildren(...(videos.length ? videos.map((p) => {
+      const card = node('article', '', 'video'), id = youtubeId(p.url);
+      if (id) { const f = node('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${id}`; f.title = p.title; f.loading = 'lazy'; f.allow = 'encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; card.append(f); }
+      card.append(node('h3', p.title)); if (p.body) card.append(node('p', p.body, 'muted')); if (!id && safeUrl(p.url)) card.append(outLink('Watch', safeUrl(p.url))); if (profile.is_admin) card.append(removeRow('vip_posts', p.id, `“${p.title}”`)); return card;
+    }) : [node('p', 'No videos yet.', 'empty')]));
+    $('challenge-list').replaceChildren(...(challenges.data.length ? challenges.data.map((c) => {
+      const log = updates.data.filter((u) => u.challenge_id === c.id), start = Number(c.start_balance), goal = Number(c.target_balance), balance = log.length ? Number(log[0].balance) : start;
+      const done = Math.max(0, Math.min(100, (balance - start) / (goal - start) * 100)), down = balance < start, change = (balance - start) / start * 100;
+      const card = node('article', '', 'challenge'), bar = node('div', '', `goal${down ? ' loss' : ''}`), fill = node('i'), ends = node('div', '', 'ends');
+      fill.style.width = `${down ? Math.min(100, -change) : done}%`; bar.append(fill); bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', down ? `${Math.abs(change).toFixed(1)}% below the start` : `${done.toFixed(0)}% of the way to the target`);
+      ends.append(node('span', `Start ${money(start)}`), node('span', `Target ${money(goal)}`));
+      card.append(node('h3', c.title), node('p', money(balance), 'big'), node('span', `${change >= 0 ? '+' : ''}${change.toFixed(1)}% since the start, ${down ? 'below the starting balance' : `${done.toFixed(0)}% of the way`}${c.status === 'Active' ? '' : `. ${c.status}`}`, down ? 'down' : 'up'), bar, ends);
+      if (c.notes) { const p = node('p', c.notes, 'muted'); p.style.whiteSpace = 'pre-wrap'; card.append(p); }
+      if (log.length) { const list = node('ul', '', 'rows'); for (const u of log.slice(0, 6)) { const li = node('li'), info = node('span'); info.append(node('b', money(u.balance)), node('small', u.note || 'Balance updated')); li.append(info, node('small', new Date(u.created_at).toLocaleDateString(), 'end')); list.append(li); } card.append(list); }
+      const row = node('div', '', 'row'), url = safeUrl(c.track_url); if (url) row.append(outLink('Live account record', url));
+      if (profile.is_admin) {
+        const form = node('form', '', 'row'), amount = node('input'), note = node('input'), save = node('button', 'Add balance', 'primary'); Object.assign(amount, { type: 'number', min: '0', step: '0.01', required: true, placeholder: 'New balance' }); amount.setAttribute('aria-label', `New balance for ${c.title}`); note.placeholder = 'Note (optional)'; note.maxLength = 300; note.setAttribute('aria-label', 'Note'); save.type = 'submit'; form.append(amount, note, save);
+        form.addEventListener('submit', async (e) => { e.preventDefault(); save.disabled = true; const { error } = await client.from('challenge_updates').insert({ challenge_id: c.id, balance: Number(amount.value), note: note.value.trim() }); if (error) { alert(error.message); save.disabled = false; return; } await loadRooms(); });
+        const status = node('select'); status.setAttribute('aria-label', `Status of ${c.title}`); status.append(...['Active', 'Completed', 'Stopped'].map((v) => new Option(v, v, false, v === c.status))); status.addEventListener('change', async () => { const { error } = await client.from('challenges').update({ status: status.value }).eq('id', c.id); if (error) alert(error.message); await loadRooms(); });
+        card.append(form); row.append(status, removeRow('challenges', c.id, `“${c.title}” and its history`));
+      }
+      card.append(row); return card;
+    }) : [node('p', 'No challenge is running yet.', 'empty')]));
+  }
+  function roomForm(id, table, build) {
+    $(id).addEventListener('submit', async (event) => {
+      event.preventDefault(); const form = event.target, values = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()])), button = form.querySelector('button'), message = form.querySelector('[role=status]');
+      const row = build(values); if (typeof row === 'string') { message.textContent = row; return; }
+      button.disabled = true; const { error } = await client.from(table).insert(row); button.disabled = false;
+      if (error) { message.textContent = chatProblem(error); return; } form.reset(); message.textContent = 'Published.'; await loadRooms();
+    });
+  }
+  roomForm('vip-update-form', 'vip_posts', (v) => ({ kind: 'announcement', ...v }));
+  roomForm('vip-video-form', 'vip_posts', (v) => youtubeId(v.url) ? { kind: 'video', ...v } : 'That is not a YouTube video link.');
+  roomForm('challenge-form', 'challenges', (v) => Number(v.target_balance) > Number(v.start_balance) ? { ...v, start_balance: Number(v.start_balance), target_balance: Number(v.target_balance) } : 'The target must be higher than the starting balance.');
+
+  // ---- Messages: each member has one private conversation with the admins (supabase/migrations/20270103_vip_rooms.sql) ----
+  let thread = null, chatRun = 0;
+  const chatOpen = () => !$('chat').hidden;
+  const badge = (n) => { $('chat-badge').hidden = !n; $('chat-badge').textContent = n > 99 ? '99+' : n; $('chat-button').setAttribute('aria-label', n ? `Messages, ${n} unread` : 'Messages'); };
+  const chatProblem = (error) => /find the (table|function)|does not exist/i.test(error.message) ? (profile?.is_admin ? 'This part is not set up yet. Run supabase/migrations/20270103_vip_rooms.sql in the Supabase SQL editor.' : 'This part is not available yet.') : error.message;
+
+  async function refreshChat() {
+    const run = ++chatRun, body = $('chat-body');
+    const stale = () => run !== chatRun;
+    if (!profile) {
+      badge(0); if (!chatOpen()) return;
+      const go = node('button', 'Sign in or create an account', 'primary'); go.type = 'button'; go.addEventListener('click', () => { toggleChat(false); openAuth(); });
+      $('chat-form').hidden = true; $('chat-back').hidden = true; say('chat-title', 'TTW Team'); body.replaceChildren(node('p', 'Sign in to message the TTW Team. Only you and the team can read it.', 'muted'), go); return;
+    }
+    const me = profile.is_admin ? thread?.id : currentUser.id;
+    if (profile.is_admin) {
+      const { data, error } = await client.rpc('support_threads'); if (stale()) return;
+      if (error) { badge(0); if (chatOpen()) { $('chat-form').hidden = true; body.replaceChildren(node('p', chatProblem(error), 'muted')); } return; }
+      badge(data.reduce((n, t) => n + Number(t.unread), 0));
+      if (!chatOpen()) return;
+      if (!thread) {
+        $('chat-form').hidden = true; $('chat-back').hidden = true; say('chat-title', 'Member messages');
+        body.replaceChildren(...(data.length ? data.sort((a, b) => b.last_at.localeCompare(a.last_at)).map((t) => {
+          const b = node('button', '', 'thread'), info = node('span'); b.type = 'button'; info.append(node('b', t.email), node('small', t.last_body)); b.append(info); if (Number(t.unread)) b.append(node('i', String(t.unread)));
+          b.addEventListener('click', () => { thread = { id: t.member_id, email: t.email }; body.replaceChildren(); refreshChat(); }); return b;
+        }) : [node('p', 'No member has sent a message yet.', 'muted')]));
+        return;
+      }
+    }
+    const { data, error } = await client.from('support_messages').select('id,from_admin,body,created_at,read_at').eq('member_id', me).order('id', { ascending: false }).limit(200); if (stale()) return;
+    if (error) { badge(0); if (chatOpen()) { $('chat-form').hidden = true; body.replaceChildren(node('p', chatProblem(error), 'muted')); } return; }
+    const unread = data.filter((m) => m.from_admin !== profile.is_admin && !m.read_at).length;
+    if (!profile.is_admin) badge(chatOpen() ? 0 : unread);
+    if (!chatOpen()) return;
+    say('chat-title', profile.is_admin ? thread.email : 'TTW Team'); $('chat-back').hidden = !profile.is_admin; $('chat-form').hidden = false;
+    const last = String(data[0]?.id ?? 'none'), atEnd = body.scrollHeight - body.scrollTop - body.clientHeight < 60;
+    if (body.dataset.last !== `${me}:${last}` || !body.childElementCount) {
+      body.dataset.last = `${me}:${last}`;
+      body.replaceChildren(...(data.length ? [...data].reverse().map((m) => { const el = node('div', m.body, `bubble${m.from_admin === profile.is_admin ? ' mine' : ''}`); el.append(node('small', new Date(m.created_at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))); return el; }) : [node('p', 'Ask about VIP, your account or a signal. Never send a trading password.', 'muted')]));
+      if (atEnd || unread) body.scrollTop = body.scrollHeight;
+    }
+    if (unread) { await client.rpc('mark_messages_read', { p_member: me }); if (profile?.is_admin && !stale()) refreshChat(); }
+  }
+  function toggleChat(open) { $('chat').hidden = !open; $('chat-button').setAttribute('aria-expanded', String(open)); say('chat-note', ''); delete $('chat-body').dataset.last; if (open) refreshChat().then(() => { if (!$('chat-form').hidden) $('chat-text').focus(); }); else $('chat-button').focus(); }
+  function resetChat() { thread = null; $('chat-body').replaceChildren(); delete $('chat-body').dataset.last; $('chat-text').value = ''; return refreshChat(); }
+  $('chat-button').addEventListener('click', () => toggleChat(!chatOpen()));
+  $('chat-close').addEventListener('click', () => toggleChat(false));
+  $('chat-back').addEventListener('click', () => { thread = null; $('chat-body').replaceChildren(); say('chat-note', ''); refreshChat(); });
+  $('chat').addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleChat(false); });
+  $('chat-text').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(hover:hover)').matches) { e.preventDefault(); $('chat-form').requestSubmit(); } });
+  $('chat-form').addEventListener('submit', async (event) => {
+    event.preventDefault(); const body = $('chat-text').value.trim(), button = event.target.querySelector('button'); if (!body || !profile) return;
+    button.disabled = true;
+    const { error } = await client.from('support_messages').insert({ member_id: profile.is_admin ? thread.id : currentUser.id, from_admin: profile.is_admin, body });
+    button.disabled = false; say('chat-note', error ? chatProblem(error) : ''); if (error) return;
+    $('chat-text').value = ''; $('chat-body').scrollTop = $('chat-body').scrollHeight; await refreshChat();
+  });
+  setInterval(() => { if (profile && !document.hidden) refreshChat(); }, 20000);
+
   // ---- Admin backup: one ZIP with CSV files for Excel, backup.json for restoring, and signal attachments ----
-  const BACKUP_TABLES = { profiles: ['user_id'], brokers: ['id'], vip_requests: ['id'], referral_accounts: ['broker_id', 'account_number'], announcements: ['id'], vip_signals: ['id'], vip_signal_files: ['id'], vip_performance_settings: ['id'] };
+  const BACKUP_TABLES = { profiles: ['user_id'], brokers: ['id'], vip_requests: ['id'], referral_accounts: ['broker_id', 'account_number'], announcements: ['id'], vip_signals: ['id'], vip_signal_files: ['id'], vip_performance_settings: ['id'], support_messages: ['id'], vip_posts: ['id'], challenges: ['id'], challenge_updates: ['id'] };
+  const LATER_TABLES = ['support_messages', 'vip_posts', 'challenges', 'challenge_updates']; // may not exist until their SQL file has been run
   async function readAll(table, keys) {
     const rows = [];
     for (;;) {
@@ -480,7 +632,7 @@
     const button = $('backup-button'), text = new TextEncoder(); button.disabled = true;
     try {
       const data = {}, files = [], missed = [];
-      for (const [table, keys] of Object.entries(BACKUP_TABLES)) { say('backup-message', `Reading ${table.replaceAll('_', ' ')}…`); data[table] = await readAll(table, keys); }
+      for (const [table, keys] of Object.entries(BACKUP_TABLES)) { say('backup-message', `Reading ${table.replaceAll('_', ' ')}…`); try { data[table] = await readAll(table, keys); } catch (error) { if (!LATER_TABLES.includes(table) || !/find the table|does not exist/i.test(error.message)) throw error; } }
       // Members cannot read each other, so an incomplete member list would mean the admin rules are not working.
       if (!data.profiles.length) throw new Error('The member list came back empty.');
       for (const [table, rows] of Object.entries(data)) files.push({ name: `${table}.csv`, bytes: text.encode(toCsv(rows)) });

@@ -8,16 +8,18 @@ Static site published with GitHub Pages from `main`. Sign-in and VIP data use Su
 
 ## Set up the referral features
 
-Run `supabase/migrations/20270101_referral_vip.sql` once in the Supabase SQL editor. It only adds tables and functions. Then open the Admin tab and save your referral links.
+Run the files in `supabase/migrations/` once each, in name order, in the Supabase SQL editor: `20270101` referrals, `20270102` signal columns, `20270103` messages, VIP announcements, videos and challenges. It only adds tables and functions. Then open the Admin tab and save your referral links.
 
 A match with the referral list shows that the account is in your list, not that the member owns it. Question anything that looks odd.
 
 ## Files
 
-`index.html` page, `site.js` public tools, `supabase-client.js` sign-in, VIP and admin, `taurus-trading.apk` Android app that opens this site. Site changes appear in the app without a new APK. Never upload the app signing key or a Supabase secret key here.
+`index.html` page, `site.css` look, `i18n.js` Urdu, `site.js` public tools, `supabase-client.js` sign-in, VIP and admin, `taurus-trading.apk` Android app that opens this site. Site changes appear in the app without a new APK. Never upload the app signing key or a Supabase secret key here.
 
 `scene.js` is the 3D home scene, bundled with three.js. `hero-wide.webp` and `hero-tall.webp` are still pictures of it for devices that cannot run it.
 
 ## Backup
 
 Admin > Backup downloads a ZIP: one CSV per table for Excel, `backup.json` with the exact data for restoring, and the signal attachments. It does not hold passwords; Supabase keeps those. The file has members' emails and account numbers, so never upload it here.
+
+Fed decision days are listed in `site.js` (`FED`) and need a yearly update from federalreserve.gov. Trump and Fed headlines come from the GDELT news index.

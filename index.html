@@ -3,169 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a1626">
+  <meta name="theme-color" content="#e6ebf2">
   <meta name="description" content="TAURUS TRADING WORLD — live market charts, news, economic calendar and trading tools, with VIP signals for referred members.">
   <title>TAURUS TRADING WORLD</title>
   <link rel="icon" href="taurus-trading-world-logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
-  <style>
-    :root{--vault:#0a1626;--plate:#12233a;--plate2:#182d49;--edge:#2b4464;--ivory:#f5f0e3;--muted:#a9b8cc;--gold:#e0b45a;--gold-deep:#8a6323;--jade:#62c8b0;--rust:#f0a08a;color-scheme:dark}
-    *{box-sizing:border-box}
-    html{background:var(--vault)}
-    body{margin:0;min-height:100vh;color:var(--ivory);background:var(--vault);font:400 16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
-    button,input,textarea,select{font:inherit}
-    a{color:var(--gold)}
-    :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-    h1,h2,h3{line-height:1.15;margin:0;font-weight:750;font-stretch:112%}
-    [hidden]{display:none!important}
-
-    /* header */
-    .top{position:sticky;top:0;z-index:20;background:var(--vault);border-bottom:1px solid var(--edge)}
-    .top-in{max-width:1320px;margin:auto;padding:10px 24px;display:flex;align-items:center;gap:22px}
-    .brand{display:flex;align-items:center;gap:11px;flex:none;background:none;border:0;padding:0;color:var(--ivory);cursor:pointer;text-align:left}
-    .brand span.coin{width:46px;height:46px;border-radius:50%;background:url(taurus-trading-world-logo.png) top/100% auto no-repeat;box-shadow:0 3px 0 var(--gold-deep),0 8px 14px #0007}
-    .brand b{font-size:16px;font-weight:800;font-stretch:118%;line-height:1.15}
-    .side-nav{display:flex;flex-wrap:wrap;gap:2px;flex:1}
-    .side-nav button{border:0;background:none;color:var(--muted);padding:9px 10px;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
-    .side-nav button:hover{color:var(--ivory);background:var(--plate2)}
-    .side-nav button[aria-selected=true]{color:var(--vault);background:var(--gold)}
-    .account-bar{display:flex;align-items:center;gap:10px;flex:none;font-size:14px;color:var(--muted)}
-    #account-label{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .dock{display:none}
-
-    /* layout */
-    main{max-width:1320px;margin:auto;padding:0 24px 48px}
-    .page-head{padding:44px 0 10px}
-    .page-head h1{font-size:clamp(30px,4.4vw,50px);font-weight:820;font-stretch:122%;letter-spacing:-.02em}
-    .lead{color:var(--muted);font-size:18px;margin:10px 0 0;max-width:60ch}
-    .hero{position:relative;margin:0 calc(50% - 50vw);height:min(78vh,680px);min-height:520px;overflow:hidden;background:#0a1626 url(hero-wide.webp) center/cover no-repeat}
-    .hero.live{background-image:none}
-    .hero::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--vault));pointer-events:none}
-    .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 62%,#1d3a61 0,transparent 70%);z-index:-0}
-    .hero:not(.live)::before{display:none}
-    .hero canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:pan-y}
-    .hero-copy{position:relative;z-index:1;max-width:1320px;height:100%;margin:auto;padding:0 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;pointer-events:none}
-    .hero-copy>*{pointer-events:auto}
-    .hero h1{font-size:clamp(40px,6.1vw,84px);line-height:.98;font-weight:850;font-stretch:125%;letter-spacing:-.035em;max-width:8.6em;text-wrap:balance}
-    .hero h1 span{display:block}
-    .hero .lead{max-width:34ch;font-size:19px;color:#c9d5e5;margin:20px 0 26px}
-    .hero-actions,.auth-actions{display:flex;gap:12px;flex-wrap:wrap}
-    .auth-actions{margin-top:16px}
-
-    /* struck metal: everything you press has thickness and sinks when pressed */
-    .primary,.secondary{display:inline-block;border:0;border-radius:7px;padding:11px 18px;font-weight:700;font-size:16px;line-height:1.3;text-decoration:none;cursor:pointer;transition:transform .08s,box-shadow .08s}
-    .primary{color:#1d1503;background:linear-gradient(#f3d287,#d5a441);box-shadow:inset 0 1px 0 #fff3cf,0 5px 0 var(--gold-deep),0 12px 20px #0006}
-    .secondary{color:var(--ivory);background:linear-gradient(#26425f,#1b3350);box-shadow:inset 0 1px 0 #4a6a8d,0 4px 0 #0b1a2c,0 9px 16px #0005}
-    .primary:hover{background:linear-gradient(#f9dd9c,#deb052)}.secondary:hover{background:linear-gradient(#2e4d6e,#213c5d)}
-    .primary:active{transform:translateY(5px);box-shadow:inset 0 1px 0 #fff3cf,0 0 0 var(--gold-deep)}
-    .secondary:active{transform:translateY(4px);box-shadow:inset 0 1px 0 #4a6a8d,0 0 0 #0b1a2c}
-    button:disabled{opacity:.55;cursor:wait}
-    .panel{background:linear-gradient(165deg,var(--plate2),var(--plate) 45%);border-radius:14px;padding:24px;margin:22px 0;box-shadow:inset 0 1px 0 #3a5678,inset 0 0 0 1px #223a58,0 6px 0 #07101c,0 24px 40px #0005}
-    .panel h2,.section-title{font-size:21px;margin:0 0 6px}
-    .muted{color:var(--muted);font-size:15px;margin:8px 0}
-    .two-col{display:grid;grid-template-columns:3fr 2fr;gap:22px;align-items:start}.two-col .panel{margin:0}
-    .widget,#advanced-chart{width:100%;margin-top:14px;border-radius:8px;overflow:hidden}
-    .hero+.widget{margin:0 0 6px;border-radius:0}
-    #advanced-chart{height:min(78vh,760px);min-height:560px}
-    #vip-invite{display:grid;grid-template-columns:1fr auto;gap:4px 30px;align-items:center;background:linear-gradient(120deg,#4a3715,#1c2c42 60%);box-shadow:inset 0 1px 0 #b9924a,inset 0 0 0 1px #6b5225,0 6px 0 #07101c,0 24px 40px #0005}
-    #vip-invite h2{font-size:25px}#vip-invite p{max-width:62ch;color:#dcd3bf;grid-column:1}#vip-invite button{grid-area:1/2/3/3}
-
-    .sessions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
-    .session{border-radius:8px;padding:14px 16px;background:#0c1b2e;box-shadow:inset 0 2px 5px #0008,inset 0 0 0 1px #1f3654}
-    .session b{display:block;font-size:18px}.session small{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
-    .session em{float:right;font-style:normal;font-weight:700;font-size:14px;color:var(--muted)}
-    .session.open{background:linear-gradient(#1f5a50,#174339);box-shadow:inset 0 1px 0 #5fbba6,0 4px 0 #09211c}
-    .session.open em,.match{color:#9cf0db}.session.open small{color:#c9ebe3}
-
-    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
-    .vip-performance-metrics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-    .metric{border-radius:8px;padding:14px 16px;background:#0c1b2e;box-shadow:inset 0 2px 5px #0008,inset 0 0 0 1px #1f3654}
-    .metric small{display:block;color:var(--muted);font-size:14px;margin-bottom:4px}
-    .metric strong{font-size:27px;font-weight:780;font-stretch:110%;font-variant-numeric:tabular-nums;color:var(--gold)}
-
-    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-    .field{display:grid;gap:6px;font-size:15px;font-weight:600;color:#d3ddea;align-content:start}
-    input,textarea,select{width:100%;border:1px solid #365375;border-radius:7px;background:#0b192b;color:var(--ivory);padding:11px 12px;font-weight:400;box-shadow:inset 0 2px 4px #0007}
-    input::placeholder,textarea::placeholder{color:#8194ad}
-    input:focus,textarea:focus,select:focus{border-color:var(--gold);outline:2px solid var(--gold);outline-offset:0}
-    textarea{min-height:110px;resize:vertical}
-    input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;accent-color:var(--gold);box-shadow:none}
-    input[type=file]{padding:8px}
-    .file-hint{font-size:14px;font-weight:400;color:var(--muted);margin:8px 0 0}
-    .chart-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
-    .chart-controls label{font-weight:600}.chart-controls select{width:auto;min-width:220px}
-    .feed-badge,.feed-dot{display:none}
-    .chart-credit{font-size:14px;color:var(--muted);margin:10px 0 0}
-
-    .checklist{display:grid;gap:8px;margin-top:12px}
-    .checklist label{display:flex;gap:12px;align-items:center;min-height:46px;padding:8px 12px;border-radius:7px;background:#0c1b2e;cursor:pointer}
-    .checklist label:has(input:checked){background:#3a2e17;color:#f6e3b8}
-    .checklist-summary{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:15px}
-    .checklist-summary progress{height:9px;min-width:100px;flex:1;accent-color:var(--gold)}
-    .checklist-summary .secondary{padding:7px 12px;font-size:15px}
-
-    .table-wrap{overflow-x:auto;margin-top:16px}
-    table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px;font-variant-numeric:tabular-nums}
-    th,td{text-align:left;padding:12px;border-bottom:1px solid #26405f;white-space:nowrap}
-    th{color:var(--muted);font-weight:600}
-    .empty{color:var(--muted);padding:12px 0;margin:0}
-    .steps{margin:12px 0;padding-left:22px}.steps li{margin:7px 0;padding-left:4px}.steps li::marker{color:var(--gold);font-weight:800}
-    .broker{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-radius:10px;padding:18px 20px;margin-top:14px;background:#0c1b2e;box-shadow:inset 0 0 0 1px #2b4464}
-    .broker h3{font-size:24px;font-weight:820}.broker p{margin:4px 0 0}
-    .post{border-left:4px solid var(--gold);padding-left:15px;margin-top:16px}
-    .post h3{font-size:18px}.post p{margin:5px 0 0;white-space:pre-wrap}
-    .request,.upload-card{border-radius:10px;padding:18px;margin-top:14px;background:#0c1b2e;box-shadow:inset 0 0 0 1px #2b4464}
-    .upload-list{margin-top:18px}.upload-card h3{font-size:20px}.upload-meta{font-size:15px;color:var(--gold);margin:4px 0 10px}
-    .upload-files,.upload-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
-    .upload-file{border:1px solid #365375;border-radius:7px;padding:8px 11px;font-size:15px;text-decoration:none}
-    .upload-preview{display:block;max-width:100%;max-height:340px;border-radius:8px;margin-top:14px}
-    .vip-status{width:auto}
-    .vip-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 22px;border-bottom:1px solid #2b4464}
-    .vip-tabs button{border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);padding:9px 14px;font-weight:700;cursor:pointer}
-    .vip-tabs button[aria-selected=true]{border-color:var(--gold);color:var(--ivory)}
-    .vip-note{background:#33290f;color:#f3e3bd;border-radius:10px;padding:18px;margin:16px 0}
-    .subhead{margin-top:38px!important}.warn{color:var(--rust);margin:10px 0 0}.warn:empty{display:none}
-    .impact{display:inline-flex;align-items:center;gap:7px;font-weight:700;white-space:nowrap}
-    .impact::before{content:"";width:17px;height:13px;border-radius:2px;background:currentColor;clip-path:polygon(0 0,42% 0,54% 18%,100% 18%,100% 100%,0 100%)}
-    .impact.high{color:#ff7a6b}.impact.medium{color:#ffb454}.impact.low{color:#f3dc6b}
-    .legend{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:14px;font-size:15px}
-    #event-guide td{white-space:normal;vertical-align:top}#event-guide td:first-child,#event-guide td:nth-child(3){white-space:nowrap}
-    .foot{border-top:1px solid #26405f;padding-top:20px;margin-top:38px;color:var(--muted);font-size:14px;max-width:90ch}
-
-    .auth-wrap{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(70% 60% at 50% 20%,#1d3a61,var(--vault))}
-    .auth-card{width:min(100%,500px);background:linear-gradient(165deg,var(--plate2),var(--plate));border-radius:16px;padding:clamp(22px,5vw,38px);box-shadow:inset 0 1px 0 #4a6a8d,0 9px 0 #07101c,0 34px 60px #0008}
-    .auth-brand{display:block;width:96px;height:96px;object-fit:cover;object-position:top;border-radius:50%;margin-bottom:18px;box-shadow:0 5px 0 var(--gold-deep),0 14px 22px #0008}
-    .auth-card h1{font-size:30px;font-weight:800}.auth-message{min-height:24px;color:#f6e3b8}
-
-    @media(max-width:1180px){.top-in{flex-wrap:wrap;gap:8px 20px}.side-nav{order:3;flex:1 0 100%}.brand{margin-right:auto}}
-    @media(max-width:820px){
-      body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
-      .top-in{padding:9px 16px}.brand span.coin{width:40px;height:40px}.brand b{font-size:15px}#account-label{max-width:120px}
-      .account-bar .secondary{padding:8px 13px;font-size:15px}
-      .side-nav{display:none}
-      .menu-open .side-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0}
-      .menu-open .side-nav button{text-align:left;background:var(--plate2);color:var(--ivory);padding:13px 14px;font-size:16px}
-      .menu-open .side-nav button[aria-selected=true]{background:var(--gold);color:var(--vault)}
-      .dock{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:linear-gradient(#1b3350,#10213a);box-shadow:inset 0 1px 0 #4a6a8d,0 -10px 24px #0007;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-      .dock button{border:0;background:none;color:var(--muted);font-size:13px;font-weight:650;padding:7px 2px 6px;border-radius:8px;display:grid;justify-items:center;gap:3px;cursor:pointer}
-      .dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-      .dock button[aria-current=page],.dock button[aria-expanded=true]{color:var(--gold)}
-      main{padding:0 16px 28px}.page-head{padding-top:28px}
-      .hero{height:640px;min-height:0;background-image:url(hero-tall.webp);background-position:bottom}
-      .hero::before{background:radial-gradient(90% 45% at 50% 72%,#1d3a61 0,transparent 75%)}
-      .hero-copy{padding:30px 16px 0;justify-content:flex-start}.hero .lead{font-size:17px;margin:14px 0 20px}
-      .two-col,.form-grid{grid-template-columns:minmax(0,1fr)}.sessions,.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
-      #vip-invite{grid-template-columns:1fr}#vip-invite button{grid-area:auto;justify-self:start;margin-top:8px}
-      .session em{float:none;display:block}
-      #event-guide table{min-width:0}#event-guide thead{display:none}
-      #event-guide tr{display:grid;grid-template-columns:1fr auto;gap:3px 14px;padding:14px 0;border-bottom:1px solid #26405f}
-      #event-guide td{border:0;padding:0}#event-guide td:nth-child(1){order:2;grid-column:1/-1;font-size:14px}#event-guide td:nth-child(2){order:0;font-weight:700;font-size:16px}#event-guide td:nth-child(3){order:1;color:var(--gold);font-weight:700}#event-guide td:nth-child(4){order:3;grid-column:1/-1;color:var(--muted)}
-      .panel{padding:18px 16px}.metric strong{font-size:23px}
-      .chart-controls select{width:100%}
-    }
-    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Noto+Naskh+Arabic:wght@400..700&display=swap">
+  <link rel="stylesheet" href="site.css?v=4">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('taurus-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
   <section id="auth-screen" class="auth-wrap" aria-labelledby="auth-title" hidden>
@@ -187,64 +32,91 @@
     </div>
   </section>
   <div class="shell" id="site-shell">
-    <header class="top" id="top"><div class="top-in">
-      <button class="brand" type="button" data-open-page="overview" aria-label="Taurus Trading World, home"><span class="coin"></span><b>Taurus<br>Trading World</b></button>
-      <nav class="side-nav" aria-label="Workspace tabs" role="tablist">
-        <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-page="overview">Home</button>
-        <button role="tab" id="tab-news" aria-controls="panel-news" aria-selected="false" data-page="news">News</button>
-        <button role="tab" id="tab-calendar" aria-controls="panel-calendar" aria-selected="false" data-page="calendar">Calendar</button>
-        <button role="tab" id="tab-charts" aria-controls="panel-charts" aria-selected="false" data-page="charts">Live charts</button>
-        <button role="tab" id="tab-watchlist" aria-controls="panel-watchlist" aria-selected="false" data-page="watchlist">Markets</button>
-        <button role="tab" id="tab-risk" aria-controls="panel-risk" aria-selected="false" data-page="risk">Calculator</button>
-        <button role="tab" id="tab-vip" aria-controls="panel-vip" aria-selected="false" data-page="vip">VIP signals</button>
-        <button role="tab" id="tab-join" aria-controls="panel-join" aria-selected="false" data-page="join">Join VIP</button>
-        <button role="tab" id="tab-journal" aria-controls="panel-journal" aria-selected="false" data-page="journal">Journal</button>
-        <button role="tab" id="tab-app" aria-controls="panel-app" aria-selected="false" data-page="app">Get the app</button>
+    <header class="top">
+      <button class="brand" type="button" data-open-page="overview" aria-label="Taurus Trading World, home"><i class="coin"></i><b>Taurus <span>Trading World</span></b></button>
+      <div class="account-bar"><span id="account-label"></span><button class="icon-button" type="button" id="search-button" aria-label="Search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM15.500 15.500L20 20"/></svg></button><button class="icon-button" type="button" id="bell-button" aria-label="Notifications" aria-expanded="false" aria-controls="bell"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><i class="badge" id="bell-badge" hidden></i></button><button class="icon-button lang" type="button" id="lang-button"><span lang="ur">اردو</span></button><button class="icon-button" type="button" id="theme-button" aria-label="Switch between light and dark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg></button><button class="secondary" type="button" id="signin-button">Sign in</button><button class="secondary" type="button" id="signout-button" hidden>Sign out</button></div>
+    </header>
+    <section class="bell" id="bell" aria-label="Notifications" hidden><h2>Notifications</h2><div id="bell-list"><p class="empty">Nothing new right now.</p></div></section>
+    <dialog class="search" id="search" aria-label="Search the site"><input id="search-text" type="search" placeholder="Type a page or a market" aria-label="Search the site" autocomplete="off"><div id="search-list"></div></dialog>
+    <div class="frame">
+    <aside aria-label="Main menu">
+      <nav class="side-nav" aria-label="Main">
+        <button type="button" id="tab-overview" data-page="overview"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Home</button>
+        <div class="nav-group"><button type="button" class="nav-parent" aria-expanded="false" aria-controls="nav-news"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-3 1.500M8 9h5M8 13h5"/></svg>News<svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><div class="nav-kids" id="nav-news" hidden><button type="button" id="tab-news" data-page="news">Live news</button><button type="button" id="tab-calendar" data-page="calendar">Calendar</button><button type="button" id="tab-trump" data-page="trump">Trump news</button><button type="button" id="tab-fed" data-page="fed">Fed watch</button></div></div>
+        <div class="nav-group"><button type="button" class="nav-parent" aria-expanded="false" aria-controls="nav-vip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M4 15L3 7l5 4 4-6 4 6 5-4-1 8z"/></svg>VIP<svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><div class="nav-kids" id="nav-vip" hidden><button type="button" id="tab-vip-updates" data-page="vip-updates">Announcements</button><button type="button" id="tab-vip" data-page="vip">Signals</button><button type="button" id="tab-vip-report" data-page="vip-report">Signal report</button><button type="button" id="tab-challenges" data-page="challenges">Challenges</button><button type="button" id="tab-videos" data-page="videos">Learning videos</button></div></div>
+        <div class="nav-group"><button type="button" class="nav-parent" aria-expanded="false" aria-controls="nav-charts"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v3M7 16v4M17 3v4M17 14v5M4.500 7h5v9h-5zM14.500 7h5v7h-5z"/></svg>Charts<svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><div class="nav-kids" id="nav-charts" hidden><button type="button" id="tab-charts" data-page="charts">Live charts</button><button type="button" id="tab-watchlist" data-page="watchlist">Market quotes</button></div></div>
+        <button type="button" id="tab-risk" data-page="risk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 12h1M12 12h1M16 12h.500M8 16h1M12 16h1M16 16h.500"/></svg>Calculator</button>
+        <button type="button" id="tab-journal" data-page="journal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M12 8h4M12 12h4"/></svg>Journal</button>
+        <button type="button" id="tab-join" data-page="join"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-3.500 2.700-5.500 6-5.500s6 2 6 5.500M18 8v6M15 11h6"/></svg>Join VIP</button>
+        <button type="button" id="tab-support" data-page="support"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0M4 13v4a2 2 0 0 0 2 2h1v-7H5.500M20 13v4a2 2 0 0 1-2 2h-1v-7h1.500M14 21h-3"/></svg>Support team</button>
+        <button type="button" id="tab-app" data-page="app"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v20H7zM11 18h2"/></svg>Get the app</button>
+        <button type="button" id="tab-admin" data-page="admin" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4"/></svg>Admin</button>
       </nav>
-      <div class="account-bar"><span id="account-label"></span><button class="secondary" type="button" id="signin-button">Sign in</button><button class="secondary" type="button" id="signout-button" hidden>Sign out</button></div>
-    </div></header>
+      <p class="side-note">Trading is high risk. Nothing here is financial advice.</p>
+    </aside>
     <main>
       <div class="page-head" id="page-head" hidden><h1 id="page-title"></h1><p class="lead" id="page-subtitle"></p></div>
 
-      <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <section id="panel-overview" aria-labelledby="tab-overview">
         <div class="hero" id="hero"><div class="hero-copy">
           <h1><span>Stay sharp.</span><span>Trade your plan.</span></h1>
-          <p class="lead">Live charts, market news and a lot size calculator. Free for everyone.</p>
+          <p class="lead" id="session-line">Live charts, market news and trading tools, free for everyone.</p>
           <div class="hero-actions"><button class="primary" type="button" data-open-page="charts">Open live charts</button><button class="secondary" type="button" data-open-page="join">Join VIP</button></div>
         </div></div>
-        <div class="widget" data-widget="ticker-tape" style="height:82px"></div>
-        <div class="panel"><h2>Market sessions</h2><div class="sessions" id="sessions"></div>
-          <p class="muted" id="sessions-note"></p></div>
-        <div class="panel"><h2>High-impact USD news</h2><p class="muted">The US releases most likely to move gold and the dollar pairs.</p>
-          <div class="widget" data-widget="events" data-fixed="usd" style="height:400px"></div>
-          <div class="auth-actions"><button class="secondary" type="button" data-open-page="calendar">Open the full calendar</button></div></div>
-        <div class="panel" id="vip-invite"><h2>VIP signals come with a Taurus referral account</h2><p class="muted">Open a trading account with a listed broker through our link, send us the account number, and we unlock VIP after checking it.</p><button class="primary" type="button" data-open-page="join">See how to join VIP</button></div>
-        <div class="panel" data-posts="3" hidden><h2>Taurus updates</h2><div class="posts"></div></div>
-        <div class="two-col">
-          <div class="panel"><h2>Session checklist</h2><p class="muted">Keep the routine simple and repeatable.</p><div class="checklist" id="session-checklist">
+
+        <div class="group"><h2>Markets</h2><p>Live prices over the last day</p></div>
+        <div class="quotes"><div class="panel"><div class="widget" data-widget="mini-symbol-overview" data-symbol="OANDA:XAUUSD"></div></div><div class="panel"><div class="widget" data-widget="mini-symbol-overview" data-symbol="FX:EURUSD"></div></div><div class="panel"><div class="widget" data-widget="mini-symbol-overview" data-symbol="FX:GBPUSD"></div></div><div class="panel"><div class="widget" data-widget="mini-symbol-overview" data-symbol="BINANCE:BTCUSDT"></div></div></div>
+
+        <div class="band" aria-label="Market sessions">
+          <div><h2>Market sessions</h2><p class="count" id="session-count"></p><div class="who" id="session-who"></div></div>
+          <div class="tracks" id="sessions" dir="ltr"></div>
+          <p class="band-note" id="sessions-note"></p>
+        </div>
+
+        <div class="group"><h2>Trading desk</h2><p>Signals, technicals and your own notes</p></div>
+        <div class="grid">
+          <div class="panel vip-card" id="vip-invite"><h2>VIP signals come with a Taurus referral account</h2><p class="muted">Open a trading account with a listed broker through our link, send us the account number, and we unlock VIP after checking it.</p><button class="primary" type="button" data-open-page="join">See how to join VIP</button></div>
+          <div class="panel" id="home-report" hidden><div class="card-head"><h2>Signals report</h2><button class="link" type="button" data-open-page="vip-report">Full report</button></div><div id="home-report-body"></div></div>
+          <div class="panel"><div class="card-head"><h2>Gold technicals</h2><button class="link" type="button" data-open-page="charts">Full chart</button></div><div class="widget" data-widget="technical-analysis" data-symbol="OANDA:XAUUSD" style="height:390px"></div></div>
+          <div class="panel"><div class="card-head"><h2>Journal</h2><button class="link" type="button" data-open-page="journal">Open journal</button></div><p class="muted"><strong id="journal-count">00</strong> notes saved on this device</p><ul class="rows" id="journal-latest"></ul></div>
+        </div>
+
+        <div class="group"><h2>What moves the market</h2><p>Important news, in your own time</p></div>
+        <div class="grid">
+          <div class="panel w6"><div class="card-head"><h2>High-impact USD news</h2><button class="link" type="button" data-open-page="calendar">Full calendar</button></div><div class="widget" data-widget="events" data-fixed="usd" style="height:430px"></div></div>
+          <div class="panel w6"><div class="card-head"><h2>Live news</h2><button class="link" type="button" data-open-page="news">All news</button></div><div class="widget" data-widget="timeline" data-fixed="forex" style="height:430px"></div></div>
+          <div class="panel w7"><div class="card-head"><h2>Currency heat map</h2><button class="link" type="button" data-open-page="watchlist">All quotes</button></div><div class="widget" data-widget="forex-heat-map" data-fallback="forex-cross-rates" style="height:400px"></div></div>
+          <div class="panel w5" style="align-self:start"><h2>Session checklist</h2><p class="muted">Keep the routine simple and repeatable.</p><div class="checklist" id="session-checklist">
             <label><input type="checkbox"> Check the calendar</label><label><input type="checkbox"> Mark key levels</label><label><input type="checkbox"> Set a max risk limit</label><label><input type="checkbox"> Write a post-session note</label>
           </div><div class="checklist-summary"><span id="checklist-status" aria-live="polite">0 of 4 complete</span><progress id="checklist-progress" max="4" value="0" aria-label="Checklist progress"></progress><button class="secondary" id="checklist-reset" type="button">Reset</button></div></div>
-          <div class="panel"><h2>Plan the trade</h2><p class="muted">Check the chart, then work out your lot size before you enter.</p><div class="auth-actions"><button class="primary" type="button" data-open-page="charts">View live charts</button><button class="secondary" type="button" data-open-page="risk">Lot size calculator</button></div><p class="muted">Journal entries on this device: <strong id="journal-count">00</strong></p></div>
+          <div class="panel" data-posts="3" style="grid-column:1/-1" hidden><h2>Taurus updates</h2><div class="posts"></div></div>
         </div>
       </section>
 
-      <section id="panel-watchlist" role="tabpanel" aria-labelledby="tab-watchlist" hidden>
+      <section id="panel-watchlist" aria-labelledby="tab-watchlist" hidden>
         <div class="panel"><h2>Quotes</h2><div class="widget" data-widget="market-quotes" style="height:600px"></div></div>
         <div class="panel"><h2>Currency cross rates</h2><div class="widget" data-widget="forex-cross-rates" style="height:430px"></div></div>
       </section>
 
-      <section id="panel-vip" role="tabpanel" aria-labelledby="tab-vip" hidden>
+      <section id="panel-vip" aria-labelledby="tab-vip" hidden>
         <div class="panel">
-          <h2>VIP signal desk</h2>
-          <p class="muted">Study ideas from Taurus with entry, target and stop levels, charts and recorded results.</p>
           <div id="vip-locked" class="vip-note"><strong>VIP access required.</strong> VIP is included when you open a trading account through a Taurus referral link.<div class="auth-actions"><button class="primary" type="button" data-open-page="join">How to get VIP</button></div></div>
           <div id="vip-content" hidden>
-          <div class="vip-tabs" role="tablist" aria-label="VIP sections">
-            <button type="button" role="tab" id="vip-tab-signals" aria-controls="vip-panel-signals" aria-selected="true" data-vip-view="signals">Signals</button>
-            <button type="button" role="tab" id="vip-tab-performance" aria-controls="vip-panel-performance" aria-selected="false" data-vip-view="performance">Performance</button>
-            <button type="button" role="tab" id="vip-tab-admin" aria-controls="vip-panel-admin" aria-selected="false" data-vip-view="admin" hidden>Admin</button>
+          <div class="vip-tabs" aria-label="VIP sections"><button type="button" data-open-page="vip-updates">Announcements</button><button type="button" data-open-page="vip">Signals</button><button type="button" data-open-page="vip-report">Signal report</button><button type="button" data-open-page="challenges">Challenges</button><button type="button" data-open-page="videos">Learning videos</button><button type="button" data-open-page="admin" id="vip-tab-admin" hidden>Admin</button></div>
+          <div id="vip-panel-updates" data-vip-view="updates" hidden>
+            <details class="admin-only" hidden><summary>Post an announcement</summary><form id="vip-update-form"><label class="field">Title<input name="title" maxlength="140" required></label><label class="field">Message<textarea name="body" maxlength="4000"></textarea></label><label class="field">Link, such as a Zoom meeting (optional)<input name="url" type="url" pattern="https://.+" placeholder="https://"></label><button class="primary" type="submit">Post to VIP members</button><p class="file-hint" role="status"></p></form></details>
+            <div id="vip-update-list"></div>
           </div>
-          <div id="vip-panel-signals" role="tabpanel" aria-labelledby="vip-tab-signals">
+          <div id="vip-panel-challenges" data-vip-view="challenges" hidden>
+            <details class="admin-only" hidden><summary>Start a challenge</summary><form id="challenge-form"><div class="form-grid"><label class="field">Name<input name="title" maxlength="140" placeholder="1,000 to 2,000" required></label><label class="field">Link to the live account record (optional)<input name="track_url" type="url" pattern="https://.+" placeholder="https://"></label><label class="field">Starting balance (USD)<input name="start_balance" type="number" min="0.01" step="0.01" required></label><label class="field">Target balance (USD)<input name="target_balance" type="number" min="0.01" step="0.01" required></label></div><label class="field">Rules or plan (optional)<textarea name="notes" maxlength="2000"></textarea></label><button class="primary" type="submit">Start challenge</button><p class="file-hint" role="status"></p></form></details>
+            <div id="challenge-list"></div>
+            <p class="muted">A challenge is high risk. Balances are entered by Taurus and past results do not promise future ones.</p>
+          </div>
+          <div id="vip-panel-videos" data-vip-view="videos" hidden>
+            <details class="admin-only" hidden><summary>Add a video</summary><form id="vip-video-form"><label class="field">Title<input name="title" maxlength="140" required></label><label class="field">YouTube link<input name="url" type="url" pattern="https://.+" placeholder="https://www.youtube.com/watch?v=" required></label><label class="field">What it covers (optional)<textarea name="body" maxlength="4000"></textarea></label><button class="primary" type="submit">Add video</button><p class="file-hint" role="status">Set the video to Unlisted on YouTube so only people with the link can see it.</p></form></details>
+            <div id="vip-video-list" class="videos"></div>
+          </div>
+          <div id="vip-panel-signals" data-vip-view="signals" hidden>
             <h2 class="section-title" id="vip-create-title" hidden>Create a signal post</h2>
             <form id="vip-signal-form" hidden>
               <div class="form-grid">
@@ -266,7 +138,7 @@
             </form>
             <div id="vip-signal-list" class="upload-list" aria-live="polite"><p class="empty">No VIP signals have been posted yet.</p></div>
           </div>
-          <div id="vip-panel-performance" role="tabpanel" aria-labelledby="vip-tab-performance" hidden>
+          <div id="vip-panel-performance" data-vip-view="performance" hidden>
             <h2 class="section-title">Signal performance</h2>
             <p class="muted">Illustrative tracker starting at 1,000 USDT. Admins mark a signal as Win (target), Loss (stop), or Breakeven to record the result. Pips use each signal’s own pip / point size. The estimated USDT balance adds USD P/L 1:1; actual conversion, fees, and slippage are excluded. This is not a wallet balance.</p>
           <div class="metrics vip-performance-metrics">
@@ -281,7 +153,7 @@
             <p class="file-hint">*Pips use different market-specific point sizes, so compare them within the same instrument.</p>
             <div id="vip-performance-list" class="table-wrap"><p class="empty">Signal results will appear here.</p></div>
           </div>
-          <div id="vip-panel-admin" role="tabpanel" aria-labelledby="vip-tab-admin" hidden>
+          <div id="vip-panel-admin" data-vip-view="admin" hidden>
             <h2 class="section-title">Backup</h2>
             <p class="muted">Saves members, VIP requests, referral lists, brokers, updates and signals with their attachments to this computer. Passwords are never included.</p>
             <button class="primary" type="button" id="backup-button">Download backup</button>
@@ -323,7 +195,7 @@
         </div>
       </section>
 
-      <section id="panel-join" role="tabpanel" aria-labelledby="tab-join" hidden>
+      <section id="panel-join" aria-labelledby="tab-join" hidden>
         <div class="panel"><h2>How it works</h2>
           <ol class="steps"><li>Open an account with a broker below, using the Taurus link or partner code.</li><li>Create an account on this site and sign in.</li><li>Send us your trading account number. We check it against our referral list, then unlock VIP.</li></ol>
           <div id="broker-list"><p class="empty">Loading brokers…</p></div>
@@ -343,7 +215,7 @@
         </div>
       </section>
 
-      <section id="panel-risk" role="tabpanel" aria-labelledby="tab-risk" hidden>
+      <section id="panel-risk" aria-labelledby="tab-risk" hidden>
         <div class="panel"><h2>Lot size calculator</h2><p class="muted">For accounts held in US dollars. Starting prices are placeholders, not live quotes.</p>
           <div class="form-grid" style="margin-top:12px">
             <label class="field">Market<select id="calc-market"></select></label>
@@ -365,7 +237,7 @@
         </div>
       </section>
 
-      <section id="panel-journal" role="tabpanel" aria-labelledby="tab-journal" hidden>
+      <section id="panel-journal" aria-labelledby="tab-journal" hidden>
         <div class="panel"><h2>Trade journal</h2><p class="muted">Entries are saved only in this browser on this device. They are not sent to the site.</p>
           <form id="journal-form">
             <div class="form-grid"><label class="field">Date<input id="journal-date" type="date" required></label><label class="field">Symbol<input id="journal-symbol" placeholder="XAUUSD" required></label></div>
@@ -377,7 +249,7 @@
         </div>
       </section>
 
-      <section id="panel-news" role="tabpanel" aria-labelledby="tab-news" hidden>
+      <section id="panel-news" aria-labelledby="tab-news" hidden>
         <div class="panel" data-posts="10" hidden><h2>Taurus updates</h2><div class="posts"></div></div>
         <div class="panel"><h2>Headlines</h2>
           <div class="chart-controls"><label for="news-market">Market</label><select id="news-market"><option value="forex">Forex</option><option value="cfd">Commodities</option><option value="crypto">Crypto</option><option value="index">Indices</option><option value="stock">Stocks</option></select></div>
@@ -386,7 +258,7 @@
         </div>
       </section>
 
-      <section id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
+      <section id="panel-calendar" aria-labelledby="tab-calendar" hidden>
         <div class="panel"><h2>News that can move the market</h2>
           <div class="chart-controls"><label for="calendar-currency">Currency</label><select id="calendar-currency"><option value="us">USD</option><option value="us,eu,de,fr,it,es,gb,jp,ch,au,ca,nz,cn">All major currencies</option><option value="eu,de,fr,it,es">EUR</option><option value="gb">GBP</option><option value="jp">JPY</option><option value="ch">CHF</option><option value="au">AUD</option><option value="ca">CAD</option><option value="nz">NZD</option><option value="cn">CNY</option></select>
           <label for="calendar-impact">Importance</label><select id="calendar-impact"><option value="1">High only</option><option value="0,1">High and medium</option><option value="-1,0,1">All news</option></select></div>
@@ -400,7 +272,22 @@
         </div>
       </section>
 
-      <section id="panel-app" role="tabpanel" aria-labelledby="tab-app" hidden>
+      <section id="panel-trump" aria-labelledby="tab-trump" hidden>
+        <div class="grid"><div class="panel w7"><h2>Headlines</h2><div data-headlines="trump"><p class="empty">Loading headlines…</p></div></div>
+        <div class="panel w5" style="align-self:start"><h2>Read it at the source</h2><p class="muted">His posts can move gold, the dollar and indices within minutes. Check the original before you act on a headline.</p><div class="auth-actions"><a class="primary" href="https://truthsocial.com/@realDonaldTrump" target="_blank" rel="noopener noreferrer">Posts on Truth Social</a><a class="secondary" href="https://www.whitehouse.gov/news/" target="_blank" rel="noopener noreferrer">White House news</a></div></div></div>
+      </section>
+
+      <section id="panel-fed" aria-labelledby="tab-fed" hidden>
+        <div class="grid"><div class="panel vip-card w5"><h2>Next rate decision</h2><p class="fed-count" id="fed-count"></p><p class="muted" id="fed-when"></p><a class="primary" href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html" target="_blank" rel="noopener noreferrer">See rate odds on CME FedWatch</a></div>
+        <div class="panel w7"><h2>Decision days</h2><ul class="rows" id="fed-dates"></ul><p class="muted">From the <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener noreferrer">Federal Reserve calendar</a>. Dates are tentative until the meeting before.</p></div>
+        <div class="panel" style="grid-column:1/-1"><h2>Fed headlines</h2><div data-headlines="fed"><p class="empty">Loading headlines…</p></div></div></div>
+      </section>
+
+      <section id="panel-support" aria-labelledby="tab-support" hidden>
+        <div class="panel team"><i class="coin"></i><div><h2>TTW Team</h2><p class="muted">Ask about VIP, your account, a signal or the app. Your conversation is private between you and the team.</p><button class="primary" type="button" id="support-open">Message the TTW Team</button></div></div>
+      </section>
+
+      <section id="panel-app" aria-labelledby="tab-app" hidden>
         <div class="panel"><h2>Taurus for Android</h2><p class="muted">The same charts, news, tools and VIP area, one tap from your home screen. Needs Android 7.0 or newer.</p>
           <p><a class="primary" href="taurus-trading.apk" download="taurus-trading.apk">Download the app</a></p>
           <ol class="steps"><li>Open the downloaded file on your phone.</li><li>If Android asks, allow your browser to install apps.</li><li>Tap Install, then open Taurus.</li></ol>
@@ -408,7 +295,7 @@
         </div>
       </section>
 
-      <section id="panel-charts" role="tabpanel" aria-labelledby="tab-charts" hidden>
+      <section id="panel-charts" aria-labelledby="tab-charts" hidden>
         <div class="panel"><h2>Live market charts</h2><p class="muted">Interactive chart and selected-symbol stats are supplied by TradingView. Chart refresh follows the provider feed.</p>
           <div class="chart-controls"><label for="chart-symbol">Choose market</label><select id="chart-symbol"></select><span class="feed-badge"><span class="feed-dot"></span> PROVIDER FEED</span></div>
           <div id="advanced-chart" aria-label="Interactive market chart"></div>
@@ -420,6 +307,14 @@
 
       <footer class="foot">Taurus Trading World is for information and education, not financial advice. Trading forex, gold and crypto with leverage is high risk and you can lose your whole deposit. Market data comes from TradingView and may be delayed.</footer>
     </main>
+    </div>
+    <button class="chat-button" type="button" id="chat-button" aria-label="Messages" aria-expanded="false" aria-controls="chat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.500 7.200L4 20l1-4.200A8 8 0 1 1 20 12zM8.500 12h.010M12 12h.010M15.500 12h.010"/></svg><span class="badge" id="chat-badge" hidden></span></button>
+    <section class="chat" id="chat" aria-labelledby="chat-title" hidden>
+      <div class="chat-head"><button type="button" id="chat-back" hidden>Back</button><h2 id="chat-title">TTW Team</h2><button type="button" id="chat-close">Close</button></div>
+      <div class="chat-body" id="chat-body" aria-live="polite"></div>
+      <p class="chat-note" id="chat-note" role="status"></p>
+      <form id="chat-form" hidden><textarea id="chat-text" maxlength="2000" placeholder="Write a message" aria-label="Message" required></textarea><button class="primary" type="submit">Send</button></form>
+    </section>
     <nav class="dock" aria-label="Quick navigation">
       <button type="button" data-open-page="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
       <button type="button" data-open-page="charts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v3M7 16v4M17 3v4M17 14v5"/><rect x="4.500" y="7" width="5" height="9"/><rect x="14.500" y="7" width="5" height="7"/></svg>Charts</button>
@@ -428,8 +323,9 @@
       <button type="button" id="menu-button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     </nav>
   </div>
-  <script src="site.js?v=2"></script>
+  <script src="i18n.js?v=4"></script>
+  <script src="site.js?v=4"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
-  <script src="supabase-client.js?v=3" defer></script>
+  <script src="supabase-client.js?v=4" defer></script>
 </body>
 </html>
