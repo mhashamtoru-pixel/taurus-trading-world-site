@@ -261,6 +261,9 @@ Turn on notifications|اطلاعیں چالو کریں
 Turn off notifications|اطلاعیں بند کریں
 Notifications are off on this device.|اس ڈیوائس پر اطلاعیں بند ہیں۔
 Notifications are on. Sign in to get messages and VIP signals too.|اطلاعیں چالو ہیں۔ میسج اور VIP سگنل کے لیے سائن اِن بھی رہیں۔
+One moment…|ایک لمحہ…
+This iPhone cannot show notifications here. It needs iOS 16.4 or newer: Settings, General, Software Update.|اس آئی فون پر اطلاعیں نہیں آ سکتیں۔ iOS 16.4 یا اس سے نیا چاہیے: Settings، General، Software Update۔
+To get notifications on iPhone, add Taurus to your home screen and open it from its icon. The steps are in Get the app.|آئی فون پر اطلاعوں کے لیے ٹورس کو ہوم اسکرین پر لگائیں اور اس کے آئیکن سے کھولیں۔ طریقہ "ایپ لیں" میں لکھا ہے۔
 Notifications could not be turned on. Check your connection and try again.|اطلاعیں چالو نہیں ہو سکیں۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔
 Notifications are blocked for Taurus. Allow them in the settings of your phone or browser.|ٹورس کی اطلاعیں بند کی ہوئی ہیں۔ فون یا براؤزر کی سیٹنگ میں اجازت دیں۔
 Taurus for iPhone|آئی فون کے لیے ٹورس
@@ -719,6 +722,7 @@ Check the calendar for red news. Mark your entry, stop loss and target. Work out
     [/^Typical hours in your time \((.+?)\).*$/, (_, z) => `عام اوقات، آپ کے وقت (${z}) میں۔ ہفتہ، اتوار، 1 جنوری اور 25 دسمبر بند گنے گئے ہیں؛ باقی مقامی چھٹیاں شامل نہیں۔`],
     [/^Usual times, shown in your time \((.+?)\).*$/, (_, z) => `عام اوقات، آپ کے وقت (${z}) میں۔ امریکہ میں گھڑی بدلنے پر ایک گھنٹے کا فرق آتا ہے، اس لیے صحیح تاریخ اور وقت اوپر کیلنڈر میں دیکھیں۔`],
     [/^Stop distance (.+?) pips \(1 pip = (.+?)\)\. Lot size is rounded down to 0\.01 to stay within (.+)\.$/, (_, d, p, c) => `اسٹاپ کا فاصلہ ${d} پپس (1 پپ = ${p})۔ لاٹ سائز نیچے گول کیا گیا ہے تاکہ خطرہ ${c} سے نہ بڑھے۔`],
+    [/^Notifications could not be turned on\. Check your connection and try again\. \((.*)\)$/, (_, w) => `اطلاعیں چالو نہیں ہو سکیں۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔ (${w})`],
     [/^Buying is (up|down) (\d+) points from the week before\.$/, (_, w, n) => `خریداری پچھلے ہفتے سے ${n} پوائنٹ ${w === 'up' ? 'بڑھی' : 'کم ہوئی'} ہے۔`],
     [/^Over the last year buying was between (\d+)% and (\d+)%\.$/, (_, a, b) => `پچھلے ایک سال میں خریداری ${a}% سے ${b}% کے درمیان رہی۔`],
     [/^Buying (\d+)%, selling (\d+)%$/, (_, a, b) => `خریداری ${a}%، فروخت ${b}%`],
