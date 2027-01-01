@@ -61,7 +61,7 @@
     const { data, error } = await member.client.rpc('ttw_chart_left');
     left = error ? null : Math.max(0, Number(data)); $('an-setup').hidden = !error; $('an-setup').textContent = error ? 'The analyzer is not ready yet.' : ''; refresh();
   }
-  const buttons = document.querySelectorAll('[data-page=analyzer],[data-open-page=analyzer]');
+  const buttons = document.querySelectorAll('[data-page=analyzer],[data-open-page=analyzer],#ai-note');
   if (READY) buttons.forEach((b) => { b.classList.remove('admin-only'); b.hidden = false; });
   window.addEventListener('taurus:member', ({ detail }) => { const same = detail && member?.id === detail.id; member = detail?.isVip ? detail : null; if (!same) { picture = null; left = null; $('an-image').hidden = true; $('an-image').removeAttribute('src'); $('an-hint').hidden = false; say(''); } draw(); refresh(); if (location.hash === '#analyzer') loadLeft(); });
   window.addEventListener('taurus:page', ({ detail }) => { if (detail === 'analyzer') loadLeft(); });

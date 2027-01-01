@@ -320,6 +320,8 @@ Page|صفحہ
 Live chart|لائیو چارٹ
 This did not load. Check your connection and refresh, or|یہ نہیں کھلا۔ انٹرنیٹ دیکھ کر ریفریش کریں، یا
 open TradingView|TradingView کھولیں
+Disclaimer|تنبیہ
+AI readings can be wrong. Follow them at your own risk. They are not financial advice.|AI غلط بھی ہو سکتا ہے۔ اس پر اپنی ذمہ داری پر چلیں۔ یہ مالی مشورہ نہیں۔
 AI chart analyzer|AI چارٹ اینالائزر
 AI chart analyzer.|AI چارٹ اینالائزر۔
 Upload a chart and read what it shows, in easy words.|چارٹ ڈالیں اور آسان لفظوں میں پڑھیں کہ وہ کیا دکھا رہا ہے۔
