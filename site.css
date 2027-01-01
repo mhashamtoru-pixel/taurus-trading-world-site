@@ -15,7 +15,7 @@ svg.i{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* frame */
 .top{position:sticky;top:10px;z-index:20;margin:10px 12px 0;padding:9px 16px;display:flex;align-items:center;gap:12px;border-radius:18px;background:linear-gradient(180deg,var(--card),var(--card2));box-shadow:var(--lift)}
 .brand{display:flex;align-items:center;gap:12px;margin-inline-end:auto;background:none;border:0;padding:0;color:inherit;cursor:pointer}
-.brand .coin{width:44px;height:44px;border-radius:50%;background:url(taurus-trading-world-logo.png) top/100% auto no-repeat;box-shadow:0 3px 0 var(--gold-deep),0 8px 12px #0d1b2e55}
+.brand .coin{width:44px;height:44px;border-radius:50%;background:url(taurus-logo.png) top/100% auto no-repeat;box-shadow:0 3px 0 var(--gold-deep),0 8px 12px #0d1b2e55}
 .brand b{font-size:20px;font-weight:800;font-stretch:112%;letter-spacing:-.01em}.brand b span{font-weight:450}
 .account-bar{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
 #account-label{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -132,7 +132,7 @@ details.admin-only{border-radius:14px;background:var(--well);margin-bottom:16px}
 .ends{display:flex;justify-content:space-between;color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}.challenge .row input{width:auto;flex:1 1 130px}.challenge .row select{width:auto}
 .headlines{list-style:none;margin:8px 0 0;padding:0}.headlines li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}.headlines li:first-child{border:0}.headlines time,.headlines small{color:var(--muted);font-size:14px}.headlines a{color:var(--ink);font-weight:600;text-decoration:none}.headlines a:hover{text-decoration:underline}.headlines small{display:block}
 .fed-count{font-size:50px;line-height:1;font-weight:830;font-stretch:110%;letter-spacing:-.02em;color:#f3cf85;margin:16px 0 0;font-variant-numeric:tabular-nums}
-.team{display:flex;gap:22px;align-items:center}.team .coin{flex:none;width:96px;height:96px;border-radius:50%;background:url(taurus-trading-world-logo.png) top/100% auto no-repeat;box-shadow:0 5px 0 var(--gold-deep),0 14px 20px -4px #0d1b2e66}.team .primary{margin-top:8px}
+.team{display:flex;gap:22px;align-items:center}.team .coin{flex:none;width:96px;height:96px;border-radius:50%;background:url(taurus-logo.png) top/100% auto no-repeat;box-shadow:0 5px 0 var(--gold-deep),0 14px 20px -4px #0d1b2e66}.team .primary{margin-top:8px}
 
 /* sign in */
 .auth-wrap{min-height:100vh;display:grid;place-items:center;padding:24px 16px}

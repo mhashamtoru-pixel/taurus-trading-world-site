@@ -81,8 +81,8 @@
     if (sceneStarted || navigator.connection?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     sceneStarted = true;
     const logo = new Image();
-    logo.onload = async () => { try { const { start } = await import('./scene.js?v=4'); start($('hero'), logo); $('hero').classList.add('live'); } catch { /* the still picture remains */ } };
-    logo.src = 'taurus-trading-world-logo.png';
+    logo.onload = async () => { try { const { start } = await import('./scene.js?v=5'); start($('hero'), logo); $('hero').classList.add('live'); } catch { /* the still picture remains */ } };
+    logo.src = 'taurus-logo.png';
   }
 
   let current = 'overview';
