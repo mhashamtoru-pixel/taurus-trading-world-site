@@ -25,7 +25,7 @@
   const openAuth = (message = '') => { $('auth-form').hidden = false; $('recovery-form').hidden = true; shell.hidden = true; authScreen.hidden = false; setMessage(message); window.scrollTo(0, 0); };
   const closeAuth = () => { authScreen.hidden = true; shell.hidden = false; setMessage(''); };
   const showGuest = () => {
-    currentUser = null; profile = null; signals = []; signalsList.replaceChildren(); $('vip-performance-list').replaceChildren(); $('admin-user-list').replaceChildren(); $('request-list').replaceChildren();
+    window.dispatchEvent(new CustomEvent('taurus:member', { detail: null })); currentUser = null; profile = null; signals = []; signalsList.replaceChildren(); $('vip-performance-list').replaceChildren(); $('admin-user-list').replaceChildren(); $('request-list').replaceChildren();
     $('account-label').textContent = ''; $('signin-button').hidden = false; $('signout-button').hidden = true;
     $('vip-locked').hidden = false; $('vip-content').hidden = true; $('vip-invite').hidden = false;
     $('tab-admin').hidden = true; document.querySelectorAll('.admin-only').forEach((el) => { el.hidden = true; }); for (const id of ['vip-update-list', 'vip-video-list', 'challenge-list', 'lesson-list']) $(id).replaceChildren();
@@ -98,6 +98,7 @@
     $('vip-signal-form').hidden = !data.is_admin; $('vip-create-title').hidden = !data.is_admin;
     $('vip-invite').hidden = isVip;
     $('signout-button').hidden = false;
+    window.dispatchEvent(new CustomEvent('taurus:member', { detail: { client, isVip, isAdmin: Boolean(data.is_admin), id: user.id } }));
     if (isVip) await loadPerformanceSettings();
     await Promise.all([loadSignals(), loadCommunity(), loadRooms(), loadNotices(), resetChat()]);
     if (data.is_admin && location.hash === '#admin') loadAdminUsers();

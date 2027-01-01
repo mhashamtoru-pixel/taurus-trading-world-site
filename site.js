@@ -70,6 +70,7 @@
     'vip-updates': ['VIP announcements.', 'Messages and live session links from Taurus.', 'vip', 'updates'],
     vip: ['VIP signals.', 'Study ideas with entry, target and stop levels.', 'vip', 'signals'],
     'vip-report': ['Signal report.', 'Every recorded result, wins and losses.', 'vip', 'performance'],
+    analyzer: ['AI chart analyzer.', 'Upload a chart and read what it shows, in easy words.', 'vip', 'analyzer'],
     challenges: ['Challenges.', 'Follow an account from its starting balance to its target.', 'vip', 'challenges'],
     videos: ['Learning videos.', 'Lessons for VIP members.', 'vip', 'videos'],
     admin: ['Admin.', 'Requests, members, brokers, updates and backup.', 'vip', 'admin'],

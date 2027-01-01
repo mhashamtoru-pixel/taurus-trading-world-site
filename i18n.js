@@ -320,6 +320,35 @@ Page|صفحہ
 Live chart|لائیو چارٹ
 This did not load. Check your connection and refresh, or|یہ نہیں کھلا۔ انٹرنیٹ دیکھ کر ریفریش کریں، یا
 open TradingView|TradingView کھولیں
+AI chart analyzer|AI چارٹ اینالائزر
+AI chart analyzer.|AI چارٹ اینالائزر۔
+Upload a chart and read what it shows, in easy words.|چارٹ ڈالیں اور آسان لفظوں میں پڑھیں کہ وہ کیا دکھا رہا ہے۔
+Drop a chart screenshot here|چارٹ کا اسکرین شاٹ یہاں ڈالیں
+or press to choose one, or paste it. PNG, JPEG or WebP.|یا دبا کر چنیں، یا پیسٹ کریں۔ PNG، JPEG یا WebP۔
+Market (optional)|مارکیٹ (مرضی ہو تو)
+Timeframe (optional)|ٹائم فریم (مرضی ہو تو)
+Read from the chart|چارٹ سے پڑھ لے
+Leave these empty if the chart shows them. Cut out your name, account number and balance first: the picture is sent to Google's AI to be read and is not kept by Taurus.|چارٹ پر لکھا ہو تو یہ خالی چھوڑ دیں۔ پہلے اپنا نام، اکاؤنٹ نمبر اور بیلنس کاٹ دیں: تصویر پڑھنے کے لیے Google کے AI کو جاتی ہے، ٹورس اسے محفوظ نہیں رکھتا۔
+Analyze this chart|یہ چارٹ پڑھو
+Reading the chart…|چارٹ پڑھا جا رہا ہے…
+Your charts|آپ کے چارٹ
+Your chart|آپ کا چارٹ
+Nothing read yet. Your first chart shows here.|ابھی کوئی چارٹ نہیں پڑھا۔ پہلا چارٹ یہاں دکھے گا۔
+AI readings can be wrong. They explain a chart; they are not signals or financial advice.|AI غلط بھی ہو سکتا ہے۔ یہ صرف چارٹ سمجھاتا ہے، یہ سگنل یا مالی مشورہ نہیں۔
+What to watch:|کس چیز پر نظر رکھیں:
+Not clear:|جو صاف نہیں:
+Moving up|اوپر جا رہا ہے
+Moving down|نیچے جا رہا ہے
+Sideways|ایک حد میں
+No clear trend|رجحان صاف نہیں
+Choose a PNG, JPEG or WebP picture.|PNG، JPEG یا WebP تصویر چنیں۔
+This picture could not be opened.|یہ تصویر نہیں کھلی۔
+This does not look like a price chart. Try another screenshot.|یہ قیمت کا چارٹ نہیں لگتا۔ دوسرا اسکرین شاٹ آزمائیں۔
+You have used today's 5 readings. They refill at midnight, Pakistan time.|آج کے 5 چارٹ پورے ہو گئے۔ پاکستان کے وقت رات 12 بجے دوبارہ ملیں گے۔
+Today's readings for the whole site are used up. Try again tomorrow.|آج پوری سائٹ کی حد پوری ہو گئی۔ کل دوبارہ آزمائیں۔
+The AI is busy. Wait a minute and try again.|AI مصروف ہے۔ ایک منٹ بعد دوبارہ آزمائیں۔
+The chart could not be read this time. Try again.|اس بار چارٹ نہیں پڑھا جا سکا۔ دوبارہ آزمائیں۔
+The analyzer is not ready yet.|اینالائزر ابھی تیار نہیں۔
 Medium and low|درمیانی اور چھوٹی
 two bars can move the market, one bar rarely does|دو لکیریں مارکیٹ ہلا سکتی ہیں، ایک لکیر کم ہی ہلاتی ہے
 Red with three bars is big news. Yellow with two bars is medium, with one bar small.|تین لکیروں والی لال خبر بڑی ہے۔ دو لکیروں والی پیلی درمیانی ہے، اور ایک لکیر والی چھوٹی۔
@@ -427,11 +456,12 @@ Check the calendar for red news. Mark your entry, stop loss and target. Work out
     [/^Typical hours in your time \((.+?)\).*$/, (_, z) => `عام اوقات، آپ کے وقت (${z}) میں۔ ہفتہ، اتوار، 1 جنوری اور 25 دسمبر بند گنے گئے ہیں؛ باقی مقامی چھٹیاں شامل نہیں۔`],
     [/^Usual times, shown in your time \((.+?)\).*$/, (_, z) => `عام اوقات، آپ کے وقت (${z}) میں۔ امریکہ میں گھڑی بدلنے پر ایک گھنٹے کا فرق آتا ہے، اس لیے صحیح تاریخ اور وقت اوپر کیلنڈر میں دیکھیں۔`],
     [/^Stop distance (.+?) pips \(1 pip = (.+?)\)\. Lot size is rounded down to 0\.01 to stay within (.+)\.$/, (_, d, p, c) => `اسٹاپ کا فاصلہ ${d} پپس (1 پپ = ${p})۔ لاٹ سائز نیچے گول کیا گیا ہے تاکہ خطرہ ${c} سے نہ بڑھے۔`],
+    [/^(\d) of 5 left today$/, (_, n) => `آج 5 میں سے ${n} باقی`],
     [/^Rule kept on (\d+) of (\d+) trading days\.$/, (_, a, b) => `${b} میں سے ${a} دن آپ نے اپنی حد مانی۔`],
     [/^Last checked (.+?)\. New headlines.*$/, (_, t) => `آخری بار ${t} پر دیکھا گیا۔ نئی سرخیاں ہر گھنٹے میں چند بار آتی ہیں۔`]
   ];
   const time = (t) => t.replace(/(\d+)h/, '$1 گھنٹے').replace(/(\d+)m/, '$1 منٹ');
-  const own = '[data-vip-view=admin],.admin-only,#vip-signal-form,.bubble,.thread,.headlines,.notice-card h3,.notice-card p,.post h3,.post p,.challenge h3,.note-title,#journal-list td,#account-label,script,style,textarea';
+  const own = '[data-vip-view=admin],.admin-only,#vip-signal-form,.bubble,.thread,.headlines,.notice-card h3,.notice-card p,.post h3,.post p,.challenge h3,.reading .ai,.note-title,#journal-list td,#account-label,script,style,textarea';
   const translate = (raw) => { const t = raw.trim().replace(/\s+/g, ' '); if (!t) return null; let found = Object.hasOwn(words, t) ? words[t] : null; if (!found) for (const [re, to] of patterns) if (re.test(t)) { found = t.replace(re, to); break; } return found === null ? null : raw.replace(raw.trim(), () => found); };
   const text = (n) => { const p = n.parentElement; if (!p || p.closest(own) && !p.closest('#journal-list button,#journal-list .mistake,#journal-list .empty')) return; const to = translate(n.data); if (to !== null && to !== n.data) n.data = to; };
   const attrs = (el) => { if (el.closest('[data-vip-view=admin],.admin-only,#vip-signal-form')) return; for (const a of ['placeholder', 'aria-label']) { const v = el.getAttribute?.(a), to = v && translate(v); if (to && to !== v) el.setAttribute(a, to); } };

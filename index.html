@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e6ebf2">
+  <meta name="theme-color" content="#8fb9ef">
   <meta name="description" content="TAURUS TRADING WORLD — live market charts, news, economic calendar and trading tools, with VIP signals for referred members.">
   <title>TAURUS TRADING WORLD</title>
   <link rel="icon" href="taurus-logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Noto+Naskh+Arabic:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=16">
+  <link rel="stylesheet" href="site.css?v=17">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('taurus-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
@@ -43,7 +43,7 @@
       <nav class="side-nav" aria-label="Main">
         <button type="button" id="tab-overview" data-page="overview"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Home</button>
         <div class="nav-group"><button type="button" class="nav-parent" aria-expanded="false" aria-controls="nav-news"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-3 1.500M8 9h5M8 13h5"/></svg>News<svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><div class="nav-kids" id="nav-news" hidden><button type="button" id="tab-news" data-page="news">Live news</button><button type="button" id="tab-calendar" data-page="calendar">Calendar</button><button type="button" id="tab-trump" data-page="trump">Trump news</button><button type="button" id="tab-fed" data-page="fed">Fed watch</button></div></div>
-        <div class="nav-group"><button type="button" class="nav-parent" aria-expanded="false" aria-controls="nav-vip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M4 15L3 7l5 4 4-6 4 6 5-4-1 8z"/></svg>VIP<svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><div class="nav-kids" id="nav-vip" hidden><button type="button" id="tab-vip-updates" data-page="vip-updates">Announcements</button><button type="button" id="tab-vip" data-page="vip">Signals</button><button type="button" id="tab-vip-report" data-page="vip-report">Signal report</button><button type="button" id="tab-challenges" data-page="challenges">Challenges</button><button type="button" id="tab-videos" data-page="videos">Learning videos</button></div></div>
+        <div class="nav-group"><button type="button" class="nav-parent" aria-expanded="false" aria-controls="nav-vip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M4 15L3 7l5 4 4-6 4 6 5-4-1 8z"/></svg>VIP<svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><div class="nav-kids" id="nav-vip" hidden><button type="button" id="tab-vip-updates" data-page="vip-updates">Announcements</button><button type="button" id="tab-vip" data-page="vip">Signals</button><button type="button" id="tab-vip-report" data-page="vip-report">Signal report</button><button type="button" id="tab-analyzer" data-page="analyzer" class="admin-only" hidden>AI chart analyzer</button><button type="button" id="tab-challenges" data-page="challenges">Challenges</button><button type="button" id="tab-videos" data-page="videos">Learning videos</button></div></div>
         <div class="nav-group"><button type="button" class="nav-parent" aria-expanded="false" aria-controls="nav-charts"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v3M7 16v4M17 3v4M17 14v5M4.500 7h5v9h-5zM14.500 7h5v7h-5z"/></svg>Charts<svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><div class="nav-kids" id="nav-charts" hidden><button type="button" id="tab-charts" data-page="charts">Live charts</button><button type="button" id="tab-watchlist" data-page="watchlist">Market quotes</button></div></div>
         <button type="button" id="tab-risk" data-page="risk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 12h1M12 12h1M16 12h.500M8 16h1M12 16h1M16 16h.500"/></svg>Calculator</button>
         <button type="button" id="tab-journal" data-page="journal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M12 8h4M12 12h4"/></svg>Journal</button>
@@ -103,10 +103,22 @@
         <div class="panel">
           <div id="vip-locked" class="vip-note"><strong>VIP access required.</strong> VIP is included when you open a trading account through a Taurus referral link.<div class="auth-actions"><button class="primary" type="button" data-open-page="join">How to get VIP</button></div></div>
           <div id="vip-content" hidden>
-          <div class="vip-tabs" aria-label="VIP sections"><button type="button" data-open-page="vip-updates">Announcements</button><button type="button" data-open-page="vip">Signals</button><button type="button" data-open-page="vip-report">Signal report</button><button type="button" data-open-page="challenges">Challenges</button><button type="button" data-open-page="videos">Learning videos</button><button type="button" data-open-page="admin" id="vip-tab-admin" hidden>Admin</button></div>
+          <div class="vip-tabs" aria-label="VIP sections"><button type="button" data-open-page="vip-updates">Announcements</button><button type="button" data-open-page="vip">Signals</button><button type="button" data-open-page="vip-report">Signal report</button><button type="button" data-open-page="analyzer" class="admin-only" hidden>AI chart analyzer</button><button type="button" data-open-page="challenges">Challenges</button><button type="button" data-open-page="videos">Learning videos</button><button type="button" data-open-page="admin" id="vip-tab-admin" hidden>Admin</button></div>
           <div id="vip-panel-updates" data-vip-view="updates" hidden>
             <details class="admin-only" hidden><summary>Post an announcement</summary><form id="vip-update-form"><label class="field">Title<input name="title" maxlength="140" required></label><label class="field">Message<textarea name="body" maxlength="4000"></textarea></label><label class="field">Link, such as a Zoom meeting (optional)<input name="url" type="url" pattern="https://.+" placeholder="https://"></label><button class="primary" type="submit">Post to VIP members</button><p class="file-hint" role="status"></p></form></details>
             <div id="vip-update-list"></div>
+          </div>
+          <div id="vip-panel-analyzer" data-vip-view="analyzer" hidden>
+            <p class="vip-note" id="an-setup" hidden></p>
+            <div class="analyzer">
+              <label class="drop" id="an-drop"><input id="an-file" type="file" accept="image/png,image/jpeg,image/webp"><img id="an-image" alt="Your chart" hidden><span id="an-hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11M4 5v14h16v-9M4 16l5-5 4 4 2-2 5 5M19 2v6M16 5h6"/></svg><b>Drop a chart screenshot here</b><small>or press to choose one, or paste it. PNG, JPEG or WebP.</small></span></label>
+              <div><div class="form-grid"><label class="field">Market (optional)<input id="an-pair" maxlength="20" placeholder="Read from the chart"></label><label class="field">Timeframe (optional)<select id="an-time"><option value="">Read from the chart</option><option value="1m">1m</option><option value="5m">5m</option><option value="15m">15m</option><option value="30m">30m</option><option value="1h">1h</option><option value="4h">4h</option><option value="1D">1D</option><option value="1W">1W</option></select></label></div>
+                <p class="muted">Leave these empty if the chart shows them. Cut out your name, account number and balance first: the picture is sent to Google's AI to be read and is not kept by Taurus.</p>
+                <p class="an-go"><button class="primary" type="button" id="an-button" disabled>Analyze this chart</button> <span class="muted" id="an-left"></span></p><p class="file-hint" id="an-message" role="status"></p></div>
+            </div>
+            <h2 class="section-title subhead">Your charts</h2>
+            <div id="an-list"><p class="empty">Nothing read yet. Your first chart shows here.</p></div>
+            <p class="muted">AI readings can be wrong. They explain a chart; they are not signals or financial advice.</p>
           </div>
           <div id="vip-panel-challenges" data-vip-view="challenges" hidden>
             <details class="admin-only" hidden><summary>Start a challenge</summary><form id="challenge-form"><div class="form-grid"><label class="field">Name<input name="title" maxlength="140" placeholder="1,000 to 2,000" required></label><label class="field">Link to the live account record (optional)<input name="track_url" type="url" pattern="https://.+" placeholder="https://"></label><label class="field">Starting balance (USD)<input name="start_balance" type="number" min="0.01" step="0.01" required></label><label class="field">Target balance (USD)<input name="target_balance" type="number" min="0.01" step="0.01" required></label></div><label class="field">Rules or plan (optional)<textarea name="notes" maxlength="2000"></textarea></label><button class="primary" type="submit">Start challenge</button><p class="file-hint" role="status"></p></form></details>
@@ -344,10 +356,11 @@
       <button type="button" id="menu-button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     </nav>
   </div>
-  <script src="i18n.js?v=16"></script>
-  <script src="journal.js?v=16"></script>
-  <script src="site.js?v=16"></script>
+  <script src="i18n.js?v=17"></script>
+  <script src="journal.js?v=17"></script>
+  <script src="site.js?v=17"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
-  <script src="supabase-client.js?v=16" defer></script>
+  <script src="analyzer.js?v=17" defer></script>
+  <script src="supabase-client.js?v=17" defer></script>
 </body>
 </html>
