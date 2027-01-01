@@ -23,5 +23,5 @@ jobs:
           git rm -rfq .
           cp /tmp/news.json news.json
           git add news.json
-          git -c user.name=headlines -c user.email=headlines@users.noreply.github.com commit -qm "Headlines"
+          git -c user.name=headlines -c user.email=headlines@users.noreply.github.com commit -qm "[CF-Pages-Skip] Headlines"
           git push -fq origin news-data
