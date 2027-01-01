@@ -20,7 +20,7 @@ A match with the referral list shows that the account is in your list, not that 
 
 ## AI chart analyzer
 
-Members send a chart picture to the Supabase function `analyze-chart`, which checks VIP and the daily limit (5 a member, 200 for the site), then asks Google Gemini to describe it. To switch it on: run `supabase/migrations/20270104_chart_analyzer.sql`, create the function in Supabase > Edge Functions from `supabase/functions/analyze-chart/index.ts`, add the secret `GEMINI_API_KEY`, test it as the admin, then set `READY = true` in `analyzer.js`. On Google's free tier the pictures may be used to improve Google's products. The key belongs only in Supabase, never in this repository.
+Members send a chart picture to the Supabase function `analyze-chart`, which checks VIP and the daily limit (5 a member, 200 for the site), then asks Google Gemini to describe it. It is on since 1 January 2027; `READY` in `analyzer.js` switches it off. It was set up with: run `supabase/migrations/20270104_chart_analyzer.sql`, create the function in Supabase > Edge Functions from `supabase/functions/analyze-chart/index.ts`, add the secret `GEMINI_API_KEY`, test it as the admin, then set `READY = true` in `analyzer.js`. On Google's free tier the pictures may be used to improve Google's products. The key belongs only in Supabase, never in this repository.
 
 ## Gold rate, game, poll and quiz
 

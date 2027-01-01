@@ -1,8 +1,8 @@
 // AI chart analyzer for VIP members. The picture goes to the analyze-chart function, which holds the AI key and the daily limit.
-// Set READY to true once that function and 20270104_chart_analyzer.sql are live; until then only the admin sees the page.
+// Live since 1 January 2027. Set READY to false to hide the page from members again.
 (() => {
   'use strict';
-  const READY = false;
+  const READY = true;
   const $ = (id) => document.getElementById(id), KEY = 'taurus-chart-readings';
   const el = (tag, text, className) => { const e = document.createElement(tag); if (text) e.textContent = text; if (className) e.className = className; return e; };
   const TREND = { up: 'Moving up', down: 'Moving down', sideways: 'Sideways', unclear: 'No clear trend' };
