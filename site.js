@@ -42,6 +42,16 @@
   $('news-market').addEventListener('change', () => mountNamed($('news-widget')));
   for (const id of ['calendar-impact', 'calendar-currency']) $(id).addEventListener('change', () => mountNamed($('calendar-widget')));
 
+  // The calendar's columns are inside TradingView's frame. It is always drawn 1320px wide and scaled to fit,
+  // so our column names stay above them. Narrow screens get TradingView's own compact layout without names.
+  const CAL_WIDTH = 1320;
+  new ResizeObserver(([entry]) => {
+    const { width, height } = entry.contentRect, stage = $('cal-stage').style; if (!width) return;
+    const narrow = width < 860, scale = narrow ? 1 : width / CAL_WIDTH;
+    $('cal-fit').classList.toggle('narrow', narrow);
+    stage.width = narrow ? '100%' : `${CAL_WIDTH}px`; stage.height = `${height / scale}px`; stage.transform = narrow ? '' : `scale(${scale})`;
+  }).observe($('cal-fit'));
+
   // ---- navigation ----
   // page: [title, subtitle, panel (when it is not the page's own), VIP view]
   const titles = {
