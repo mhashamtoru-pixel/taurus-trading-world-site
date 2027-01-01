@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#8fb9ef">
-  <meta name="description" content="TAURUS TRADING WORLD — live market charts, news, economic calendar and trading tools, with VIP signals for referred members.">
+  <meta name="description" content="Free live gold and forex charts, gold rate per tola in Pakistan, economic calendar, trade journal, daily chart game and trading basics in Urdu and English.">
   <title>TAURUS TRADING WORLD</title>
+  <link rel="canonical" href="https://taurustradingworld.github.io/">
   <link rel="icon" href="taurus-logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Noto+Naskh+Arabic:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=18">
+  <link rel="stylesheet" href="site.css?v=19">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('taurus-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
@@ -42,12 +43,13 @@
     <aside aria-label="Main menu">
       <nav class="side-nav" aria-label="Main">
         <button type="button" id="tab-overview" data-page="overview"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Home</button>
+        <button type="button" id="tab-gold" data-page="gold"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14l-2-6H7zM8 11h8l-1.500-5h-5zM12 3V2M4 7L3 6M20 7l1-1"/></svg>Gold rate per tola</button>
+        <div class="nav-group"><button type="button" class="nav-parent" aria-expanded="false" aria-controls="nav-play"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5zM7 11.500V16c3 2.500 7 2.500 10 0v-4.500M21 9v6"/></svg>Play and learn<svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><div class="nav-kids" id="nav-play" hidden><button type="button" id="tab-game" data-page="game">Daily chart game</button><button type="button" id="tab-poll" data-page="poll">Weekly gold poll</button><button type="button" id="tab-basics" data-page="basics">Trading basics</button><button type="button" id="tab-quiz" data-page="quiz">Quiz and certificate</button></div></div>
         <div class="nav-group"><button type="button" class="nav-parent" aria-expanded="false" aria-controls="nav-news"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-3 1.500M8 9h5M8 13h5"/></svg>News<svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><div class="nav-kids" id="nav-news" hidden><button type="button" id="tab-news" data-page="news">Live news</button><button type="button" id="tab-calendar" data-page="calendar">Calendar</button><button type="button" id="tab-trump" data-page="trump">Trump news</button><button type="button" id="tab-fed" data-page="fed">Fed watch</button></div></div>
         <div class="nav-group"><button type="button" class="nav-parent" aria-expanded="false" aria-controls="nav-vip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M4 15L3 7l5 4 4-6 4 6 5-4-1 8z"/></svg>VIP<svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><div class="nav-kids" id="nav-vip" hidden><button type="button" id="tab-vip-updates" data-page="vip-updates">Announcements</button><button type="button" id="tab-vip" data-page="vip">Signals</button><button type="button" id="tab-vip-report" data-page="vip-report">Signal report</button><button type="button" id="tab-analyzer" data-page="analyzer" class="admin-only" hidden>AI chart analyzer</button><button type="button" id="tab-challenges" data-page="challenges">Challenges</button><button type="button" id="tab-videos" data-page="videos">Learning videos</button></div></div>
         <div class="nav-group"><button type="button" class="nav-parent" aria-expanded="false" aria-controls="nav-charts"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v3M7 16v4M17 3v4M17 14v5M4.500 7h5v9h-5zM14.500 7h5v7h-5z"/></svg>Charts<svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><div class="nav-kids" id="nav-charts" hidden><button type="button" id="tab-charts" data-page="charts">Live charts</button><button type="button" id="tab-watchlist" data-page="watchlist">Market quotes</button></div></div>
         <button type="button" id="tab-risk" data-page="risk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 12h1M12 12h1M16 12h.500M8 16h1M12 16h1M16 16h.500"/></svg>Calculator</button>
         <button type="button" id="tab-journal" data-page="journal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M12 8h4M12 12h4"/></svg>Journal</button>
-        <button type="button" id="tab-basics" data-page="basics"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5zM7 11.500V16c3 2.500 7 2.500 10 0v-4.500M21 9v6"/></svg>Trading basics</button>
         <button type="button" id="tab-join" data-page="join"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-3.500 2.700-5.500 6-5.500s6 2 6 5.500M18 8v6M15 11h6"/></svg>Join VIP</button>
         <button type="button" id="tab-support" data-page="support"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0M4 13v4a2 2 0 0 0 2 2h1v-7H5.500M20 13v4a2 2 0 0 1-2 2h-1v-7h1.500M14 21h-3"/></svg>Support team</button>
         <button type="button" id="tab-app" data-page="app"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v20H7zM11 18h2"/></svg>Get the app</button>
@@ -67,6 +69,12 @@
 
         <div class="group"><h2>Markets</h2><p>Live prices over the last day</p></div>
         <div class="quotes"><div class="panel"><div class="widget" data-widget="mini-symbol-overview" data-symbol="OANDA:XAUUSD"></div></div><div class="panel"><div class="widget" data-widget="mini-symbol-overview" data-symbol="FX:EURUSD"></div></div><div class="panel"><div class="widget" data-widget="mini-symbol-overview" data-symbol="FX:GBPUSD"></div></div><div class="panel"><div class="widget" data-widget="mini-symbol-overview" data-symbol="BINANCE:BTCUSDT"></div></div></div>
+
+        <div class="grid today">
+          <div class="panel"><h2>Gold in Pakistan</h2><p class="today-big"><span data-gold="small">…</span></p><p class="muted">24 karat, 1 tola</p><button class="secondary" type="button" data-open-page="gold">See all rates</button></div>
+          <div class="panel"><h2>Today's chart game</h2><p class="muted">One old gold chart, date hidden. Did it go up or down? A new one every day.</p><button class="primary" type="button" data-open-page="game">Play today's chart</button></div>
+          <div class="panel"><h2>Weekly gold poll</h2><p class="muted">Up or down by Friday? See what other traders think and how last week ended.</p><button class="secondary" type="button" data-open-page="poll">Open the poll</button></div>
+        </div>
 
         <div class="band" aria-label="Market sessions">
           <div><h2>Market sessions</h2><p class="count" id="session-count"></p><div class="who" id="session-who"></div></div>
@@ -215,7 +223,7 @@
           <div id="broker-list"><p class="empty">Loading brokers…</p></div>
           <p class="muted">Taurus may earn a commission from the broker when you trade through these links. Leveraged trading can lose all the money you deposit. Check that the broker is allowed to serve your country.</p>
         </div>
-        <div class="panel"><h2>What is free and what is VIP</h2><div class="table-wrap"><table class="compare"><thead><tr><th></th><th>Free</th><th>VIP</th></tr></thead><tbody><tr><td>Live charts and market quotes</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>News, calendar, Trump news and Fed watch</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>Trade journal and lot size calculator</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>Trading basics</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>Messages to the TTW Team</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>VIP signals with entry, stop loss and target</td><td>—</td><td><b class="up">Yes</b></td></tr><tr><td>Signal report with wins and losses</td><td>—</td><td><b class="up">Yes</b></td></tr><tr><td>Challenges</td><td>—</td><td><b class="up">Yes</b></td></tr><tr><td>Learning videos</td><td>—</td><td><b class="up">Yes</b></td></tr><tr><td>Announcements and live session links</td><td>—</td><td><b class="up">Yes</b></td></tr></tbody></table></div><p class="muted">VIP has no monthly fee when you open a trading account through a Taurus link.</p></div>
+        <div class="panel"><h2>What is free and what is VIP</h2><div class="table-wrap"><table class="compare"><thead><tr><th></th><th>Free</th><th>VIP</th></tr></thead><tbody><tr><td>Live charts and market quotes</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>News, calendar, Trump news and Fed watch</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>Trade journal and lot size calculator</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>Gold rate per tola, chart game and weekly poll</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>Trading basics, quiz and certificate</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>Messages to the TTW Team</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>VIP signals with entry, stop loss and target</td><td>—</td><td><b class="up">Yes</b></td></tr><tr><td>Signal report with wins and losses</td><td>—</td><td><b class="up">Yes</b></td></tr><tr><td>Challenges</td><td>—</td><td><b class="up">Yes</b></td></tr><tr><td>Learning videos</td><td>—</td><td><b class="up">Yes</b></td></tr><tr><td>Announcements and live session links</td><td>—</td><td><b class="up">Yes</b></td></tr></tbody></table></div><p class="muted">VIP has no monthly fee when you open a trading account through a Taurus link.</p></div>
         <div class="panel"><h2>Send your account number</h2>
           <div id="claim-signin"><p class="muted">Sign in first, so we know which member to unlock.</p><button class="primary" type="button" id="claim-signin-button">Sign in or create an account</button></div>
           <form id="claim-form" hidden>
@@ -275,7 +283,43 @@
 
       <section id="panel-basics" aria-labelledby="tab-basics" hidden>
         <div class="basics"><article class="panel"><h2>What is forex?</h2><p>Forex is swapping one currency for another. EUR/USD at 1.1000 means one euro costs 1.10 dollars. You buy when you expect the first one to rise, and sell when you expect it to fall. Gold works the same way: XAU/USD is the dollar price of one ounce of gold.</p></article><article class="panel"><h2>What is a pip?</h2><p>A pip is the small step prices are counted in. In EUR/USD it is the fourth decimal: from 1.1000 to 1.1010 is 10 pips. In gold most traders call 0.10 dollars one pip, so from 4000 to 4001 is 10 pips.</p></article><article class="panel"><h2>What is a lot?</h2><p>Lot is the size of your trade. On a standard gold account 1 lot is 100 ounces, so a 1 dollar move is worth 100 dollars. With 0.01 lot the same move is worth 1 dollar. Start with the smallest size.</p><button class="link" type="button" data-open-page="risk">Open the lot size calculator</button></article><article class="panel"><h2>How to read a candle</h2><p>One candle shows one period of time. The thick body runs from the opening price to the closing price. The thin lines are the highest and lowest prices reached. Green closed higher than it opened, red closed lower.</p><svg class="candles" viewBox="0 0 170 92" role="img" aria-label="A green candle closing higher and a red candle closing lower"><g stroke-width="3"><path d="M50 6v80" stroke="var(--up)"/><path d="M120 6v80" stroke="var(--down)"/></g><rect x="38" y="24" width="24" height="44" rx="3" fill="var(--up)"/><rect x="108" y="24" width="24" height="44" rx="3" fill="var(--down)"/></svg></article><article class="panel"><h2>What is a stop loss?</h2><p>A stop loss closes your trade for you when price goes the wrong way, so one trade cannot empty the account. Decide it before you enter and do not move it further away. In fast news the price can jump past it, so the loss can be a little bigger.</p></article><article class="panel"><h2>What is leverage?</h2><p>Leverage lets you open a trade bigger than your money. Profit grows, and loss grows just as fast. Many new traders lose their deposit this way. A common habit is to risk 1% or less of the account on one trade.</p></article><article class="panel"><h2>Spread and swap</h2><p>Spread is the gap between the buying and the selling price, and you pay it on every trade. Swap is a charge, or sometimes a credit, for keeping a trade open overnight. Some brokers offer swap-free accounts.</p></article><article class="panel"><h2>Before every trade</h2><p>Check the calendar for red news. Mark your entry, stop loss and target. Work out the lot size. Then write the trade in your journal, win or lose.</p><button class="link" type="button" data-open-page="calendar">Open the calendar</button> <button class="link" type="button" data-open-page="journal">Open journal</button></article></div>
+        <div class="panel"><h2>Ready to test yourself?</h2><p class="muted">Take the quiz and get a certificate with your name.</p><button class="primary" type="button" data-open-page="quiz">Start the quiz</button></div>
         <div class="panel vip-card"><h2>Next: the full lessons</h2><p class="muted">Price action, liquidity, order blocks, fair value gaps and Fibonacci are on video for VIP members.</p><button class="primary" type="button" data-open-page="videos">Open learning videos</button></div>
+      </section>
+
+      <section id="panel-gold" aria-labelledby="tab-gold" hidden>
+        <div class="grid"><div class="panel w7"><h2>Gold rate in Pakistan</h2><div data-gold="full"></div><p class="muted">Worked out from the world gold price and the dollar rate. Your local sarafa rate can be different because of demand, tax and dealer margin, so check it before you buy or sell. Prices: <a href="https://xaus.com/" target="_blank" rel="noopener">xaus.com</a></p></div>
+        <div class="panel w5"><h2>Jewellery calculator</h2><form id="gold-form" class="gold-form"><div class="form-grid"><label class="field">Weight<input name="weight" type="number" min="0" step="any" value="1" inputmode="decimal"></label><label class="field">Unit<select name="unit"><option value="tola">Tola</option><option value="masha">Masha</option><option value="gram">Gram</option></select></label><label class="field">Purity<select name="karat"><option value="24">24 karat</option><option value="22" selected>22 karat</option><option value="21">21 karat</option><option value="18">18 karat</option></select></label><label class="field">Making charges for 1 tola (Rs)<input name="making" type="number" min="0" step="any" value="0" inputmode="decimal"></label></div>
+            <label class="field">Your shop's 24 karat rate for 1 tola (optional)<input name="local" type="number" min="0" step="any" inputmode="decimal" placeholder="Leave empty to use the rate above"></label></form>
+          <p class="gold-total"><span>Total</span> <strong id="gold-total">—</strong></p><p class="muted" id="gold-parts"></p></div></div>
+      </section>
+
+      <section id="panel-game" aria-labelledby="tab-game" hidden>
+        <div class="grid"><div class="panel w7 game"><div class="game-top"><span><small>Days in a row</small><strong id="game-streak">0</strong></span><span><small>Right answers</small><strong id="game-right">0 / 0</strong></span></div>
+          <p class="muted">A real gold chart: 60 daily closing prices, with the date hidden.</p>
+          <div id="game-chart" class="game-chart" dir="ltr"></div><p class="game-question" id="game-question" aria-live="polite"></p>
+          <div class="game-buttons" id="game-buttons" hidden><button type="button" class="go-up" id="game-up">It went up</button><button type="button" class="go-down" id="game-down">It went down</button></div>
+          <div id="game-answer" class="game-answer" aria-live="polite" hidden><h2 id="game-verdict"></h2><p id="game-what"></p><p id="game-tomorrow" class="muted">A new chart comes every day at midnight, Pakistan time.</p><div class="auth-actions"><a class="primary" id="game-share" target="_blank" rel="noopener">Share on WhatsApp</a><button class="secondary" type="button" id="game-practice">Try a practice chart</button></div></div></div>
+        <div class="w5 stack"><div class="panel" id="game-board-card" hidden><h2>Best players</h2><p class="muted">Right answers in the last 30 days.</p><ol class="board" id="game-board"></ol>
+          <div id="game-guest" hidden><p class="muted">Create a free account to put your name here. Your email is never shown.</p><button class="primary" type="button" id="game-signin">Sign in or create an account</button></div>
+          <form id="game-name-form" hidden><label class="field">Your name on the list<input id="game-name" maxlength="20" minlength="3" required placeholder="e.g. GoldRider"></label><button class="secondary" type="submit">Save name</button><p class="file-hint" id="game-name-message" role="status"></p></form></div>
+          <div class="panel"><h2>What this teaches</h2><p class="muted">Price does not owe you a direction. Even good readers are wrong often, which is why every trade needs a stop loss. The game is for practice, not a signal.</p></div></div></div>
+      </section>
+
+      <section id="panel-poll" aria-labelledby="tab-poll" hidden>
+        <p class="vip-note" id="poll-off" hidden>The poll is not open yet.</p>
+        <div class="grid" id="poll-body" hidden><div class="panel w7"><h2>Where will gold close this week?</h2><p><b id="poll-week"></b></p><p class="muted" id="poll-from"></p>
+          <div class="game-buttons" id="poll-buttons" hidden><button type="button" class="go-up" id="poll-up">It will go up</button><button type="button" class="go-down" id="poll-down">It will go down</button></div>
+          <div class="poll-bar" id="poll-bar" dir="ltr" hidden><span></span><span></span></div><p><span id="poll-count"></span></p><p class="muted" id="poll-state"></p><p class="file-hint" id="poll-message" role="status"></p><a class="primary" id="poll-share" target="_blank" rel="noopener" hidden>Share on WhatsApp</a></div>
+        <div class="w5 stack"><div class="panel" id="poll-last" hidden><h2>Last week</h2><p><b id="poll-last-week"></b></p><p id="poll-result"></p><p id="poll-crowd"></p><p id="poll-yours"></p></div><div class="panel"><p class="muted">A poll shows what members think. It is not a signal: the crowd is often wrong. Voting needs a free account. Prices: <a href="https://xaus.com/" target="_blank" rel="noopener">xaus.com</a></p></div></div></div>
+      </section>
+
+      <section id="panel-quiz" aria-labelledby="tab-quiz" hidden>
+        <div class="panel quiz"><div id="quiz-start"><h2>Trading Basics quiz</h2><p>10 questions. Get 8 right and you can take a certificate with your name on it.</p><div class="auth-actions"><button class="primary" type="button" id="quiz-begin">Start the quiz</button><button class="secondary" type="button" data-open-page="basics">Read the basics first</button></div></div>
+          <div id="quiz-play" hidden><p class="muted" id="quiz-step"></p><progress id="quiz-progress" max="10" value="0" aria-label="Quiz progress"></progress><h2 id="quiz-text"></h2><div id="quiz-options" class="quiz-options"></div><p id="quiz-why" aria-live="polite"></p><button class="primary" type="button" id="quiz-next" hidden>Next</button></div>
+          <div id="quiz-done" hidden><p class="quiz-score" id="quiz-score"></p><p id="quiz-result"></p>
+            <div id="certificate" hidden><form id="certificate-form"><label class="field">Your name<input id="certificate-name" maxlength="40" required autocomplete="name"></label><button class="primary" type="submit">Make my certificate</button></form><div id="certificate-ready" hidden><img id="certificate-image" alt="Your certificate"><div class="auth-actions"><a class="primary" id="certificate-save" download="Taurus certificate.png">Save the picture</a><button class="secondary" type="button" id="certificate-share" hidden>Share</button></div></div></div>
+            <div class="auth-actions"><button class="secondary" type="button" id="quiz-again">Take the quiz again</button></div></div></div>
       </section>
 
       <section id="panel-news" aria-labelledby="tab-news" hidden>
@@ -356,11 +400,13 @@
       <button type="button" id="menu-button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     </nav>
   </div>
-  <script src="i18n.js?v=18"></script>
-  <script src="journal.js?v=18"></script>
-  <script src="site.js?v=18"></script>
+  <script src="i18n.js?v=19"></script>
+  <script src="journal.js?v=19"></script>
+  <script src="gold.js?v=19"></script>
+  <script src="site.js?v=19"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
-  <script src="analyzer.js?v=18" defer></script>
-  <script src="supabase-client.js?v=18" defer></script>
+  <script src="daily.js?v=19" defer></script>
+  <script src="analyzer.js?v=19" defer></script>
+  <script src="supabase-client.js?v=19" defer></script>
 </body>
 </html>

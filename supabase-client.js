@@ -43,6 +43,8 @@
     return;
   }
 
+  window.dispatchEvent(new CustomEvent('taurus:client', { detail: client }));
+
   $('auth-form').addEventListener('submit', async (event) => {
     event.preventDefault();
     $('auth-submit').disabled = true;

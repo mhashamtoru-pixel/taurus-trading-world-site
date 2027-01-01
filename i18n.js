@@ -320,6 +320,187 @@ Page|صفحہ
 Live chart|لائیو چارٹ
 This did not load. Check your connection and refresh, or|یہ نہیں کھلا۔ انٹرنیٹ دیکھ کر ریفریش کریں، یا
 open TradingView|TradingView کھولیں
+Gold rate per tola|سونے کا ریٹ فی تولہ
+Gold rate per tola.|سونے کا ریٹ فی تولہ۔
+Today in Pakistan, in rupees, from the world price.|پاکستان میں آج کا ریٹ روپے میں، عالمی قیمت سے۔
+Play and learn|کھیلیں اور سیکھیں
+Daily chart game|روز کا چارٹ گیم
+Daily chart game.|روز کا چارٹ گیم۔
+Read an old gold chart and say what came next.|گولڈ کا پرانا چارٹ پڑھیں اور بتائیں آگے کیا ہوا۔
+Weekly gold poll|ہفتے کا گولڈ پول
+Weekly gold poll.|ہفتے کا گولڈ پول۔
+Say where gold closes on Friday and see what others think.|بتائیں جمعے کو گولڈ کہاں بند ہوگا، اور دیکھیں باقی لوگ کیا کہتے ہیں۔
+Quiz and certificate|کوئز اور سرٹیفکیٹ
+Quiz and certificate.|کوئز اور سرٹیفکیٹ۔
+Test what you know and take a certificate with your name.|اپنا علم آزمائیں اور اپنے نام کا سرٹیفکیٹ لیں۔
+Gold in Pakistan|پاکستان میں سونا
+24 karat, 1 tola|24 قیراط، 1 تولہ
+See all rates|سب ریٹ دیکھیں
+Today's chart game|آج کا چارٹ گیم
+One old gold chart, date hidden. Did it go up or down? A new one every day.|گولڈ کا ایک پرانا چارٹ، تاریخ چھپی ہوئی۔ اوپر گیا یا نیچے؟ روز نیا چارٹ۔
+Play today's chart|آج کا چارٹ کھیلیں
+Up or down by Friday? See what other traders think and how last week ended.|جمعے تک اوپر یا نیچے؟ دیکھیں باقی ٹریڈر کیا کہتے ہیں اور پچھلا ہفتہ کیسا رہا۔
+Open the poll|پول کھولیں
+Gold rate in Pakistan|پاکستان میں سونے کا ریٹ
+24 karat gold, 1 tola|24 قیراط سونا، 1 تولہ
+Purity|خالص پن
+1 tola|1 تولہ
+10 grams|10 گرام
+1 gram|1 گرام
+24 karat|24 قیراط
+22 karat|22 قیراط
+21 karat|21 قیراط
+18 karat|18 قیراط
+Updated|تازہ ہوا
+World price|عالمی قیمت
+an ounce, and|فی اونس، اور
+The rate did not load. Check your connection and refresh.|ریٹ نہیں کھلا۔ انٹرنیٹ دیکھ کر ریفریش کریں۔
+Worked out from the world gold price and the dollar rate. Your local sarafa rate can be different because of demand, tax and dealer margin, so check it before you buy or sell. Prices:|یہ عالمی قیمت اور ڈالر کے ریٹ سے نکالا گیا ہے۔ آپ کے صرافہ بازار کا ریٹ مانگ، ٹیکس اور دکاندار کے منافع کی وجہ سے الگ ہو سکتا ہے، اس لیے خریدنے یا بیچنے سے پہلے وہاں پوچھ لیں۔ قیمتیں:
+Jewellery calculator|زیور کا کیلکولیٹر
+Weight|وزن
+Unit|اکائی
+Tola|تولہ
+Masha|ماشہ
+Gram|گرام
+Making charges for 1 tola (Rs)|1 تولے کی بنوائی (روپے)
+Your shop's 24 karat rate for 1 tola (optional)|آپ کی دکان کا 24 قیراط فی تولہ ریٹ (مرضی ہو تو)
+Leave empty to use the rate above|خالی چھوڑیں تو سائٹ والا ریٹ لگے گا
+Total|کل
+Gold|سونا
+making|بنوائی
+Days in a row|لگاتار دن
+Right answers|درست جواب
+A real gold chart: 60 daily closing prices, with the date hidden.|گولڈ کا اصل چارٹ: 60 دن کی بند قیمتیں، تاریخ چھپی ہوئی۔
+It went up|اوپر گیا
+It went down|نیچے گیا
+Loading the chart…|چارٹ کھل رہا ہے…
+The chart did not load. Check your connection and refresh.|چارٹ نہیں کھلا۔ انٹرنیٹ دیکھ کر ریفریش کریں۔
+This chart is not available. Try a practice chart.|یہ چارٹ دستیاب نہیں۔ مشق والا چارٹ آزمائیں۔
+Where was gold 10 trading days later?|10 کاروباری دن بعد گولڈ کہاں تھا؟
+Practice chart. This one does not count.|مشق کا چارٹ۔ یہ گنتی میں نہیں آتا۔
+Right!|درست!
+Not this time.|اس بار نہیں۔
+Gold went up|گولڈ اوپر گیا
+Gold went down|گولڈ نیچے گیا
+The line ended on|یہ لکیر ختم ہوئی تھی
+A new chart comes every day at midnight, Pakistan time.|نیا چارٹ روز رات 12 بجے آتا ہے، پاکستان کے وقت پر۔
+Share on WhatsApp|WhatsApp پر بھیجیں
+Try a practice chart|مشق کا چارٹ کھیلیں
+Best players|بہترین کھلاڑی
+Right answers in the last 30 days.|پچھلے 30 دن کے درست جواب۔
+Create a free account to put your name here. Your email is never shown.|یہاں اپنا نام لانے کے لیے مفت اکاؤنٹ بنائیں۔ آپ کی ای میل کبھی نہیں دکھائی جاتی۔
+Your name on the list|فہرست میں آپ کا نام
+e.g. GoldRider|مثلاً GoldRider
+Save name|نام محفوظ کریں
+Name saved.|نام محفوظ ہو گیا۔
+Somebody already uses that name.|یہ نام کسی اور نے لے لیا ہے۔
+That name is kept for the Taurus team.|یہ نام ٹورس ٹیم کے لیے ہے۔
+Use 3 to 20 letters or numbers.|3 سے 20 حروف یا نمبر لکھیں۔
+The name was not saved. Try again.|نام محفوظ نہیں ہوا۔ دوبارہ کوشش کریں۔
+Nobody is on the list yet. Be the first.|ابھی فہرست میں کوئی نہیں۔ پہلے آپ بنیں۔
+What this teaches|اس سے کیا سیکھتے ہیں
+Price does not owe you a direction. Even good readers are wrong often, which is why every trade needs a stop loss. The game is for practice, not a signal.|قیمت کسی کی مرضی سے نہیں چلتی۔ اچھے ٹریڈر بھی اکثر غلط ہوتے ہیں، اسی لیے ہر ٹریڈ میں اسٹاپ لاس ضروری ہے۔ یہ گیم مشق کے لیے ہے، سگنل نہیں۔
+The poll is not open yet.|پول ابھی شروع نہیں ہوا۔
+Where will gold close this week?|اس ہفتے گولڈ کہاں بند ہوگا؟
+It will go up|اوپر جائے گا
+It will go down|نیچے جائے گا
+Voting is open until Monday night, Pakistan time.|ووٹنگ پیر کی رات تک کھلی ہے، پاکستان کے وقت پر۔
+Voting is closed. It opens again on Saturday.|ووٹنگ بند ہے۔ ہفتے کے دن دوبارہ کھلے گی۔
+No votes yet.|ابھی کوئی ووٹ نہیں۔
+The last close before this week:|اس ہفتے سے پہلے آخری بند قیمت:
+Above it at Friday’s close means up.|جمعے کو اس سے اوپر بند ہو تو مطلب اوپر۔
+Last week|پچھلا ہفتہ
+Gold closed up|گولڈ اوپر بند ہوا
+Gold closed down|گولڈ نیچے بند ہوا
+You were right.|آپ درست تھے۔
+You were wrong this time.|اس بار آپ کا اندازہ غلط تھا۔
+Vote saved. You can change it until Monday night.|ووٹ محفوظ ہو گیا۔ پیر کی رات تک بدل سکتے ہیں۔
+Your vote was not saved. Try again.|ووٹ محفوظ نہیں ہوا۔ دوبارہ کوشش کریں۔
+A poll shows what members think. It is not a signal: the crowd is often wrong. Voting needs a free account. Prices:|پول صرف ممبروں کی رائے دکھاتا ہے۔ یہ سگنل نہیں: اکثر لوگ غلط بھی ہوتے ہیں۔ ووٹ کے لیے مفت اکاؤنٹ چاہیے۔ قیمتیں:
+Trading Basics quiz|ٹریڈنگ کی بنیاد کا کوئز
+10 questions. Get 8 right and you can take a certificate with your name on it.|10 سوال۔ 8 درست ہوں تو اپنے نام کا سرٹیفکیٹ لے سکتے ہیں۔
+Start the quiz|کوئز شروع کریں
+Read the basics first|پہلے بنیاد پڑھیں
+Next|اگلا
+Your name|آپ کا نام
+Make my certificate|میرا سرٹیفکیٹ بنائیں
+Save the picture|تصویر محفوظ کریں
+Share|شیئر کریں
+Take the quiz again|کوئز دوبارہ دیں
+Your certificate|آپ کا سرٹیفکیٹ
+You passed. Write your name and take your certificate.|آپ پاس ہو گئے۔ اپنا نام لکھیں اور سرٹیفکیٹ لیں۔
+You need 8 right answers. Read the basics again and try once more.|8 درست جواب چاہییں۔ بنیاد دوبارہ پڑھیں اور پھر کوشش کریں۔
+Ready to test yourself?|خود کو آزمانے کے لیے تیار ہیں؟
+Take the quiz and get a certificate with your name.|کوئز دیں اور اپنے نام کا سرٹیفکیٹ لیں۔
+Gold rate per tola, chart game and weekly poll|سونے کا ریٹ فی تولہ، چارٹ گیم اور ہفتے کا پول
+Trading basics, quiz and certificate|ٹریڈنگ کی بنیاد، کوئز اور سرٹیفکیٹ
+EUR/USD moves from 1.1000 to 1.1010. How many pips is that?|EUR/USD 1.1000 سے 1.1010 پر گیا۔ یہ کتنے پپس ہیں؟
+10 pips|10 پپس
+1 pip|1 پپ
+100 pips|100 پپس
+In EUR/USD a pip is the fourth decimal.|EUR/USD میں پپ چوتھا ہندسہ ہوتا ہے۔
+On a standard gold account, how much gold is 1 lot?|عام گولڈ اکاؤنٹ میں 1 لاٹ کتنا سونا ہے؟
+100 ounces|100 اونس
+1 ounce|1 اونس
+1,000 ounces|1,000 اونس
+1 lot of gold is 100 ounces on a standard account.|عام اکاؤنٹ میں گولڈ کا 1 لاٹ 100 اونس ہے۔
+You hold 0.01 lot of gold and price moves 1 dollar. How much does your trade change?|آپ کے پاس گولڈ کا 0.01 لاٹ ہے اور قیمت 1 ڈالر ہلی۔ ٹریڈ میں کتنا فرق آیا؟
+1 dollar|1 ڈالر
+5 dollars|5 ڈالر
+10 dollars|10 ڈالر
+50 dollars|50 ڈالر
+100 dollars|100 ڈالر
+0.01 lot is 1 ounce, so 1 dollar a move.|0.01 لاٹ 1 اونس ہے، اس لیے 1 ڈالر۔
+What does a stop loss do?|اسٹاپ لاس کیا کرتا ہے؟
+Closes the trade when price goes the wrong way|قیمت الٹی جائے تو ٹریڈ بند کر دیتا ہے
+Makes sure every trade wins|ہر ٹریڈ جتوا دیتا ہے
+Opens a second trade|دوسری ٹریڈ کھول دیتا ہے
+It limits how much one trade can lose.|یہ ایک ٹریڈ کے نقصان کو محدود کرتا ہے۔
+What does leverage do?|لیوریج کیا کرتا ہے؟
+Makes both profit and loss bigger|نفع اور نقصان دونوں بڑھاتا ہے
+Makes only profit bigger|صرف نفع بڑھاتا ہے
+Removes the risk|خطرہ ختم کر دیتا ہے
+Loss grows just as fast as profit.|نقصان بھی نفع جتنی تیزی سے بڑھتا ہے۔
+What is the spread?|اسپریڈ کیا ہے؟
+The gap between the buying and selling price|خریدنے اور بیچنے کی قیمت کا فرق
+The profit of the broker’s owner|بروکر کے مالک کا منافع
+The size of a candle|کینڈل کا سائز
+You pay it on every trade.|یہ ہر ٹریڈ پر لگتا ہے۔
+A green candle closed where?|ہری کینڈل کہاں بند ہوئی؟
+Above its opening price|کھلنے کی قیمت سے اوپر
+Below its opening price|کھلنے کی قیمت سے نیچے
+Exactly at its opening price|بالکل کھلنے کی قیمت پر
+Green closed higher than it opened.|ہری کینڈل کھلنے سے اوپر بند ہوتی ہے۔
+What do the thin lines of a candle show?|کینڈل کی پتلی لکیریں کیا دکھاتی ہیں؟
+The highest and lowest prices|سب سے اونچی اور سب سے نیچی قیمت
+The opening and closing prices|کھلنے اور بند ہونے کی قیمت
+The number of traders|ٹریڈروں کی تعداد
+The thick body is open to close; the lines are the extremes.|موٹا حصہ کھلنے سے بند ہونے تک ہے، لکیریں انتہا دکھاتی ہیں۔
+You expect gold to fall. What do you do?|آپ کو لگتا ہے گولڈ گرے گا۔ آپ کیا کریں گے؟
+Add more leverage|لیوریج بڑھائیں گے
+You sell when you expect the price to fall.|قیمت گرنے کی امید ہو تو بیچتے ہیں۔
+Your account is 500 dollars and you risk 1%. What is the most you lose on the trade?|اکاؤنٹ 500 ڈالر ہے اور خطرہ 1%۔ ٹریڈ پر زیادہ سے زیادہ کتنا نقصان؟
+1% of 500 is 5.|500 کا 1% 5 ہے۔
+What is swap?|سواپ کیا ہے؟
+A charge or credit for keeping a trade overnight|رات بھر ٹریڈ رکھنے کا خرچ یا آمدنی
+Changing your broker|بروکر بدلنا
+Closing half a trade|آدھی ٹریڈ بند کرنا
+Some brokers offer swap-free accounts.|کچھ بروکر بغیر سواپ والے اکاؤنٹ دیتے ہیں۔
+Red news is coming in five minutes. What can happen to your stop loss?|پانچ منٹ میں لال خبر آنے والی ہے۔ آپ کے اسٹاپ لاس کے ساتھ کیا ہو سکتا ہے؟
+Price can jump past it, so the loss can be bigger|قیمت اسے چھلانگ سکتی ہے، نقصان بڑھ سکتا ہے
+It always closes at the exact price|ہمیشہ بالکل اسی قیمت پر بند ہوتا ہے
+It is removed by the exchange|ایکسچینج اسے ہٹا دیتا ہے
+Fast news can jump over the stop.|تیز خبر اسٹاپ کو چھلانگ سکتی ہے۔
+What does XAU/USD show?|XAU/USD کیا دکھاتا ہے؟
+The dollar price of one ounce of gold|ایک اونس سونے کی ڈالر میں قیمت
+The price of gold in euros|سونے کی یورو میں قیمت
+The price of one gram of gold|ایک گرام سونے کی قیمت
+XAU is one ounce of gold.|XAU ایک اونس سونا ہے۔
+What is the best moment to decide your stop loss?|اسٹاپ لاس کب طے کرنا بہتر ہے؟
+Before you enter|انٹری سے پہلے
+After the trade is losing|جب ٹریڈ نقصان میں جائے
+You do not need one|اس کی ضرورت نہیں
+Decide it first, and do not move it further away.|پہلے طے کریں، اور پیچھے نہ ہٹائیں۔
 Disclaimer|تنبیہ
 AI readings can be wrong. Follow them at your own risk. They are not financial advice.|AI غلط بھی ہو سکتا ہے۔ اس پر اپنی ذمہ داری پر چلیں۔ یہ مالی مشورہ نہیں۔
 AI chart analyzer|AI چارٹ اینالائزر
@@ -459,11 +640,12 @@ Check the calendar for red news. Mark your entry, stop loss and target. Work out
     [/^Usual times, shown in your time \((.+?)\).*$/, (_, z) => `عام اوقات، آپ کے وقت (${z}) میں۔ امریکہ میں گھڑی بدلنے پر ایک گھنٹے کا فرق آتا ہے، اس لیے صحیح تاریخ اور وقت اوپر کیلنڈر میں دیکھیں۔`],
     [/^Stop distance (.+?) pips \(1 pip = (.+?)\)\. Lot size is rounded down to 0\.01 to stay within (.+)\.$/, (_, d, p, c) => `اسٹاپ کا فاصلہ ${d} پپس (1 پپ = ${p})۔ لاٹ سائز نیچے گول کیا گیا ہے تاکہ خطرہ ${c} سے نہ بڑھے۔`],
     [/^(\d) of 5 left today$/, (_, n) => `آج 5 میں سے ${n} باقی`],
+    [/^(\d+) votes$/, (_, n) => `${n} ووٹ`], [/^(\d+)% of voters were right\.$/, (_, n) => `${n}% لوگ درست تھے۔`], [/^of (\d+)$/, (_, n) => `/ ${n}`], [/^Question (\d+) of (\d+)$/, (_, a, b) => `سوال ${a} از ${b}`],
     [/^Rule kept on (\d+) of (\d+) trading days\.$/, (_, a, b) => `${b} میں سے ${a} دن آپ نے اپنی حد مانی۔`],
     [/^Last checked (.+?)\. New headlines.*$/, (_, t) => `آخری بار ${t} پر دیکھا گیا۔ نئی سرخیاں ہر گھنٹے میں چند بار آتی ہیں۔`]
   ];
   const time = (t) => t.replace(/(\d+)h/, '$1 گھنٹے').replace(/(\d+)m/, '$1 منٹ');
-  const own = '[data-vip-view=admin],.admin-only,#vip-signal-form,.bubble,.thread,.headlines,.notice-card h3,.notice-card p,.post h3,.post p,.challenge h3,.reading .ai,.note-title,#journal-list td,#account-label,script,style,textarea';
+  const own = '.player,[data-vip-view=admin],.admin-only,#vip-signal-form,.bubble,.thread,.headlines,.notice-card h3,.notice-card p,.post h3,.post p,.challenge h3,.reading .ai,.note-title,#journal-list td,#account-label,script,style,textarea';
   const translate = (raw) => { const t = raw.trim().replace(/\s+/g, ' '); if (!t) return null; let found = Object.hasOwn(words, t) ? words[t] : null; if (!found) for (const [re, to] of patterns) if (re.test(t)) { found = t.replace(re, to); break; } return found === null ? null : raw.replace(raw.trim(), () => found); };
   const text = (n) => { const p = n.parentElement; if (!p || p.closest(own) && !p.closest('#journal-list button,#journal-list .mistake,#journal-list .empty')) return; const to = translate(n.data); if (to !== null && to !== n.data) n.data = to; };
   const attrs = (el) => { if (el.closest('[data-vip-view=admin],.admin-only,#vip-signal-form')) return; for (const a of ['placeholder', 'aria-label']) { const v = el.getAttribute?.(a), to = v && translate(v); if (to && to !== v) el.setAttribute(a, to); } };

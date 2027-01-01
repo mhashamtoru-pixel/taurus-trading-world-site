@@ -77,6 +77,10 @@
     join: ['Join VIP.', 'Open a trading account through a Taurus referral link and VIP is included.'],
     support: ['Support team.', 'Send the TTW Team a message.'],
     journal: ['Journal.', 'See which days and which mistakes cost you money.'],
+    gold: ['Gold rate per tola.', 'Today in Pakistan, in rupees, from the world price.'],
+    game: ['Daily chart game.', 'Read an old gold chart and say what came next.'],
+    poll: ['Weekly gold poll.', 'Say where gold closes on Friday and see what others think.'],
+    quiz: ['Quiz and certificate.', 'Test what you know and take a certificate with your name.'],
     basics: ['Trading basics.', 'New to trading? Start here. Free for everyone.'],
     app: ['Taurus on your phone.', 'Download the Android app.']
   };
