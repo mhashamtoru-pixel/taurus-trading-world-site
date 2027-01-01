@@ -3,7 +3,7 @@
 // iPhone (added to the home screen) and browsers: the member presses "Turn on notifications" and sw.js shows them.
 (() => {
   'use strict';
-  const LATEST = 1, $ = (id) => document.getElementById(id), app = Number(navigator.userAgent.match(/TaurusApp\/(\d+)/)?.[1] || 0);
+  const LATEST = 2, $ = (id) => document.getElementById(id), app = Number(navigator.userAgent.match(/TaurusApp\/(\d+)/)?.[1] || 0);
   const lang = () => document.documentElement.lang === 'ur' ? 'ur' : 'en';
   let client = null, code = '', web = null, timer = 0;
   const send = () => { clearTimeout(timer); timer = setTimeout(tell, 1500); };
