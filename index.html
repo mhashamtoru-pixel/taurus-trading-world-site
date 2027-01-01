@@ -10,7 +10,7 @@
   <link rel="icon" href="taurus-logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Noto+Naskh+Arabic:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=22">
+  <link rel="stylesheet" href="site.css?v=23">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('taurus-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
@@ -377,7 +377,7 @@
       </section>
 
       <section id="panel-support" aria-labelledby="tab-support" hidden>
-        <div class="panel team"><i class="coin"></i><div><h2>TTW Team</h2><p class="muted">Ask about VIP, your account, a signal or the app. Your conversation is private between you and the team.</p><button class="primary" type="button" id="support-open">Message the TTW Team</button></div></div>
+        <div class="panel team"><i class="coin"></i><div><h2>TTW Team</h2><p class="muted" id="support-note">Ask about VIP, your account, a signal or the app. Your conversation is private between you and the team.</p><button class="primary" type="button" id="support-open">Message the TTW Team</button></div></div>
       </section>
 
       <section id="panel-app" aria-labelledby="tab-app" hidden>
@@ -406,6 +406,7 @@
       <div class="chat-head"><button type="button" id="chat-back" hidden>Back</button><h2 id="chat-title">TTW Team</h2><button type="button" id="chat-close">Close</button></div>
       <div class="chat-body" id="chat-body" aria-live="polite"></div>
       <p class="chat-note" id="chat-note" role="status"></p>
+      <p class="chat-ai" id="chat-ai" hidden><span>Google's AI answers first and can be wrong. Do not send passwords or private details.</span> <button type="button" id="chat-team" hidden>Talk to the team</button></p>
       <form id="chat-form" hidden><textarea id="chat-text" maxlength="2000" placeholder="Write a message" aria-label="Message" required></textarea><button class="primary" type="submit">Send</button></form>
     </section>
     <nav class="dock" aria-label="Quick navigation">
@@ -416,15 +417,15 @@
       <button type="button" id="menu-button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     </nav>
   </div>
-  <script src="i18n.js?v=22"></script>
-  <script src="journal.js?v=22"></script>
-  <script src="gold.js?v=22"></script>
-  <script src="site.js?v=22"></script>
-  <script src="bigtraders.js?v=22" defer></script>
+  <script src="i18n.js?v=23"></script>
+  <script src="journal.js?v=23"></script>
+  <script src="gold.js?v=23"></script>
+  <script src="site.js?v=23"></script>
+  <script src="bigtraders.js?v=23" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
-  <script src="visits.js?v=22" defer></script>
-  <script src="daily.js?v=22" defer></script>
-  <script src="analyzer.js?v=22" defer></script>
-  <script src="supabase-client.js?v=22" defer></script>
+  <script src="visits.js?v=23" defer></script>
+  <script src="daily.js?v=23" defer></script>
+  <script src="analyzer.js?v=23" defer></script>
+  <script src="supabase-client.js?v=23" defer></script>
 </body>
 </html>

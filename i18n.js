@@ -255,6 +255,30 @@ Watch|دیکھیں
 Live account record|لائیو اکاؤنٹ ریکارڈ
 Balance updated|بیلنس اپڈیٹ ہوا
 Sign in to message the TTW Team. Only you and the team can read it.|TTW ٹیم کو میسج کے لیے سائن اِن کریں۔ یہ صرف آپ اور ٹیم پڑھ سکتے ہیں۔
+Quick answers|فوری جواب
+Automatic answer|خودکار جواب
+AI assistant|AI مددگار
+Writing an answer…|جواب لکھا جا رہا ہے…
+Talk to the team|ٹیم سے بات کریں
+I want to talk to the TTW Team.|مجھے TTW ٹیم سے بات کرنی ہے۔
+The TTW Team has your conversation now. They will reply here.|آپ کی بات اب TTW ٹیم کے پاس ہے۔ وہ یہیں جواب دیں گے۔
+The TTW Team has your message and will reply here.|آپ کا میسج TTW ٹیم کے پاس ہے، وہ یہیں جواب دیں گے۔
+Google's AI answers first and can be wrong. Do not send passwords or private details.|پہلے Google کا AI جواب دیتا ہے اور غلط ہو سکتا ہے۔ پاس ورڈ یا ذاتی معلومات نہ بھیجیں۔
+Ask about VIP, your account or the app. An AI assistant answers first, and the TTW Team takes over when it cannot help.|VIP، اپنے اکاؤنٹ یا ایپ کے بارے میں پوچھیں۔ پہلے AI مددگار جواب دیتا ہے، اور جہاں وہ مدد نہ کر سکے وہاں TTW ٹیم جواب دیتی ہے۔
+That is all the AI can answer for now. Use the quick answers, or sign in to message the TTW Team.|ابھی AI مزید جواب نہیں دے سکتا۔ فوری جواب دیکھیں، یا سائن اِن کر کے TTW ٹیم کو میسج کریں۔
+The AI did not answer. Try again, or sign in to message the TTW Team.|AI نے جواب نہیں دیا۔ دوبارہ کوشش کریں، یا سائن اِن کر کے TTW ٹیم کو میسج کریں۔
+How do I get VIP?|VIP کیسے ملے گا؟
+Open a trading account with a listed broker through the Taurus link, create an account here, then send your trading account number on the Join VIP page. The team checks it and unlocks VIP.|Taurus کے لنک سے کسی درج بروکر پر ٹریڈنگ اکاؤنٹ کھولیں، یہاں اکاؤنٹ بنائیں، پھر "VIP بنیں" صفحے پر اپنا ٹریڈنگ اکاؤنٹ نمبر بھیجیں۔ ٹیم دیکھ کر VIP کھول دیتی ہے۔
+Do I have to pay for VIP?|کیا VIP کے پیسے لگتے ہیں؟
+Taurus asks for no VIP fee. VIP comes with a trading account opened through our link, and Taurus may earn a commission from the broker.|Taurus کوئی VIP فیس نہیں لیتا۔ VIP ہمارے لنک سے کھولے گئے ٹریڈنگ اکاؤنٹ کے ساتھ ملتا ہے، اور Taurus کو بروکر سے کمیشن مل سکتا ہے۔
+When will my VIP be approved?|میرا VIP کب منظور ہوگا؟
+The team checks each account number by hand, so there is no fixed time. Your status shows on the Join VIP page.|ٹیم ہر اکاؤنٹ نمبر خود دیکھتی ہے، اس لیے کوئی مقررہ وقت نہیں۔ آپ کی درخواست کا حال "VIP بنیں" صفحے پر دکھتا ہے۔
+Is profit certain with signals?|کیا سگنل سے منافع پکا ہے؟
+No. Signals can lose, and trading with leverage can lose your whole deposit. Every recorded result, wins and losses, is in the signal report.|نہیں۔ سگنل میں نقصان بھی ہو سکتا ہے، اور لیوریج والی ٹریڈنگ میں پوری رقم جا سکتی ہے۔ ہر درج نتیجہ، نفع اور نقصان، سگنل رپورٹ میں ہے۔
+How do I install the app?|ایپ کیسے انسٹال کروں؟
+Open "Get the app" in the menu, download the file, open it and press Install. It needs Android 7.0 or newer. Only install it from this site.|مینو میں "ایپ لیں" کھولیں، فائل ڈاؤن لوڈ کریں، اسے کھول کر Install دبائیں۔ Android 7.0 یا اس سے نیا چاہیے۔ ایپ صرف اسی سائٹ سے لیں۔
+I forgot my password|پاس ورڈ بھول گیا ہوں
+Press Sign in, type your email and press Reset password. We send you a link. Check your spam folder too.|سائن اِن دبائیں، اپنی ای میل لکھیں اور "پاس ورڈ بدلیں" دبائیں۔ ہم آپ کو لنک بھیجیں گے۔ سپیم فولڈر بھی دیکھ لیں۔
 Ask about VIP, your account or a signal. Never send a trading password.|VIP، اپنے اکاؤنٹ یا سگنل کے بارے میں پوچھیں۔ ٹریڈنگ پاس ورڈ کبھی نہ بھیجیں۔
 This part is not available yet.|یہ حصہ ابھی دستیاب نہیں۔
 You are sending messages too quickly. Please wait a minute.|میسج بہت جلدی جا رہے ہیں۔ ایک منٹ رکیں۔
@@ -660,7 +684,7 @@ Check the calendar for red news. Mark your entry, stop loss and target. Work out
     [/^Last checked (.+?)\. New headlines.*$/, (_, t) => `آخری بار ${t} پر دیکھا گیا۔ نئی سرخیاں ہر گھنٹے میں چند بار آتی ہیں۔`]
   ];
   const time = (t) => t.replace(/(\d+)h/, '$1 گھنٹے').replace(/(\d+)m/, '$1 منٹ');
-  const own = '.player,[data-vip-view=admin],.admin-only,#vip-signal-form,.bubble,.thread,.headlines,.notice-card h3,.notice-card p,.post h3,.post p,.challenge h3,.reading .ai,.note-title,#journal-list td,#account-label,script,style,textarea';
+  const own = '.player,[data-vip-view=admin],.admin-only,#vip-signal-form,.bubble:not(.auto),.thread,.headlines,.notice-card h3,.notice-card p,.post h3,.post p,.challenge h3,.reading .ai,.note-title,#journal-list td,#account-label,script,style,textarea';
   const translate = (raw) => { const t = raw.trim().replace(/\s+/g, ' '); if (!t) return null; let found = Object.hasOwn(words, t) ? words[t] : null; if (!found) for (const [re, to] of patterns) if (re.test(t)) { found = t.replace(re, to); break; } return found === null ? null : raw.replace(raw.trim(), () => found); };
   const text = (n) => { const p = n.parentElement; if (!p || p.closest(own) && !p.closest('#journal-list button,#journal-list .mistake,#journal-list .empty')) return; const to = translate(n.data); if (to !== null && to !== n.data) n.data = to; };
   const attrs = (el) => { if (el.closest('[data-vip-view=admin],.admin-only,#vip-signal-form')) return; for (const a of ['placeholder', 'aria-label']) { const v = el.getAttribute?.(a), to = v && translate(v); if (to && to !== v) el.setAttribute(a, to); } };

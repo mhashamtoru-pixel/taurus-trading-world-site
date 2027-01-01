@@ -185,6 +185,8 @@ details.admin-only{border-radius:14px;background:var(--well);margin-bottom:16px}
 .thread{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:start;border:0;border-radius:13px;padding:12px;background:var(--well);color:inherit;cursor:pointer}.thread span{min-width:0}.thread b,.thread small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.thread small{color:var(--muted);font-size:14px}.thread i{font-style:normal;background:#c0392f;color:#fff;border-radius:11px;padding:1px 8px;height:22px;font-size:13px;font-weight:700}
 .chat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}.chat textarea{min-height:46px;height:46px;resize:none}.chat form .primary{align-self:center}
 .chat-note{margin:0;padding:0 16px 8px;font-size:14px;color:var(--down)}.chat-note:empty{display:none}
+.chat-asks{display:flex;flex-wrap:wrap;gap:7px}.chat-asks p{flex-basis:100%;margin:0}.chat-asks button{border:0;border-radius:16px;padding:8px 13px;background:var(--well);color:var(--link);font:inherit;font-size:15px;font-weight:650;text-align:start;cursor:pointer;box-shadow:0 0 0 1px var(--line)}.chat-body>*{flex:none}.typing{opacity:.7}
+.chat-ai{margin:0;padding:8px 16px 0;font-size:13px;color:var(--muted)}.chat-ai button{border:0;padding:4px 0;background:none;color:var(--link);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}.chat-ai+form{border-top:0}.chat-body+.chat-note+.chat-ai:not([hidden]){border-top:1px solid var(--line)}
 
 /* the menu reaches the bottom of the window */
 @media(min-width:861px){aside{min-height:calc(100vh - 102px);display:flex;flex-direction:column}.side-nav{gap:6px}.side-nav{flex:none;margin-bottom:12px}.side-note{flex:none;margin-top:auto}}

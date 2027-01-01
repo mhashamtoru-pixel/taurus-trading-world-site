@@ -30,6 +30,10 @@ Members send a chart picture to the Supabase function `analyze-chart`, which che
 
 `bigtraders.js` shows how large speculators are positioned in gold futures on the home page, from the CFTC's weekly Commitments of Traders data (free, no key; legacy futures-only report, non-commercial longs and shorts, contract 088691).
 
+## Support assistant
+
+The message box shows fixed quick answers to everyone. Once switched on, the Supabase function `support-assistant` answers first with Google Gemini, using only the facts written at the top of `supabase/functions/support-assistant/index.ts`, and passes the member to the team when it cannot help or when they press "Talk to the team". It stays quiet for 6 hours after a person from the team replies and 24 hours after passing someone on. Limits: 40 questions a day for a member, 15 for a guest, 400 for the site. To switch it on: run `supabase/migrations/20270107_support_ai.sql`, create the function with "Verify JWT" off, add the secret `GEMINI_API_KEY` (shared with the chart analyzer), test it with `localStorage.setItem('taurus-assistant-test', '1')`, then set `ASSISTANT_READY = true` in `supabase-client.js`. When VIP rules, brokers' terms or the app change, update the facts there and `READY_ANSWERS` too.
+
 `visits.js` counts visits into Supabase (`supabase/migrations/20270106_visits.sql`) and shows them at the top of the Admin page: people, pages, country, device, where they came from, and signed-in members. No IP address is stored and the admin's own browser is left out.
 
 ## Backup

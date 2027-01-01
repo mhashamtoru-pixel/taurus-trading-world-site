@@ -556,7 +556,43 @@
   roomForm('challenge-form', 'challenges', (v) => Number(v.target_balance) > Number(v.start_balance) ? { ...v, start_balance: Number(v.start_balance), target_balance: Number(v.target_balance) } : 'The target must be higher than the starting balance.');
 
   // ---- Messages: each member has one private conversation with the admins (supabase/migrations/20270103_vip_rooms.sql) ----
-  let thread = null, chatRun = 0;
+  // The AI assistant answers first once it is switched on (README: Support assistant). Ready answers work without it.
+  const ASSISTANT_READY = false;
+  let assistant = ASSISTANT_READY; try { if (localStorage.getItem('taurus-assistant-test') === '1') assistant = true; } catch { /* not testing */ }
+  const READY_ANSWERS = [
+    ['How do I get VIP?', 'Open a trading account with a listed broker through the Taurus link, create an account here, then send your trading account number on the Join VIP page. The team checks it and unlocks VIP.'],
+    ['Do I have to pay for VIP?', 'Taurus asks for no VIP fee. VIP comes with a trading account opened through our link, and Taurus may earn a commission from the broker.'],
+    ['When will my VIP be approved?', 'The team checks each account number by hand, so there is no fixed time. Your status shows on the Join VIP page.'],
+    ['Is profit certain with signals?', 'No. Signals can lose, and trading with leverage can lose your whole deposit. Every recorded result, wins and losses, is in the signal report.'],
+    ['How do I install the app?', 'Open "Get the app" in the menu, download the file, open it and press Install. It needs Android 7.0 or newer. Only install it from this site.'],
+    ['I forgot my password', 'Press Sign in, type your email and press Reset password. We send you a link. Check your spam folder too.']
+  ];
+  const FIXED = ['I want to talk to the TTW Team.', 'The TTW Team has your conversation now. They will reply here.']; // saved in English, shown in the reader's language
+  let thread = null, chatRun = 0, guestTalk = [], waiting = false;
+  const bubble = (text, kind = '', label = '') => { const el = node('div', text, `bubble${kind}`); el.dir = / auto/.test(kind) ? document.documentElement.dir || 'ltr' : (text.match(/[\u0600-\u06FF]/g) ?? []).length * 2 > (text.match(/[A-Za-z\u0900-\u097F]/g) ?? []).length ? 'rtl' : 'ltr'; if (label) el.append(node('small', label)); return el; };
+  function readyQuestions() {
+    const box = node('div', '', 'chat-asks'); box.append(node('p', 'Quick answers', 'muted'));
+    for (const [q, a] of READY_ANSWERS) { const b = node('button', q); b.type = 'button'; b.addEventListener('click', () => { const mine = bubble(q, ' mine auto'); $('chat-body').append(mine, bubble(a, ' auto', 'Automatic answer')); mine.scrollIntoView({ block: 'start' }); }); box.append(b); }
+    return box;
+  }
+  async function askAssistant(body) {
+    const { data } = await client.auth.getSession(), token = data?.session?.access_token;
+    const r = await fetch(`${SUPABASE_URL}/functions/v1/support-assistant`, { method: 'POST', signal: AbortSignal.timeout(50000), headers: { apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }) }, body: JSON.stringify(body) });
+    return r.json();
+  }
+  const showTyping = () => { const t = bubble('Writing an answer…', ' typing auto'); $('chat-body').append(t); $('chat-body').scrollTop = $('chat-body').scrollHeight; return t; };
+  async function guestAsk(text) {
+    const talk = guestTalk; talk.push({ me: true, text }); $('chat-text').value = ''; $('chat-body').append(bubble(text, ' mine')); const typing = showTyping(); waiting = true;
+    let out = {}; try { out = await askAssistant({ history: talk.slice(-8) }); } catch { /* handled below */ }
+    waiting = false; typing.remove(); if (talk !== guestTalk || profile) return;
+    if (out.answer) { talk.push({ me: false, text: out.answer }); $('chat-body').append(bubble(out.answer, '', 'AI assistant')); } else { talk.pop(); $('chat-text').value = text; $('chat-body').append(node('p', out.error === 'limit' ? 'That is all the AI can answer for now. Use the quick answers, or sign in to message the TTW Team.' : 'The AI did not answer. Try again, or sign in to message the TTW Team.', 'muted')); }
+    $('chat-body').scrollTop = $('chat-body').scrollHeight;
+  }
+  $('chat-team').addEventListener('click', async () => {
+    const b = $('chat-team'); b.disabled = true; const { error } = await client.rpc('ttw_ask_team', { p_body: FIXED[0] }); b.disabled = false;
+    say('chat-note', error ? chatProblem(error) : ''); if (!error) { await refreshChat(); $('chat-body').scrollTop = $('chat-body').scrollHeight; }
+  });
+  if (assistant) $('support-note').textContent = 'Ask about VIP, your account or the app. An AI assistant answers first, and the TTW Team takes over when it cannot help.';
   const chatOpen = () => !$('chat').hidden;
   const badge = (n) => { $('chat-badge').hidden = !n; $('chat-badge').textContent = n > 99 ? '99+' : n; $('chat-button').setAttribute('aria-label', n ? `Messages, ${n} unread` : 'Messages'); };
   const chatProblem = (error) => /find the (table|function)|does not exist/i.test(error.message) ? (profile?.is_admin ? 'This part is not set up yet. Run supabase/migrations/20270103_vip_rooms.sql in the Supabase SQL editor.' : 'This part is not available yet.') : error.message;
@@ -567,9 +603,11 @@
     if (!profile) {
       badge(0); if (!chatOpen()) return;
       const go = node('button', 'Sign in or create an account', 'primary'); go.type = 'button'; go.addEventListener('click', () => { toggleChat(false); openAuth(); });
-      $('chat-form').hidden = true; $('chat-back').hidden = true; say('chat-title', 'TTW Team'); body.replaceChildren(node('p', 'Sign in to message the TTW Team. Only you and the team can read it.', 'muted'), go); return;
+      $('chat-form').hidden = $('chat-ai').hidden = !assistant; $('chat-team').hidden = true; $('chat-back').hidden = true; say('chat-title', 'TTW Team'); if (waiting) return;
+      body.replaceChildren(readyQuestions(), node('p', 'Sign in to message the TTW Team. Only you and the team can read it.', 'muted'), go, ...guestTalk.map((m) => m.me ? bubble(m.text, ' mine') : bubble(m.text, '', 'AI assistant'))); return;
     }
     const me = profile.is_admin ? thread?.id : currentUser.id;
+    $('chat-ai').hidden = $('chat-team').hidden = !assistant || profile.is_admin;
     if (profile.is_admin) {
       const { data, error } = await client.rpc('support_threads'); if (stale()) return;
       if (error) { badge(0); if (chatOpen()) { $('chat-form').hidden = true; body.replaceChildren(node('p', chatProblem(error), 'muted')); } return; }
@@ -584,7 +622,7 @@
         return;
       }
     }
-    const { data, error } = await client.from('support_messages').select('id,from_admin,body,created_at,read_at').eq('member_id', me).order('id', { ascending: false }).limit(200); if (stale()) return;
+    const { data, error } = await client.from('support_messages').select('*').eq('member_id', me).order('id', { ascending: false }).limit(200); if (stale()) return;
     if (error) { badge(0); if (chatOpen()) { $('chat-form').hidden = true; body.replaceChildren(node('p', chatProblem(error), 'muted')); } return; }
     const unread = data.filter((m) => m.from_admin !== profile.is_admin && !m.read_at).length;
     if (!profile.is_admin) badge(chatOpen() ? 0 : unread);
@@ -593,24 +631,29 @@
     const last = String(data[0]?.id ?? 'none'), atEnd = body.scrollHeight - body.scrollTop - body.clientHeight < 60;
     if (body.dataset.last !== `${me}:${last}` || !body.childElementCount) {
       body.dataset.last = `${me}:${last}`;
-      body.replaceChildren(...(data.length ? [...data].reverse().map((m) => { const el = node('div', m.body, `bubble${m.from_admin === profile.is_admin ? ' mine' : ''}`); el.append(node('small', new Date(m.created_at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))); return el; }) : [node('p', 'Ask about VIP, your account or a signal. Never send a trading password.', 'muted')]));
+      body.replaceChildren(...(data.length ? [...data].reverse().map((m) => { const el = bubble(m.body, `${m.from_admin === profile.is_admin ? ' mine' : ''}${FIXED.includes(m.body) ? ' auto' : ''}`); const small = node('small', new Date(m.created_at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })); if (m.ai) { small.prepend(node('b', 'AI assistant'), ' '); } el.append(small); return el; }) : [node('p', 'Ask about VIP, your account or a signal. Never send a trading password.', 'muted'), ...(profile.is_admin ? [] : [readyQuestions()])]));
       if (atEnd || unread) body.scrollTop = body.scrollHeight;
     }
     if (unread) { await client.rpc('mark_messages_read', { p_member: me }); if (profile?.is_admin && !stale()) refreshChat(); }
   }
   function toggleChat(open) { $('chat').hidden = !open; $('chat-button').setAttribute('aria-expanded', String(open)); say('chat-note', ''); delete $('chat-body').dataset.last; if (open) refreshChat().then(() => { if (!$('chat-form').hidden) $('chat-text').focus(); }); else $('chat-button').focus(); }
-  function resetChat() { thread = null; $('chat-body').replaceChildren(); delete $('chat-body').dataset.last; $('chat-text').value = ''; return refreshChat(); }
+  function resetChat() { thread = null; guestTalk = []; $('chat-body').replaceChildren(); delete $('chat-body').dataset.last; $('chat-text').value = ''; return refreshChat(); }
   $('chat-button').addEventListener('click', () => toggleChat(!chatOpen()));
   $('chat-close').addEventListener('click', () => toggleChat(false));
   $('chat-back').addEventListener('click', () => { thread = null; $('chat-body').replaceChildren(); say('chat-note', ''); refreshChat(); });
   $('chat').addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleChat(false); });
   $('chat-text').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(hover:hover)').matches) { e.preventDefault(); $('chat-form').requestSubmit(); } });
   $('chat-form').addEventListener('submit', async (event) => {
-    event.preventDefault(); const body = $('chat-text').value.trim(), button = event.target.querySelector('button'); if (!body || !profile) return;
+    event.preventDefault(); const body = $('chat-text').value.trim(), button = event.target.querySelector('button'); if (!body || waiting) return;
+    if (!profile) { if (assistant && !currentUser) { button.disabled = true; await guestAsk(body.slice(0, 600)); button.disabled = false; } return; }
     button.disabled = true;
     const { error } = await client.from('support_messages').insert({ member_id: profile.is_admin ? thread.id : currentUser.id, from_admin: profile.is_admin, body });
     button.disabled = false; say('chat-note', error ? chatProblem(error) : ''); if (error) return;
     $('chat-text').value = ''; $('chat-body').scrollTop = $('chat-body').scrollHeight; await refreshChat();
+    if (!assistant || profile?.is_admin) return;
+    const me = currentUser?.id, typing = showTyping(); let out = {}; try { out = await askAssistant({}); } catch { /* the message waits for the team */ }
+    typing.remove(); if (me !== currentUser?.id) return; await refreshChat();
+    if (!out.answer && chatOpen()) { $('chat-body').append(node('p', 'The TTW Team has your message and will reply here.', 'muted')); } $('chat-body').scrollTop = $('chat-body').scrollHeight;
   });
   setInterval(() => { if (profile && !document.hidden) refreshChat(); }, 20000);
 
