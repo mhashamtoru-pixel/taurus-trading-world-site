@@ -320,6 +320,7 @@ Page|صفحہ
 Live chart|لائیو چارٹ
 This did not load. Check your connection and refresh, or|یہ نہیں کھلا۔ انٹرنیٹ دیکھ کر ریفریش کریں، یا
 open TradingView|TradingView کھولیں
+The site counts visits with a random number kept in your browser; your IP address is not stored. If you sign in, visits are linked to your account.|سائٹ آنے والوں کی گنتی آپ کے براؤزر میں رکھے ایک بے ترتیب نمبر سے کرتی ہے؛ آپ کا IP پتہ محفوظ نہیں ہوتا۔ سائن اِن کرنے پر آپ کے وزٹ آپ کے اکاؤنٹ سے جڑتے ہیں۔
 Gold rate per tola|سونے کا ریٹ فی تولہ
 Gold rate per tola.|سونے کا ریٹ فی تولہ۔
 Today in Pakistan, in rupees, from the world price.|پاکستان میں آج کا ریٹ روپے میں، عالمی قیمت سے۔

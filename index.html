@@ -10,7 +10,7 @@
   <link rel="icon" href="taurus-logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Noto+Naskh+Arabic:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=20">
+  <link rel="stylesheet" href="site.css?v=21">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('taurus-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
@@ -176,6 +176,15 @@
             <div id="vip-performance-list" class="table-wrap"><p class="empty">Signal results will appear here.</p></div>
           </div>
           <div id="vip-panel-admin" data-vip-view="admin" hidden>
+            <div class="card-head"><h2 class="section-title">Visitors</h2><button class="link" type="button" id="visit-refresh">Refresh</button></div>
+            <p class="vip-note" id="visit-off" hidden>Visitor counts are not switched on yet. Run 20270106_visits.sql in Supabase.</p>
+            <div id="visit-stats" hidden>
+              <div class="metrics visit-metrics"><div class="metric"><small>On the site now</small><strong id="visit-now">—</strong></div><div class="metric"><small>Today</small><strong id="visit-today">—</strong></div><div class="metric"><small>Yesterday</small><strong id="visit-yesterday">—</strong></div><div class="metric"><small>Last 7 days</small><strong id="visit-week">—</strong></div><div class="metric"><small>Last 30 days</small><strong id="visit-month">—</strong></div><div class="metric"><small>Since counting began</small><strong id="visit-all">—</strong></div></div>
+              <div class="visit-days" id="visit-days" role="img" aria-label="Visitors on each of the last 30 days"></div><p class="visit-axis muted"><span id="visit-from"></span><span id="visit-top"></span><span>Today</span></p>
+              <div class="visit-lists"><div><h3>Pages opened</h3><ul class="rows" id="visit-pages"></ul></div><div><h3>Came from</h3><ul class="rows" id="visit-sources"></ul></div><div><h3>Country</h3><ul class="rows" id="visit-countries"></ul></div><div><h3>Device</h3><ul class="rows" id="visit-devices"></ul></div></div>
+              <h3>Members who visited</h3><p class="muted">Names are known only for people who signed in. Everyone else is a number.</p><ul class="rows" id="visit-members"></ul>
+              <p class="muted">Lists cover the last 30 days, Pakistan time. One person on two devices counts as two. Your own visits are left out.</p>
+            </div>
             <h2 class="section-title">Backup</h2>
             <p class="muted">Saves members, VIP requests, referral lists, brokers, updates and signals with their attachments to this computer. Passwords are never included.</p>
             <button class="primary" type="button" id="backup-button">Download backup</button>
@@ -382,7 +391,7 @@
         <div class="panel"><h2>About market data</h2><p class="muted">This free hosted chart uses TradingView’s available data for each instrument. Exchange, instrument, and feed determine whether prices are real-time or delayed; some instruments may be unavailable. Check the provider’s displayed market status before relying on a quote.</p></div>
       </section>
 
-      <footer class="foot">Taurus Trading World is for information and education, not financial advice. Trading forex, gold and crypto with leverage is high risk and you can lose your whole deposit. Market data comes from TradingView and may be delayed.</footer>
+      <footer class="foot">Taurus Trading World is for information and education, not financial advice. Trading forex, gold and crypto with leverage is high risk and you can lose your whole deposit. Market data comes from TradingView and may be delayed. <span>The site counts visits with a random number kept in your browser; your IP address is not stored. If you sign in, visits are linked to your account.</span></footer>
     </main>
     </div>
     <button class="chat-button" type="button" id="chat-button" aria-label="Messages" aria-expanded="false" aria-controls="chat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.500 7.200L4 20l1-4.200A8 8 0 1 1 20 12zM8.500 12h.010M12 12h.010M15.500 12h.010"/></svg><span class="badge" id="chat-badge" hidden></span></button>
@@ -400,13 +409,14 @@
       <button type="button" id="menu-button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     </nav>
   </div>
-  <script src="i18n.js?v=20"></script>
-  <script src="journal.js?v=20"></script>
-  <script src="gold.js?v=20"></script>
-  <script src="site.js?v=20"></script>
+  <script src="i18n.js?v=21"></script>
+  <script src="journal.js?v=21"></script>
+  <script src="gold.js?v=21"></script>
+  <script src="site.js?v=21"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
-  <script src="daily.js?v=20" defer></script>
-  <script src="analyzer.js?v=20" defer></script>
-  <script src="supabase-client.js?v=20" defer></script>
+  <script src="visits.js?v=21" defer></script>
+  <script src="daily.js?v=21" defer></script>
+  <script src="analyzer.js?v=21" defer></script>
+  <script src="supabase-client.js?v=21" defer></script>
 </body>
 </html>

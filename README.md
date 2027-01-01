@@ -26,6 +26,10 @@ Members send a chart picture to the Supabase function `analyze-chart`, which che
 
 `gold.js` shows gold in rupees from xaus.com (free, commercial use allowed, link kept on the page); `gold-rate-pakistan.html` is the same rate as its own page for search engines. `daily.js` holds the chart game, the weekly poll, the quiz and the certificate. The player list and the poll need `supabase/migrations/20270105_daily_play.sql`; until it is run the game and quiz work without them. The 365 game charts are listed in `daily.js` and their answers in that SQL file, in the same order.
 
+## Visitor counts
+
+`visits.js` counts visits into Supabase (`supabase/migrations/20270106_visits.sql`) and shows them at the top of the Admin page: people, pages, country, device, where they came from, and signed-in members. No IP address is stored and the admin's own browser is left out.
+
 ## Backup
 
 Admin > Backup downloads a ZIP: one CSV per table for Excel, `backup.json` with the exact data for restoring, and the signal attachments. It does not hold passwords; Supabase keeps those. The file has members' emails and account numbers, so never upload it here.
