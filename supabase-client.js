@@ -437,6 +437,68 @@
     say('referral-message', `${numbers.length} account numbers saved.`); await loadRequests();
   });
 
+  // ---- Admin backup: one ZIP with CSV files for Excel, backup.json for restoring, and signal attachments ----
+  const BACKUP_TABLES = { profiles: ['user_id'], brokers: ['id'], vip_requests: ['id'], referral_accounts: ['broker_id', 'account_number'], announcements: ['id'], vip_signals: ['id'], vip_signal_files: ['id'], vip_performance_settings: ['id'] };
+  async function readAll(table, keys) {
+    const rows = [];
+    for (;;) {
+      let query = client.from(table).select('*');
+      for (const k of keys) query = query.order(k);
+      const { data, error } = await query.range(rows.length, rows.length + 499);
+      if (error) throw new Error(`${table}: ${error.message}`);
+      rows.push(...data);
+      if (!data.length) return rows;
+    }
+  }
+  function toCsv(rows) {
+    if (!rows.length) return '';
+    const cols = Object.keys(rows[0]);
+    const cell = (v) => { let t = v === null || v === undefined ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v); if (typeof v === 'string' && /^[=+\-@\t\r]/.test(t)) t = `'${t}`; return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+    return '\uFEFF' + [cols, ...rows.map((r) => cols.map((c) => r[c]))].map((r) => r.map(cell).join(',')).join('\r\n');
+  }
+  const crcTable = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n; });
+  function makeZip(files) { // Stored, not compressed.
+    const parts = [], index = []; let offset = 0;
+    const d = new Date(), time = d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1, day = (d.getFullYear() - 1980) << 9 | (d.getMonth() + 1) << 5 | d.getDate();
+    const record = (sig, fields, name) => { const v = new DataView(new ArrayBuffer(4 + fields.reduce((n, [size]) => n + size, 0))); v.setUint32(0, sig, true); let p = 4; for (const [size, value] of fields) { size === 2 ? v.setUint16(p, value, true) : v.setUint32(p, value, true); p += size; } return [new Uint8Array(v.buffer), name]; };
+    for (const { name, bytes } of files) {
+      let crc = ~0; for (const b of bytes) crc = crcTable[(crc ^ b) & 255] ^ (crc >>> 8); crc = ~crc >>> 0;
+      const n = new TextEncoder().encode(name), common = [[2, 20], [2, 0x800], [2, 0], [2, time], [2, day], [4, crc], [4, bytes.length], [4, bytes.length], [2, n.length], [2, 0]];
+      parts.push(...record(0x04034b50, common, n), bytes);
+      index.push(...record(0x02014b50, [[2, 20], ...common, [2, 0], [2, 0], [2, 0], [4, 0], [4, offset]], n));
+      offset += 30 + n.length + bytes.length;
+    }
+    const size = index.reduce((t, p) => t + p.length, 0);
+    return new Blob([...parts, ...index, record(0x06054b50, [[2, 0], [2, 0], [2, files.length], [2, files.length], [4, size], [4, offset], [2, 0]], new Uint8Array())[0]], { type: 'application/zip' });
+  }
+  const lastBackup = () => { try { const at = localStorage.getItem('taurus-last-backup'); return at ? `Last backup on this device: ${new Date(at).toLocaleString()}` : 'No backup has been saved on this device yet.'; } catch { return ''; } };
+  say('backup-message', lastBackup());
+  if (navigator.userAgent.includes('TaurusApp')) { $('backup-button').hidden = true; say('backup-message', 'To save a backup, open this page in a browser on your computer.'); }
+
+  $('backup-button').addEventListener('click', async () => {
+    if (!profile?.is_admin) return;
+    const button = $('backup-button'), text = new TextEncoder(); button.disabled = true;
+    try {
+      const data = {}, files = [], missed = [];
+      for (const [table, keys] of Object.entries(BACKUP_TABLES)) { say('backup-message', `Reading ${table.replaceAll('_', ' ')}…`); data[table] = await readAll(table, keys); }
+      // Members cannot read each other, so an incomplete member list would mean the admin rules are not working.
+      if (!data.profiles.length) throw new Error('The member list came back empty.');
+      for (const [table, rows] of Object.entries(data)) files.push({ name: `${table}.csv`, bytes: text.encode(toCsv(rows)) });
+      for (const [i, f] of data.vip_signal_files.entries()) {
+        say('backup-message', `Saving attachment ${i + 1} of ${data.vip_signal_files.length}…`);
+        const { data: blob, error } = await client.storage.from(BUCKET).download(f.object_path);
+        if (error) missed.push(f.file_name); else files.push({ name: `attachments/${f.object_path.replace(/\.\.+/g, '_')}`, bytes: new Uint8Array(await blob.arrayBuffer()) });
+      }
+      files.push({ name: 'backup.json', bytes: text.encode(JSON.stringify({ created_at: new Date().toISOString(), missing_attachments: missed, tables: data }, null, 1)) });
+      const now = new Date(), stamp = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16).replace('T', '-').replace(':', '');
+      const link = document.createElement('a'); link.href = URL.createObjectURL(makeZip(files)); link.download = `taurus-backup-${stamp}.zip`;
+      document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+      try { localStorage.setItem('taurus-last-backup', now.toISOString()); } catch { /* the reminder is optional */ }
+      say('backup-message', `Backup downloaded: ${data.profiles.length} members, ${data.vip_requests.length} VIP requests, ${data.vip_signals.length} signals.${missed.length ? ` ${missed.length} attachments could not be saved: ${missed.join(', ')}` : ''} Keep the file private.`);
+    } catch (error) { say('backup-message', `No backup was saved. ${error.message}`); }
+    finally { button.disabled = false; }
+  });
+
   const publicReady = loadPublic();
 
   client.auth.onAuthStateChange((event, session) => {

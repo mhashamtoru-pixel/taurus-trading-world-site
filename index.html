@@ -282,7 +282,11 @@
             <div id="vip-performance-list" class="table-wrap"><p class="empty">Signal results will appear here.</p></div>
           </div>
           <div id="vip-panel-admin" role="tabpanel" aria-labelledby="vip-tab-admin" hidden>
-            <h2 class="section-title">VIP requests</h2>
+            <h2 class="section-title">Backup</h2>
+            <p class="muted">Saves members, VIP requests, referral lists, brokers, updates and signals with their attachments to this computer. Passwords are never included.</p>
+            <button class="primary" type="button" id="backup-button">Download backup</button>
+            <p id="backup-message" class="file-hint" role="status" aria-live="polite"></p>
+            <h2 class="section-title subhead">VIP requests</h2>
             <p class="muted">Approving a request turns on VIP for that member.</p>
             <p id="community-setup" class="vip-note" hidden></p>
             <div id="request-list"><p class="empty">Loading requests…</p></div>
@@ -426,6 +430,6 @@
   </div>
   <script src="site.js?v=2"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
-  <script src="supabase-client.js?v=2" defer></script>
+  <script src="supabase-client.js?v=3" defer></script>
 </body>
 </html>
