@@ -1,6 +1,6 @@
 # Taurus Trading World
 
-Static site published from `main` by GitHub Pages at https://mhashamtoru-pixel.github.io/taurus-trading-world-site/ and by Cloudflare Pages at https://taurustradingworld.pages.dev/. The Android app opens the GitHub address: on 1 January 2027 the pages.dev address kept resetting the connection on a Pakistani line, while GitHub Pages did not. Sign-in and VIP data use Supabase, and row-level security decides who can read what.
+Main address: https://taurustradingworld.github.io/, published from this `main` branch by the "Publish site" workflow in `taurustradingworld/taurustradingworld.github.io`, which checks for changes twice an hour. To publish at once, run that workflow from its Actions tab. The same files are also published by GitHub Pages at https://mhashamtoru-pixel.github.io/taurus-trading-world-site/ and by Cloudflare Pages at https://taurustradingworld.pages.dev/. The Android app opens the GitHub address: on 1 January 2027 the pages.dev address kept resetting the connection on a Pakistani line, while GitHub Pages did not. Sign-in and VIP data use Supabase, and row-level security decides who can read what.
 
 - **Everyone:** charts, quotes, news, economic calendar, sessions, lot size calculator, trading basics, journal (kept on the visitor's device), app download.
 - **VIP:** signals, attachments and performance. Given by an admin, or by approving a referral request.
