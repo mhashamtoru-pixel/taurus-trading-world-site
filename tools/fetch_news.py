@@ -14,6 +14,7 @@ FEEDS = {
     "White House": ["https://www.whitehouse.gov/news/feed/", "https://www.whitehouse.gov/presidential-actions/feed/"],
     "Federal Reserve": ["https://www.federalreserve.gov/feeds/press_monetary.xml", "https://www.federalreserve.gov/feeds/speeches.xml"],
 }
+POSTS = ["https://www.trumpstruth.org/feed", "https://trumpstruth.org/feed"]  # an independent public archive of his Truth Social posts
 TRUMP = re.compile(r"\btrump\b", re.I)
 MARKET = re.compile(r"tariff|\bfed\b|federal reserve|dollar|econom|trade|oil\b|china|sanction|inflation|interest rate|market|stocks?\b|gold\b|crypto|bitcoin|powell|tax|jobs|iran|russia|ukraine|venezuela|opec|treasury", re.I)
 FED = re.compile(r"federal reserve|\bfed\b|\bfomc\b|interest rates?|rate (cut|hike)|powell|inflation", re.I)
@@ -62,7 +63,16 @@ with cf.ThreadPoolExecutor(8) as pool:
 both = lambda i: f"{i['title']} {i['text']}"
 trump = pick(items, lambda i: i["source"] == "White House" and MARKET.search(i["title"]) or TRUMP.search(i["title"]) and MARKET.search(both(i)), 4)
 fed = pick(items, lambda i: i["source"] == "Federal Reserve" or FED.search(i["title"]), 10)
+posts = []
+for url in POSTS:
+    found = read(("Truth Social", url))
+    for i in found:
+        words = i["text"] if len(i["text"]) > len(i["title"]) else i["title"]
+        if len(re.sub(r"https?://\S+|\W", "", words)) > 15 and not re.match(r"\[?No Title", words, re.I): posts.append({**i, "title": words if len(words) <= 280 else words[:279].rsplit(" ", 1)[0] + "…"})
+    if posts: break
+posts = pick(posts, lambda i: True, 4, 15)
+for i in posts[:4]: print("POST", i["title"][:120], i["url"])
 print(len(trump), "trump,", len(fed), "fed")
 if not trump and not fed: sys.exit("No headlines found; keeping the previous file.")
-pathlib.Path(sys.argv[1]).write_text(json.dumps({"at": int(NOW.timestamp() * 1000), "trump": trump, "fed": fed}, ensure_ascii=False, indent=1))
+pathlib.Path(sys.argv[1]).write_text(json.dumps({"at": int(NOW.timestamp() * 1000), "trump": trump, "fed": fed, "posts": posts}, ensure_ascii=False, indent=1))
 for i in trump[:6] + fed[:6]: print("-", i["source"], "|", i["title"])

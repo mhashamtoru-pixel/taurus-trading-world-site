@@ -22,4 +22,4 @@ A match with the referral list shows that the account is in your list, not that 
 
 Admin > Backup downloads a ZIP: one CSV per table for Excel, `backup.json` with the exact data for restoring, and the signal attachments. It does not hold passwords; Supabase keeps those. The file has members' emails and account numbers, so never upload it here.
 
-Fed decision days are listed in `site.js` (`FED`) and need a yearly update from federalreserve.gov. Trump and Fed headlines come from the GDELT news index.
+Fed decision days are listed in `site.js` (`FED`) and need a yearly update from federalreserve.gov. Trump and Fed headlines are collected by `tools/fetch_news.py` from publishers' RSS feeds. GitHub Actions runs it about three times an hour and stores the result on the `news-data` branch. If headlines stop, open the Actions tab and run "Headlines".
