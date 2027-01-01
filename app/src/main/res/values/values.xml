@@ -4,10 +4,10 @@
   <string name="site_url" translatable="false">https://mhashamtoru-pixel.github.io/taurus-trading-world-site/</string>
   <string name="channel_name">Signals, messages and news</string>
   <!-- Public Firebase app settings (Firebase > Project settings > Your apps). They are not passwords. -->
-  <string name="google_app_id" translatable="false">0</string>
-  <string name="gcm_defaultSenderId" translatable="false">0</string>
-  <string name="google_api_key" translatable="false">0</string>
-  <string name="project_id" translatable="false">taurus</string>
+  <string name="google_app_id" translatable="false">1:15237068253:android:c54bceda7f7685d1993234</string>
+  <string name="gcm_defaultSenderId" translatable="false">15237068253</string>
+  <string name="google_api_key" translatable="false">WEB_KEY_IS_PUT_HERE_WHEN_SIGNING_000000</string>
+  <string name="project_id" translatable="false">taurus-trading-world</string>
   <color name="gold">#dbab49</color>
   <color name="navy">#14120f</color>
   <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
