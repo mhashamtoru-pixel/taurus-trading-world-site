@@ -301,7 +301,7 @@
       if (b.partner_code) info.append(node('p', `Partner code: ${b.partner_code}`, 'muted'));
       if (!url && !b.partner_code) info.append(node('p', 'The referral link has not been added yet.', 'muted'));
       row.append(info);
-      if (url) { const a = node('a', `Open a ${b.name} account`, 'primary'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer sponsored'; row.append(a); }
+      if (url) { const a = node('a', `Open ${b.name} account`, 'primary'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer sponsored'; row.append(a); }
       host.append(row);
     }
     for (const [id, list] of [['claim-broker', open], ['referral-broker', brokers]]) {
