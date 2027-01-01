@@ -255,6 +255,9 @@ Watch|دیکھیں
 Live account record|لائیو اکاؤنٹ ریکارڈ
 Balance updated|بیلنس اپڈیٹ ہوا
 Sign in to message the TTW Team. Only you and the team can read it.|TTW ٹیم کو میسج کے لیے سائن اِن کریں۔ یہ صرف آپ اور ٹیم پڑھ سکتے ہیں۔
+A new version of the app is ready.|ایپ کا نیا ورژن آ گیا ہے۔
+It sends signals, messages and news to your phone. It installs over this one, and you stay signed in.|یہ سگنل، میسج اور خبروں کی اطلاع آپ کے فون پر بھیجتا ہے۔ یہ اسی ایپ کے اوپر انسٹال ہوگا، اور آپ کا لاگ اِن رہے گا۔
+Download the new app|نئی ایپ ڈاؤن لوڈ کریں
 Quick answers|فوری جواب
 Automatic answer|خودکار جواب
 AI assistant|AI مددگار

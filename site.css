@@ -176,6 +176,9 @@ details.admin-only{border-radius:14px;background:var(--well);margin-bottom:16px}
 [lang=ur],[lang=ur] body{font-family:Archivo,"Noto Naskh Arabic",system-ui,sans-serif}html[lang=ur] body{line-height:1.75}html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3,html[lang=ur] .hero h1{letter-spacing:0;line-height:1.5}html[lang=ur] .hero h1{line-height:1.35}html[lang=ur] .track span{line-height:30px}html[lang=ur] .band .count,html[lang=ur] .fed-count{font-size:34px;line-height:1.4;letter-spacing:0}
 [dir=rtl] .hero{background-position:left center}[dir=rtl] .hero.live{background:radial-gradient(55% 90% at 26% 58%,#28548f,transparent 72%),linear-gradient(240deg,#0d2140,#102a50)}.widget,#advanced-chart{direction:ltr}
 
+/* new app version */
+.app-update{margin:0 0 16px;padding:16px 18px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line)}.app-update[hidden]{display:none}.app-update .primary{display:table;margin-top:12px}
+
 /* messages */
 .chat-button{position:fixed;z-index:25;inset-inline-end:22px;bottom:22px;width:60px;height:60px;display:grid;place-items:center;border:0;border-radius:50%;color:#1e1504;background:linear-gradient(#f5d891,#dbab49);box-shadow:0 1px 0 #fff4d4 inset,0 5px 0 var(--gold-deep),0 16px 26px -4px #0d1b2e80;cursor:pointer}
 .chat-button svg{width:27px;height:27px}.badge{position:absolute;top:-3px;right:-3px;min-width:23px;height:23px;padding:0 6px;border-radius:12px;background:#c0392f;color:#fff;font-size:13px;font-weight:700;line-height:23px}
