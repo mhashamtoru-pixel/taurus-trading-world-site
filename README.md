@@ -15,3 +15,5 @@ A match with the referral list shows that the account is in your list, not that 
 ## Files
 
 `index.html` page, `site.js` public tools, `supabase-client.js` sign-in, VIP and admin, `taurus-trading.apk` Android app that opens this site. Site changes appear in the app without a new APK. Never upload the app signing key or a Supabase secret key here.
+
+`scene.js` is the 3D home scene, bundled with three.js. `hero-wide.webp` and `hero-tall.webp` are still pictures of it for devices that cannot run it.

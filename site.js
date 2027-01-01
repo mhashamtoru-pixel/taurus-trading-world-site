@@ -9,38 +9,38 @@
 
   // ---- TradingView widgets, created the first time their page opens ----
   const configs = {
-    'ticker-tape': () => ({ symbols: MARKETS.map(([proName, title]) => ({ proName, title })), showSymbolLogo: true, displayMode: 'adaptive', isTransparent: true }),
+    'ticker-tape': () => ({ symbols: MARKETS.map(([proName, title]) => ({ proName, title })), showSymbolLogo: true, displayMode: 'adaptive' }),
     'market-quotes': () => ({ symbolsGroups: [{ name: 'Taurus watchlist', symbols: MARKETS.map(([name, displayName]) => ({ name, displayName })) }], showSymbolLogo: true }),
     'forex-cross-rates': () => ({ currencies: ['EUR', 'USD', 'JPY', 'GBP', 'CHF', 'AUD', 'CAD', 'NZD'] }),
     timeline: () => ({ feedMode: 'market', market: $('news-market').value, displayMode: 'regular' }),
-    events: () => ({ importanceFilter: $('calendar-impact').value, countryFilter: 'us,eu,gb,jp,ch,au,ca,nz,cn,de,fr' })
+    events: (host) => host.dataset.fixed === 'usd' ? { importanceFilter: '1', countryFilter: 'us' } : { importanceFilter: $('calendar-impact').value, countryFilter: $('calendar-currency').value }
   };
   function mount(host, name, config) {
     const box = document.createElement('div'), inner = document.createElement('div'), script = document.createElement('script');
     box.className = 'tradingview-widget-container'; box.style.cssText = 'width:100%;height:100%';
     inner.className = 'tradingview-widget-container__widget'; inner.style.cssText = 'width:100%;height:100%';
     script.async = true; script.src = `https://s3.tradingview.com/external-embedding/embed-widget-${name}.js`;
-    script.textContent = JSON.stringify({ colorTheme: 'light', locale: 'en', width: '100%', height: '100%', ...config });
+    script.textContent = JSON.stringify({ colorTheme: 'dark', isTransparent: true, locale: 'en', width: '100%', height: '100%', ...config });
     script.onerror = () => { host.innerHTML = '<p class="empty">This did not load. Check your connection and refresh, or <a href="https://www.tradingview.com/" target="_blank" rel="noopener nofollow">open TradingView</a>.</p>'; };
     box.append(inner, script); host.replaceChildren(box); host.dataset.ready = '1';
   }
-  const mountNamed = (host) => mount(host, host.dataset.widget, configs[host.dataset.widget]());
+  const mountNamed = (host) => mount(host, host.dataset.widget, configs[host.dataset.widget](host));
 
   const chartSymbol = $('chart-symbol');
   chartSymbol.replaceChildren(...MARKETS.map(([value, label]) => new Option(label, value)));
   function loadChart() {
-    mount($('advanced-chart'), 'advanced-chart', { autosize: true, symbol: chartSymbol.value, interval: '60', timezone: zone, theme: 'light', style: '1', allow_symbol_change: true, calendar: false, support_host: 'https://www.tradingview.com' });
+    mount($('advanced-chart'), 'advanced-chart', { autosize: true, symbol: chartSymbol.value, interval: '60', timezone: zone, theme: 'dark', style: '1', backgroundColor: '#0c1b2e', gridColor: 'rgba(120,150,190,0.12)', allow_symbol_change: true, calendar: false, support_host: 'https://www.tradingview.com' });
     mount($('technical-widget'), 'technical-analysis', { symbol: chartSymbol.value, interval: '1h', showIntervalTabs: true, displayMode: 'single' });
   }
   chartSymbol.addEventListener('change', loadChart);
   $('news-market').addEventListener('change', () => mountNamed($('news-widget')));
-  $('calendar-impact').addEventListener('change', () => mountNamed($('calendar-widget')));
+  for (const id of ['calendar-impact', 'calendar-currency']) $(id).addEventListener('change', () => mountNamed($('calendar-widget')));
 
   // ---- navigation ----
   const titles = {
     overview: ['Stay sharp. Trade your plan.', 'Live markets, news and sessions, free for everyone.'],
     news: ['Market news.', 'Headlines as they are published, and updates from Taurus.'],
-    calendar: ['Economic calendar.', 'Know which releases can move your market before you trade.'],
+    calendar: ['Economic calendar.', 'See the important news before it hits your trade.'],
     charts: ['Read the market in context.', 'Interactive charts and a technical summary.'],
     watchlist: ['Your market radar.', 'Quotes and currency cross rates in one place.'],
     risk: ['Know the numbers before the idea.', 'Work out lot size, loss and reward before you place a trade.'],
@@ -51,14 +51,29 @@
   };
   if (navigator.userAgent.includes('TaurusApp')) $('tab-app').hidden = true;
   const tabs = [...document.querySelectorAll('.side-nav [role=tab]')].filter((t) => !t.hidden);
+  const menu = $('menu-button');
+  const closeMenu = () => { $('top').classList.remove('menu-open'); menu.setAttribute('aria-expanded', 'false'); };
+  menu.addEventListener('click', () => { const open = $('top').classList.toggle('menu-open'); menu.setAttribute('aria-expanded', String(open)); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+
+  // The 3D scene loads after the page. A still picture stays in its place without WebGL, on data saver, or with reduced motion.
+  let sceneStarted = false;
+  function startScene() {
+    if (sceneStarted || navigator.connection?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    sceneStarted = true;
+    const logo = new Image();
+    logo.onload = async () => { try { const { start } = await import('./scene.js'); start($('hero'), logo); $('hero').classList.add('live'); } catch { /* the still picture remains */ } };
+    logo.src = 'taurus-trading-world-logo.png';
+  }
+
   function show(page, push = true) {
     if (!tabs.some((t) => t.dataset.page === page)) page = 'overview';
-    for (const t of tabs) {
-      const active = t.dataset.page === page;
-      t.setAttribute('aria-selected', String(active)); $(t.getAttribute('aria-controls')).hidden = !active;
-      if (active) { const nav = t.parentElement; nav.scrollLeft = t.offsetLeft - nav.offsetLeft - (nav.clientWidth - t.clientWidth) / 2; }
-    }
+    for (const t of tabs) { const active = t.dataset.page === page; t.setAttribute('aria-selected', String(active)); $(t.getAttribute('aria-controls')).hidden = !active; }
+    for (const b of document.querySelectorAll('.dock [data-open-page]')) b.dataset.openPage === page ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+    closeMenu();
+    $('page-head').hidden = page === 'overview';
     [$('page-title').textContent, $('page-subtitle').textContent] = titles[page];
+    if (page === 'overview') startScene();
     for (const host of $(`panel-${page}`).querySelectorAll('[data-widget]')) if (!host.dataset.ready) mountNamed(host);
     if (page === 'charts' && !$('advanced-chart').dataset.ready) loadChart();
     if (push && location.hash !== `#${page}`) { history.pushState(null, '', `#${page}`); window.scrollTo(0, 0); }
@@ -88,6 +103,27 @@
   }
   $('sessions-note').textContent = `Typical session hours, shown in your time (${zone}). Public holidays are not included.`;
   drawSessions(); setInterval(drawSessions, 60000);
+
+  // ---- guide to the regular US releases, with their usual New York time shown in the visitor's time ----
+  const RELEASES = [
+    ['high', 'Fed interest rate decision (FOMC)', 14, 0, 'The cost of borrowing dollars. Moves every USD pair, gold and US indices.'],
+    ['high', 'Jobs report (Non-Farm Payrolls)', 8, 30, 'Jobs added last month and the unemployment rate. Usually on a Friday early in the month.'],
+    ['high', 'Inflation (CPI)', 8, 30, 'Consumer prices. Shapes what the Fed is expected to do next.'],
+    ['high', 'Core PCE inflation', 8, 30, 'The inflation measure the Fed follows most closely.'],
+    ['high', 'GDP, first estimate', 8, 30, 'How fast the US economy grew in the quarter.'],
+    ['high', 'Retail sales', 8, 30, 'How much shoppers are spending.'],
+    ['medium', 'ISM manufacturing and services', 10, 0, 'Business activity. Above 50 means growth.'],
+    ['medium', 'Producer prices (PPI)', 8, 30, 'Prices charged by producers, an early sign of inflation.'],
+    ['medium', 'Weekly jobless claims', 8, 30, 'New unemployment claims, usually every Thursday.']
+  ];
+  function newYorkTime(hour, minute) {
+    const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(Date.now());
+    const guess = Date.parse(`${day}T${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}:00Z`);
+    const offset = [4, 5].find((h) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'America/New_York', hour: '2-digit', hourCycle: 'h23' }).format(guess + h * 3600000)) === hour);
+    return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' }).format(guess + offset * 3600000);
+  }
+  $('event-guide').innerHTML = '<table><thead><tr><th>Importance</th><th>News</th><th>Usual time</th><th>What it tells you</th></tr></thead><tbody>' + RELEASES.map(([level, name, h, m, why]) => `<tr><td><span class="impact ${level}">${level === 'high' ? 'High' : 'Medium'}</span></td><td>${name}</td><td>${newYorkTime(h, m)}</td><td>${why}</td></tr>`).join('') + '</tbody></table>';
+  $('event-note').textContent = `Usual times, shown in your time (${zone}). They shift by an hour when US clocks change, so check the calendar above for the exact date and time.`;
 
   // ---- lot size calculator ----
   // label: [contract size, pip size, quoted in JPY, sample entry, sample stop]

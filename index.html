@@ -3,130 +3,174 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142238">
+  <meta name="theme-color" content="#0a1626">
   <meta name="description" content="TAURUS TRADING WORLD — live market charts, news, economic calendar and trading tools, with VIP signals for referred members.">
   <title>TAURUS TRADING WORLD</title>
   <link rel="icon" href="taurus-trading-world-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
   <style>
-    :root{--navy:#142238;--navy2:#203650;--gold:#b18b43;--gold2:#e5c879;--ink:#1b293b;--muted:#68778a;--line:#dce2e9;--paper:#fff;--bg:#f3f5f8;--teal:#347b73}
+    :root{--vault:#0a1626;--plate:#12233a;--plate2:#182d49;--edge:#2b4464;--ivory:#f5f0e3;--muted:#a9b8cc;--gold:#e0b45a;--gold-deep:#8a6323;--jade:#62c8b0;--rust:#f0a08a;color-scheme:dark}
     *{box-sizing:border-box}
-    body{margin:0;background:linear-gradient(180deg,#fafbfc,#eff2f6);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    html{background:var(--vault)}
+    body{margin:0;min-height:100vh;color:var(--ivory);background:var(--vault);font:400 16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif}
     button,input,textarea,select{font:inherit}
-    .shell{min-height:100vh;display:grid;grid-template-columns:256px minmax(0,1fr)}
-    aside{background:linear-gradient(165deg,#142238,#101a2a 72%);color:#fff;padding:24px 18px 19px;display:flex;flex-direction:column;gap:13px;border-right:1px solid #2b3b52;box-shadow:8px 0 28px #0b14230a}
-    .brand{width:146px;height:auto;max-width:100%;align-self:center;filter:drop-shadow(0 8px 16px #0003)}
-    .brand-caption{margin-top:-8px;text-align:center;color:#d3b66d;font-size:10px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
-    .side-rule{height:1px;background:#34445a;border:0;width:100%;margin:3px 0}
-    .side-chip{align-self:flex-start;background:#f3ead7;color:#735b2c;border-radius:99px;padding:5px 9px;font-size:9px;font-weight:800;letter-spacing:.12em}
-    .side-copy{margin:0;color:#b9c4d0;font-size:11px;line-height:1.55}
-    .side-heading{font-size:9px;font-weight:800;letter-spacing:.18em;color:#8392a6;margin:0 0 3px;padding-left:9px;text-transform:uppercase}
-    .side-nav{display:grid;gap:4px;margin-top:1px}
-    .side-nav button{width:100%;text-align:left;border:1px solid transparent;background:transparent;color:#c4ced9;border-radius:8px;padding:10px 11px;font-size:12px;font-weight:650;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-    .side-nav button:hover{background:#1d3048;color:#fff;border-color:#34465f}
-    .side-nav button[aria-selected=true]{background:#f4ecd9;color:#17283f;border-color:#dec98f;box-shadow:inset 3px 0 #b18b43}
-    .side-nav button:focus-visible{outline:2px solid #e5c879;outline-offset:2px}
-    .side-bottom{margin-top:auto;color:#8291a3;font-size:9px;line-height:1.6;letter-spacing:.08em;border-top:1px solid #2c3c52;padding-top:13px}
-    main{min-width:0;max-width:1220px;width:100%;margin:auto;padding:34px clamp(22px,5vw,76px) 42px}
-    .eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#96763b;font-weight:700}
-    h1{font-size:clamp(27px,3.4vw,38px);letter-spacing:-.04em;line-height:1.12;color:var(--navy);margin:8px 0}
-    .lead{color:var(--muted);margin:0 0 16px;max-width:760px}
-    .notice{font-size:12px;color:#738195;margin:0 0 20px}
-    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 28px}
-    .metric,.panel,.signal{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 12px #16263a08}
-    .metric{padding:16px 18px}
-    .metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
-    .metric strong{font-size:24px;letter-spacing:-.03em;color:var(--navy)}
-    .panel{padding:20px;margin:16px 0}
-    .panel h2,.section-title{font-size:16px;color:var(--navy);margin:0 0 5px}
-    .muted{color:var(--muted);font-size:12px}
-    .table-wrap{overflow-x:auto;margin-top:15px}
-    table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
-    th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #e7ebef;white-space:nowrap}
-    th{background:#f7f8fa;color:#637186;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
-    td:last-child{color:#69788b}
-    .feed-badge{display:inline-flex;align-items:center;gap:7px;color:#8a6a2f;background:#f6efdf;padding:6px 10px;border-radius:99px;font-size:11px;font-weight:700}
-    .feed-dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
-    .chart{height:165px;width:100%;display:block;margin-top:14px}
-    .market-tape{min-height:74px;margin:16px 0 8px}
-    #advanced-chart{height:min(80vh,760px);min-height:620px;width:100%;margin-top:14px}
-    .chart-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 8px}
-    .chart-controls label{font-size:12px;font-weight:700;color:#425167}
-    .chart-controls select{border:1px solid #d4dce5;border-radius:8px;background:#fff;color:var(--ink);padding:9px 12px;min-width:220px}
-    .chart-credit{font-size:11px;color:var(--muted);text-align:right;margin:5px 0 0}
-    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-    .checklist{display:grid;gap:8px;margin-top:12px;color:#405066;font-size:13px}
-    .checklist label{display:flex;gap:10px;align-items:center;min-height:42px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:#fafbfd;cursor:pointer}
-    .checklist label:has(input:checked){background:#f6f2e8;border-color:#dec98f;color:var(--navy)}
-    input[type=checkbox]{width:17px;height:17px;flex:0 0 17px;accent-color:var(--gold)}
-    .checklist-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:11px}
-    .checklist-summary progress{height:8px;min-width:120px;flex:1;accent-color:var(--gold)}
-    .checklist-summary .secondary{padding:6px 9px;font-size:11px}
-    .signal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}
-    .signal{border-top:3px solid var(--gold);padding:18px}
-    .signal .label{color:#8b6d31;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-    .signal h3{font-size:18px;color:var(--navy);margin:8px 0 4px}
-    .vip-tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin:14px 0}
-    .vip-tabs button{border:1px solid var(--line);border-radius:8px;background:#fff;color:#526176;padding:8px 13px;font-weight:700;cursor:pointer}
-    .vip-tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-    .vip-note{border-left:3px solid var(--gold);background:#fbf8ef;color:#635638;border-radius:6px;padding:11px 13px;font-size:12px;margin:12px 0}
-    .upload-list{display:grid;gap:14px;margin-top:18px}
-    .upload-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
-    .upload-card h3{margin:0;color:var(--navy);font-size:17px}
-    .upload-meta{font-size:11px;color:var(--muted);margin:4px 0 10px}
-    .upload-files{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-    .upload-file{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:7px;padding:7px 9px;color:#34445a;font-size:12px;text-decoration:none}
-    .upload-file:hover{border-color:var(--gold);color:var(--navy)}
-    .upload-preview{display:block;max-width:100%;max-height:270px;border-radius:8px;margin-top:11px;border:1px solid var(--line)}
-    .upload-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
-    .secondary{background:#fff;color:#59687b;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-weight:650;cursor:pointer}
-    .file-hint{font-size:11px;color:var(--muted);margin:5px 0 0}
-    .vip-status{width:auto;max-width:160px;border:1px solid var(--line);border-radius:7px;background:#fff;padding:7px 9px;color:var(--ink)}
-    .vip-performance-metrics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-    .pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 8px;color:#526176;font-size:10px;font-weight:700;letter-spacing:.05em;margin-top:12px}
-    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .field{display:grid;gap:6px;color:#425167;font-size:12px;font-weight:650}
-    input,textarea,select{width:100%;border:1px solid #d4dce5;border-radius:8px;background:#fff;color:var(--ink);padding:10px 11px;outline:none}
-    input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b18b4320}
-    textarea{min-height:100px;resize:vertical}
-    .primary{background:var(--navy);color:white;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
-    .primary:hover{background:var(--navy2)}
-    .calc-result{background:#f6f8fa;border:1px solid var(--line);padding:16px;border-radius:10px;margin-top:15px;color:#435268}
-    .calc-result strong{color:var(--navy);font-size:22px;display:block}
-    .empty{padding:15px;color:var(--muted);font-size:13px}
-    .auth-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 10%,#e7dcc0 0,transparent 28%),linear-gradient(140deg,#101a2a,#203650)}
-    .auth-card{width:min(100%,480px);background:#fff;border:1px solid #e3e8ee;border-radius:18px;padding:clamp(22px,5vw,38px);box-shadow:0 24px 70px #07101d55}
-    .auth-brand{width:88px;height:88px;object-fit:contain;float:right}
-    .auth-card h1{font-size:29px;margin-top:8px}
-    .auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-    .auth-message{min-height:24px;color:#506076;font-size:13px;margin-top:12px}
-    .account-bar{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin:-10px 0 18px;color:var(--muted);font-size:12px}
-    .foot{border-top:1px solid var(--line);padding-top:16px;margin-top:30px;color:#738195;font-size:11px}
-    .sessions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
-    .session{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fafbfd}
-    .session b{display:block;color:var(--navy)}.session small{color:var(--muted);font-size:12px}
-    .session em{float:right;font-style:normal;font-weight:700;font-size:12px;color:var(--muted)}
-    .session.open{background:#eff7f5;border-color:var(--teal)}.session.open em{color:#26665f}
-    .widget{width:100%;margin-top:14px}
-    .steps{margin:12px 0 0;padding-left:20px;color:#405066;font-size:14px}.steps li{margin:5px 0}
-    .broker{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:12px}
-    .broker h3{margin:0;font-size:17px;color:var(--navy)}.broker p{margin:2px 0 0}
-    a.primary,a.secondary{display:inline-block;text-decoration:none}
-    .post{border-left:3px solid var(--gold);padding:2px 0 2px 13px;margin-top:14px}
-    .post h3{margin:0;font-size:15px;color:var(--navy)}.post p{margin:3px 0 0;white-space:pre-wrap;font-size:14px}
-    .request{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px}
-    .request .upload-actions{justify-content:flex-start}
-    .match{color:#26665f;font-weight:700}.subhead{margin-top:28px!important}
-    .warn{color:#8f3f2b;font-size:13px;margin:10px 0 0}
+    a{color:var(--gold)}
+    :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    h1,h2,h3{line-height:1.15;margin:0;font-weight:750;font-stretch:112%}
     [hidden]{display:none!important}
-    @media(max-width:820px){.shell{grid-template-columns:minmax(0,1fr);align-content:start}aside{min-width:0;padding:12px 18px 14px;gap:8px;border-right:0;border-bottom:1px solid #2b3b52;box-shadow:0 8px 24px #0b14230a}.brand{width:88px}.brand-caption{margin-top:-5px}.side-chip,.side-copy,.side-rule,.side-heading,.side-bottom{display:none}.side-nav{display:flex;gap:4px;overflow-x:auto;padding:3px 0 2px}.side-nav button{flex:0 0 auto;width:auto;padding:8px 12px}.side-nav button[aria-selected=true]{box-shadow:inset 0 -3px #b18b43}main{padding-top:24px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.two-col,.signal-grid,.form-grid{grid-template-columns:1fr}.sessions{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:16px}.metrics{gap:9px}.metric{padding:13px}.metric strong{font-size:21px}#advanced-chart{height:560px;min-height:560px}}
+
+    /* header */
+    .top{position:sticky;top:0;z-index:20;background:var(--vault);border-bottom:1px solid var(--edge)}
+    .top-in{max-width:1320px;margin:auto;padding:10px 24px;display:flex;align-items:center;gap:22px}
+    .brand{display:flex;align-items:center;gap:11px;flex:none;background:none;border:0;padding:0;color:var(--ivory);cursor:pointer;text-align:left}
+    .brand span.coin{width:46px;height:46px;border-radius:50%;background:url(taurus-trading-world-logo.png) top/100% auto no-repeat;box-shadow:0 3px 0 var(--gold-deep),0 8px 14px #0007}
+    .brand b{font-size:16px;font-weight:800;font-stretch:118%;line-height:1.15}
+    .side-nav{display:flex;flex-wrap:wrap;gap:2px;flex:1}
+    .side-nav button{border:0;background:none;color:var(--muted);padding:9px 10px;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+    .side-nav button:hover{color:var(--ivory);background:var(--plate2)}
+    .side-nav button[aria-selected=true]{color:var(--vault);background:var(--gold)}
+    .account-bar{display:flex;align-items:center;gap:10px;flex:none;font-size:14px;color:var(--muted)}
+    #account-label{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .dock{display:none}
+
+    /* layout */
+    main{max-width:1320px;margin:auto;padding:0 24px 48px}
+    .page-head{padding:44px 0 10px}
+    .page-head h1{font-size:clamp(30px,4.4vw,50px);font-weight:820;font-stretch:122%;letter-spacing:-.02em}
+    .lead{color:var(--muted);font-size:18px;margin:10px 0 0;max-width:60ch}
+    .hero{position:relative;margin:0 calc(50% - 50vw);height:min(78vh,680px);min-height:520px;overflow:hidden;background:#0a1626 url(hero-wide.webp) center/cover no-repeat}
+    .hero.live{background-image:none}
+    .hero::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--vault));pointer-events:none}
+    .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 62%,#1d3a61 0,transparent 70%);z-index:-0}
+    .hero:not(.live)::before{display:none}
+    .hero canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:pan-y}
+    .hero-copy{position:relative;z-index:1;max-width:1320px;height:100%;margin:auto;padding:0 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;pointer-events:none}
+    .hero-copy>*{pointer-events:auto}
+    .hero h1{font-size:clamp(40px,6.1vw,84px);line-height:.98;font-weight:850;font-stretch:125%;letter-spacing:-.035em;max-width:8.6em;text-wrap:balance}
+    .hero h1 span{display:block}
+    .hero .lead{max-width:34ch;font-size:19px;color:#c9d5e5;margin:20px 0 26px}
+    .hero-actions,.auth-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .auth-actions{margin-top:16px}
+
+    /* struck metal: everything you press has thickness and sinks when pressed */
+    .primary,.secondary{display:inline-block;border:0;border-radius:7px;padding:11px 18px;font-weight:700;font-size:16px;line-height:1.3;text-decoration:none;cursor:pointer;transition:transform .08s,box-shadow .08s}
+    .primary{color:#1d1503;background:linear-gradient(#f3d287,#d5a441);box-shadow:inset 0 1px 0 #fff3cf,0 5px 0 var(--gold-deep),0 12px 20px #0006}
+    .secondary{color:var(--ivory);background:linear-gradient(#26425f,#1b3350);box-shadow:inset 0 1px 0 #4a6a8d,0 4px 0 #0b1a2c,0 9px 16px #0005}
+    .primary:hover{background:linear-gradient(#f9dd9c,#deb052)}.secondary:hover{background:linear-gradient(#2e4d6e,#213c5d)}
+    .primary:active{transform:translateY(5px);box-shadow:inset 0 1px 0 #fff3cf,0 0 0 var(--gold-deep)}
+    .secondary:active{transform:translateY(4px);box-shadow:inset 0 1px 0 #4a6a8d,0 0 0 #0b1a2c}
+    button:disabled{opacity:.55;cursor:wait}
+    .panel{background:linear-gradient(165deg,var(--plate2),var(--plate) 45%);border-radius:14px;padding:24px;margin:22px 0;box-shadow:inset 0 1px 0 #3a5678,inset 0 0 0 1px #223a58,0 6px 0 #07101c,0 24px 40px #0005}
+    .panel h2,.section-title{font-size:21px;margin:0 0 6px}
+    .muted{color:var(--muted);font-size:15px;margin:8px 0}
+    .two-col{display:grid;grid-template-columns:3fr 2fr;gap:22px;align-items:start}.two-col .panel{margin:0}
+    .widget,#advanced-chart{width:100%;margin-top:14px;border-radius:8px;overflow:hidden}
+    .hero+.widget{margin:0 0 6px;border-radius:0}
+    #advanced-chart{height:min(78vh,760px);min-height:560px}
+    #vip-invite{display:grid;grid-template-columns:1fr auto;gap:4px 30px;align-items:center;background:linear-gradient(120deg,#4a3715,#1c2c42 60%);box-shadow:inset 0 1px 0 #b9924a,inset 0 0 0 1px #6b5225,0 6px 0 #07101c,0 24px 40px #0005}
+    #vip-invite h2{font-size:25px}#vip-invite p{max-width:62ch;color:#dcd3bf;grid-column:1}#vip-invite button{grid-area:1/2/3/3}
+
+    .sessions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+    .session{border-radius:8px;padding:14px 16px;background:#0c1b2e;box-shadow:inset 0 2px 5px #0008,inset 0 0 0 1px #1f3654}
+    .session b{display:block;font-size:18px}.session small{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+    .session em{float:right;font-style:normal;font-weight:700;font-size:14px;color:var(--muted)}
+    .session.open{background:linear-gradient(#1f5a50,#174339);box-shadow:inset 0 1px 0 #5fbba6,0 4px 0 #09211c}
+    .session.open em,.match{color:#9cf0db}.session.open small{color:#c9ebe3}
+
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+    .vip-performance-metrics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+    .metric{border-radius:8px;padding:14px 16px;background:#0c1b2e;box-shadow:inset 0 2px 5px #0008,inset 0 0 0 1px #1f3654}
+    .metric small{display:block;color:var(--muted);font-size:14px;margin-bottom:4px}
+    .metric strong{font-size:27px;font-weight:780;font-stretch:110%;font-variant-numeric:tabular-nums;color:var(--gold)}
+
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .field{display:grid;gap:6px;font-size:15px;font-weight:600;color:#d3ddea;align-content:start}
+    input,textarea,select{width:100%;border:1px solid #365375;border-radius:7px;background:#0b192b;color:var(--ivory);padding:11px 12px;font-weight:400;box-shadow:inset 0 2px 4px #0007}
+    input::placeholder,textarea::placeholder{color:#8194ad}
+    input:focus,textarea:focus,select:focus{border-color:var(--gold);outline:2px solid var(--gold);outline-offset:0}
+    textarea{min-height:110px;resize:vertical}
+    input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;accent-color:var(--gold);box-shadow:none}
+    input[type=file]{padding:8px}
+    .file-hint{font-size:14px;font-weight:400;color:var(--muted);margin:8px 0 0}
+    .chart-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .chart-controls label{font-weight:600}.chart-controls select{width:auto;min-width:220px}
+    .feed-badge,.feed-dot{display:none}
+    .chart-credit{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+    .checklist{display:grid;gap:8px;margin-top:12px}
+    .checklist label{display:flex;gap:12px;align-items:center;min-height:46px;padding:8px 12px;border-radius:7px;background:#0c1b2e;cursor:pointer}
+    .checklist label:has(input:checked){background:#3a2e17;color:#f6e3b8}
+    .checklist-summary{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:15px}
+    .checklist-summary progress{height:9px;min-width:100px;flex:1;accent-color:var(--gold)}
+    .checklist-summary .secondary{padding:7px 12px;font-size:15px}
+
+    .table-wrap{overflow-x:auto;margin-top:16px}
+    table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px;font-variant-numeric:tabular-nums}
+    th,td{text-align:left;padding:12px;border-bottom:1px solid #26405f;white-space:nowrap}
+    th{color:var(--muted);font-weight:600}
+    .empty{color:var(--muted);padding:12px 0;margin:0}
+    .steps{margin:12px 0;padding-left:22px}.steps li{margin:7px 0;padding-left:4px}.steps li::marker{color:var(--gold);font-weight:800}
+    .broker{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-radius:10px;padding:18px 20px;margin-top:14px;background:#0c1b2e;box-shadow:inset 0 0 0 1px #2b4464}
+    .broker h3{font-size:24px;font-weight:820}.broker p{margin:4px 0 0}
+    .post{border-left:4px solid var(--gold);padding-left:15px;margin-top:16px}
+    .post h3{font-size:18px}.post p{margin:5px 0 0;white-space:pre-wrap}
+    .request,.upload-card{border-radius:10px;padding:18px;margin-top:14px;background:#0c1b2e;box-shadow:inset 0 0 0 1px #2b4464}
+    .upload-list{margin-top:18px}.upload-card h3{font-size:20px}.upload-meta{font-size:15px;color:var(--gold);margin:4px 0 10px}
+    .upload-files,.upload-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+    .upload-file{border:1px solid #365375;border-radius:7px;padding:8px 11px;font-size:15px;text-decoration:none}
+    .upload-preview{display:block;max-width:100%;max-height:340px;border-radius:8px;margin-top:14px}
+    .vip-status{width:auto}
+    .vip-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 22px;border-bottom:1px solid #2b4464}
+    .vip-tabs button{border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);padding:9px 14px;font-weight:700;cursor:pointer}
+    .vip-tabs button[aria-selected=true]{border-color:var(--gold);color:var(--ivory)}
+    .vip-note{background:#33290f;color:#f3e3bd;border-radius:10px;padding:18px;margin:16px 0}
+    .subhead{margin-top:38px!important}.warn{color:var(--rust);margin:10px 0 0}.warn:empty{display:none}
+    .impact{display:inline-flex;align-items:center;gap:7px;font-weight:700;white-space:nowrap}
+    .impact::before{content:"";width:17px;height:13px;border-radius:2px;background:currentColor;clip-path:polygon(0 0,42% 0,54% 18%,100% 18%,100% 100%,0 100%)}
+    .impact.high{color:#ff7a6b}.impact.medium{color:#ffb454}.impact.low{color:#f3dc6b}
+    .legend{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:14px;font-size:15px}
+    #event-guide td{white-space:normal;vertical-align:top}#event-guide td:first-child,#event-guide td:nth-child(3){white-space:nowrap}
+    .foot{border-top:1px solid #26405f;padding-top:20px;margin-top:38px;color:var(--muted);font-size:14px;max-width:90ch}
+
+    .auth-wrap{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(70% 60% at 50% 20%,#1d3a61,var(--vault))}
+    .auth-card{width:min(100%,500px);background:linear-gradient(165deg,var(--plate2),var(--plate));border-radius:16px;padding:clamp(22px,5vw,38px);box-shadow:inset 0 1px 0 #4a6a8d,0 9px 0 #07101c,0 34px 60px #0008}
+    .auth-brand{display:block;width:96px;height:96px;object-fit:cover;object-position:top;border-radius:50%;margin-bottom:18px;box-shadow:0 5px 0 var(--gold-deep),0 14px 22px #0008}
+    .auth-card h1{font-size:30px;font-weight:800}.auth-message{min-height:24px;color:#f6e3b8}
+
+    @media(max-width:1180px){.top-in{flex-wrap:wrap;gap:8px 20px}.side-nav{order:3;flex:1 0 100%}.brand{margin-right:auto}}
+    @media(max-width:820px){
+      body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+      .top-in{padding:9px 16px}.brand span.coin{width:40px;height:40px}.brand b{font-size:15px}#account-label{max-width:120px}
+      .account-bar .secondary{padding:8px 13px;font-size:15px}
+      .side-nav{display:none}
+      .menu-open .side-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0}
+      .menu-open .side-nav button{text-align:left;background:var(--plate2);color:var(--ivory);padding:13px 14px;font-size:16px}
+      .menu-open .side-nav button[aria-selected=true]{background:var(--gold);color:var(--vault)}
+      .dock{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:linear-gradient(#1b3350,#10213a);box-shadow:inset 0 1px 0 #4a6a8d,0 -10px 24px #0007;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+      .dock button{border:0;background:none;color:var(--muted);font-size:13px;font-weight:650;padding:7px 2px 6px;border-radius:8px;display:grid;justify-items:center;gap:3px;cursor:pointer}
+      .dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .dock button[aria-current=page],.dock button[aria-expanded=true]{color:var(--gold)}
+      main{padding:0 16px 28px}.page-head{padding-top:28px}
+      .hero{height:640px;min-height:0;background-image:url(hero-tall.webp);background-position:bottom}
+      .hero::before{background:radial-gradient(90% 45% at 50% 72%,#1d3a61 0,transparent 75%)}
+      .hero-copy{padding:30px 16px 0;justify-content:flex-start}.hero .lead{font-size:17px;margin:14px 0 20px}
+      .two-col,.form-grid{grid-template-columns:minmax(0,1fr)}.sessions,.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+      #vip-invite{grid-template-columns:1fr}#vip-invite button{grid-area:auto;justify-self:start;margin-top:8px}
+      .session em{float:none;display:block}
+      #event-guide table{min-width:0}#event-guide thead{display:none}
+      #event-guide tr{display:grid;grid-template-columns:1fr auto;gap:3px 14px;padding:14px 0;border-bottom:1px solid #26405f}
+      #event-guide td{border:0;padding:0}#event-guide td:nth-child(1){order:2;grid-column:1/-1;font-size:14px}#event-guide td:nth-child(2){order:0;font-weight:700;font-size:16px}#event-guide td:nth-child(3){order:1;color:var(--gold);font-weight:700}#event-guide td:nth-child(4){order:3;grid-column:1/-1;color:var(--muted)}
+      .panel{padding:18px 16px}.metric strong{font-size:23px}
+      .chart-controls select{width:100%}
+    }
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
   </style>
 </head>
 <body>
   <section id="auth-screen" class="auth-wrap" aria-labelledby="auth-title" hidden>
     <div class="auth-card">
       <img class="auth-brand" src="taurus-trading-world-logo.png" alt="">
-      <div class="eyebrow">TAURUS / MEMBER ACCESS</div>
       <h1 id="auth-title">Sign in to your market desk</h1>
       <p class="muted">You only need an account for VIP. Create one with your email, confirm it from your inbox, then sign in.</p>
       <form id="auth-form">
@@ -143,13 +187,8 @@
     </div>
   </section>
   <div class="shell" id="site-shell">
-    <aside aria-label="Brand and information">
-      <img class="brand" src="taurus-trading-world-logo.png" alt="Taurus Trading World logo">
-      <div class="brand-caption">Your market desk</div>
-      <hr class="side-rule">
-      <p class="side-copy">Free charts, news and tools for everyone. VIP signals for members who join through a Taurus referral.</p>
-      <hr class="side-rule">
-      <p class="side-heading">Workspace</p>
+    <header class="top" id="top"><div class="top-in">
+      <button class="brand" type="button" data-open-page="overview" aria-label="Taurus Trading World, home"><span class="coin"></span><b>Taurus<br>Trading World</b></button>
       <nav class="side-nav" aria-label="Workspace tabs" role="tablist">
         <button role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-page="overview">Home</button>
         <button role="tab" id="tab-news" aria-controls="panel-news" aria-selected="false" data-page="news">News</button>
@@ -162,18 +201,23 @@
         <button role="tab" id="tab-journal" aria-controls="panel-journal" aria-selected="false" data-page="journal">Journal</button>
         <button role="tab" id="tab-app" aria-controls="panel-app" aria-selected="false" data-page="app">Get the app</button>
       </nav>
-      <div class="side-bottom">TAURUS TRADING WORLD · PRACTICE WITH A PLAN</div>
-    </aside>
+      <div class="account-bar"><span id="account-label"></span><button class="secondary" type="button" id="signin-button">Sign in</button><button class="secondary" type="button" id="signout-button" hidden>Sign out</button></div>
+    </div></header>
     <main>
-      <div class="eyebrow">TAURUS / MARKET DESK</div>
-      <h1 id="page-title">Stay sharp. Trade your plan.</h1>
-      <p class="lead" id="page-subtitle">Live markets, news and sessions, free for everyone.</p>
-            <div class="account-bar"><span id="account-label"></span><button class="secondary" type="button" id="signin-button">Sign in</button><button class="secondary" type="button" id="signout-button" hidden>Sign out</button></div>
+      <div class="page-head" id="page-head" hidden><h1 id="page-title"></h1><p class="lead" id="page-subtitle"></p></div>
 
       <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="hero" id="hero"><div class="hero-copy">
+          <h1><span>Stay sharp.</span><span>Trade your plan.</span></h1>
+          <p class="lead">Live charts, market news and a lot size calculator. Free for everyone.</p>
+          <div class="hero-actions"><button class="primary" type="button" data-open-page="charts">Open live charts</button><button class="secondary" type="button" data-open-page="join">Join VIP</button></div>
+        </div></div>
         <div class="widget" data-widget="ticker-tape" style="height:82px"></div>
         <div class="panel"><h2>Market sessions</h2><div class="sessions" id="sessions"></div>
           <p class="muted" id="sessions-note"></p></div>
+        <div class="panel"><h2>High-impact USD news</h2><p class="muted">The US releases most likely to move gold and the dollar pairs.</p>
+          <div class="widget" data-widget="events" data-fixed="usd" style="height:400px"></div>
+          <div class="auth-actions"><button class="secondary" type="button" data-open-page="calendar">Open the full calendar</button></div></div>
         <div class="panel" id="vip-invite"><h2>VIP signals come with a Taurus referral account</h2><p class="muted">Open a trading account with a listed broker through our link, send us the account number, and we unlock VIP after checking it.</p><button class="primary" type="button" data-open-page="join">See how to join VIP</button></div>
         <div class="panel" data-posts="3" hidden><h2>Taurus updates</h2><div class="posts"></div></div>
         <div class="two-col">
@@ -339,10 +383,16 @@
       </section>
 
       <section id="panel-calendar" role="tabpanel" aria-labelledby="tab-calendar" hidden>
-        <div class="panel"><h2>Economic calendar</h2>
-          <div class="chart-controls"><label for="calendar-impact">Show</label><select id="calendar-impact"><option value="-1,0,1">All events</option><option value="1">High impact only</option></select></div>
-          <div class="widget" data-widget="events" id="calendar-widget" style="height:640px"></div>
-          <p class="muted">Spreads can widen and prices can jump around high-impact releases. Second source: <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener noreferrer">Forex Factory calendar</a></p>
+        <div class="panel"><h2>News that can move the market</h2>
+          <div class="chart-controls"><label for="calendar-currency">Currency</label><select id="calendar-currency"><option value="us">USD</option><option value="us,eu,de,fr,it,es,gb,jp,ch,au,ca,nz,cn">All major currencies</option><option value="eu,de,fr,it,es">EUR</option><option value="gb">GBP</option><option value="jp">JPY</option><option value="ch">CHF</option><option value="au">AUD</option><option value="ca">CAD</option><option value="nz">NZD</option><option value="cn">CNY</option></select>
+          <label for="calendar-impact">Importance</label><select id="calendar-impact"><option value="1">High only</option><option value="0,1">High and medium</option><option value="-1,0,1">All news</option></select></div>
+          <div class="widget" data-widget="events" id="calendar-widget" style="height:620px"></div>
+          <p class="muted">Forecast, previous and actual figures come from TradingView. Second source: <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener noreferrer">Forex Factory calendar</a></p>
+        </div>
+        <div class="panel"><h2>Which USD news matters most</h2>
+          <div class="legend"><span><span class="impact high">High</span> prices often jump</span><span><span class="impact medium">Medium</span> can move the market</span></div>
+          <div class="table-wrap" id="event-guide"></div>
+          <p class="muted" id="event-note"></p>
         </div>
       </section>
 
@@ -366,9 +416,16 @@
 
       <footer class="foot">Taurus Trading World is for information and education, not financial advice. Trading forex, gold and crypto with leverage is high risk and you can lose your whole deposit. Market data comes from TradingView and may be delayed.</footer>
     </main>
+    <nav class="dock" aria-label="Quick navigation">
+      <button type="button" data-open-page="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
+      <button type="button" data-open-page="charts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v3M7 16v4M17 3v4M17 14v5"/><rect x="4.500" y="7" width="5" height="9"/><rect x="14.500" y="7" width="5" height="7"/></svg>Charts</button>
+      <button type="button" data-open-page="news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/></svg>News</button>
+      <button type="button" data-open-page="vip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M4 15L3 7l5 4 4-6 4 6 5-4-1 8z"/></svg>VIP</button>
+      <button type="button" id="menu-button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+    </nav>
   </div>
-  <script src="site.js"></script>
+  <script src="site.js?v=2"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
-  <script src="supabase-client.js" defer></script>
+  <script src="supabase-client.js?v=2" defer></script>
 </body>
 </html>
