@@ -9,7 +9,7 @@
   <link rel="icon" href="taurus-logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Noto+Naskh+Arabic:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=5">
+  <link rel="stylesheet" href="site.css?v=6">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('taurus-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
@@ -83,7 +83,7 @@
 
         <div class="group"><h2>What moves the market</h2><p>Important news, in your own time</p></div>
         <div class="grid">
-          <div class="panel w6"><div class="card-head"><h2>High-impact USD news</h2><button class="link" type="button" data-open-page="calendar">Full calendar</button></div><div class="widget" data-widget="events" data-fixed="usd" style="height:430px"></div></div>
+          <div class="panel w6"><div class="card-head"><h2>High-impact USD news</h2><button class="link" type="button" data-open-page="calendar">Full calendar</button></div><div class="cal-head" dir="ltr"><span>Time</span><span>Country</span><span>Importance</span><span class="grow">News</span><span>Actual</span><span>Forecast</span><span>Previous</span></div><div class="widget cal" data-widget="events" data-fixed="usd" style="height:430px"></div></div>
           <div class="panel w6"><div class="card-head"><h2>Live news</h2><button class="link" type="button" data-open-page="news">All news</button></div><div class="widget" data-widget="timeline" data-fixed="forex" style="height:430px"></div></div>
           <div class="panel w7"><div class="card-head"><h2>Currency heat map</h2><button class="link" type="button" data-open-page="watchlist">All quotes</button></div><div class="widget" data-widget="forex-heat-map" data-fallback="forex-cross-rates" style="height:400px"></div></div>
           <div class="panel w5" style="align-self:start"><h2>Session checklist</h2><p class="muted">Keep the routine simple and repeatable.</p><div class="checklist" id="session-checklist">
@@ -262,7 +262,9 @@
         <div class="panel"><h2>News that can move the market</h2>
           <div class="chart-controls"><label for="calendar-currency">Currency</label><select id="calendar-currency"><option value="us">USD</option><option value="us,eu,de,fr,it,es,gb,jp,ch,au,ca,nz,cn">All major currencies</option><option value="eu,de,fr,it,es">EUR</option><option value="gb">GBP</option><option value="jp">JPY</option><option value="ch">CHF</option><option value="au">AUD</option><option value="ca">CAD</option><option value="nz">NZD</option><option value="cn">CNY</option></select>
           <label for="calendar-impact">Importance</label><select id="calendar-impact"><option value="1">High only</option><option value="0,1">High and medium</option><option value="-1,0,1">All news</option></select></div>
-          <div class="widget" data-widget="events" id="calendar-widget" style="height:620px"></div>
+          <div class="cal-head" dir="ltr"><span>Time</span><span>Country</span><span>Importance</span><span class="grow">News</span><span>Actual</span><span>Forecast</span><span>Previous</span></div>
+          <div class="widget cal" data-widget="events" id="calendar-widget" style="height:min(78vh,820px);min-height:520px"></div>
+          <dl class="cal-key"><div><dt>Importance</dt><dd>More bars beside the flag mean bigger news</dd></div><div><dt>Actual</dt><dd>The number just released</dd></div><div><dt>Forecast</dt><dd>What the market expected</dd></div><div><dt>Previous</dt><dd>The last number</dd></div></dl>
           <p class="muted">Forecast, previous and actual figures come from TradingView. Second source: <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener noreferrer">Forex Factory calendar</a></p>
         </div>
         <div class="panel"><h2>Which USD news matters most</h2>
@@ -323,9 +325,9 @@
       <button type="button" id="menu-button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     </nav>
   </div>
-  <script src="i18n.js?v=5"></script>
-  <script src="site.js?v=5"></script>
+  <script src="i18n.js?v=6"></script>
+  <script src="site.js?v=6"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
-  <script src="supabase-client.js?v=5" defer></script>
+  <script src="supabase-client.js?v=6" defer></script>
 </body>
 </html>

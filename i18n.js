@@ -283,6 +283,15 @@ Producer prices (PPI)|پروڈیوسر قیمتیں (PPI)
 Prices charged by producers, an early sign of inflation.|کارخانوں کی قیمتیں، مہنگائی کا پہلا اشارہ۔
 Weekly jobless claims|ہفتہ وار بے روزگاری کلیم
 New unemployment claims, usually every Thursday.|بے روزگاری کی نئی درخواستیں، عموماً ہر جمعرات۔
+Time|وقت
+Country|ملک
+Actual|اصل
+Forecast|اندازہ
+Previous|پچھلا
+More bars beside the flag mean bigger news|جھنڈے کے ساتھ جتنی زیادہ لکیریں، اتنی بڑی خبر
+The number just released|ابھی آنے والا نمبر
+What the market expected|مارکیٹ کو جس کی توقع تھی
+The last number|پچھلی بار کا نمبر
 Notifications|اطلاعات
 Nothing new right now.|ابھی کچھ نیا نہیں۔
 For everyone|سب کے لیے
