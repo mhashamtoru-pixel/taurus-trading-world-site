@@ -1,6 +1,6 @@
 # Taurus Trading World
 
-Static site published with GitHub Pages from `main`. Sign-in and VIP data use Supabase, and row-level security decides who can read what.
+Static site published from `main` by Cloudflare Pages at https://taurustradingworld.pages.dev/ (main address) and by GitHub Pages at https://mhashamtoru-pixel.github.io/taurus-trading-world-site/ (older links and app version 3). Sign-in and VIP data use Supabase, and row-level security decides who can read what.
 
 - **Everyone:** charts, quotes, news, economic calendar, sessions, lot size calculator, journal (kept on the visitor's device), app download.
 - **VIP:** signals, attachments and performance. Given by an admin, or by approving a referral request.
