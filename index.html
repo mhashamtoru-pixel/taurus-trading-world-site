@@ -9,7 +9,7 @@
   <link rel="icon" href="taurus-logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Noto+Naskh+Arabic:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=13">
+  <link rel="stylesheet" href="site.css?v=14">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('taurus-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
@@ -47,6 +47,7 @@
         <div class="nav-group"><button type="button" class="nav-parent" aria-expanded="false" aria-controls="nav-charts"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v3M7 16v4M17 3v4M17 14v5M4.500 7h5v9h-5zM14.500 7h5v7h-5z"/></svg>Charts<svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button><div class="nav-kids" id="nav-charts" hidden><button type="button" id="tab-charts" data-page="charts">Live charts</button><button type="button" id="tab-watchlist" data-page="watchlist">Market quotes</button></div></div>
         <button type="button" id="tab-risk" data-page="risk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 12h1M12 12h1M16 12h.500M8 16h1M12 16h1M16 16h.500"/></svg>Calculator</button>
         <button type="button" id="tab-journal" data-page="journal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M12 8h4M12 12h4"/></svg>Journal</button>
+        <button type="button" id="tab-basics" data-page="basics"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5zM7 11.500V16c3 2.500 7 2.500 10 0v-4.500M21 9v6"/></svg>Trading basics</button>
         <button type="button" id="tab-join" data-page="join"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-3.500 2.700-5.500 6-5.500s6 2 6 5.500M18 8v6M15 11h6"/></svg>Join VIP</button>
         <button type="button" id="tab-support" data-page="support"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0M4 13v4a2 2 0 0 0 2 2h1v-7H5.500M20 13v4a2 2 0 0 1-2 2h-1v-7h1.500M14 21h-3"/></svg>Support team</button>
         <button type="button" id="tab-app" data-page="app"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v20H7zM11 18h2"/></svg>Get the app</button>
@@ -78,7 +79,7 @@
           <div class="panel vip-card" id="vip-invite"><h2>VIP signals come with a Taurus referral account</h2><p class="muted">Open a trading account with a listed broker through our link, send us the account number, and we unlock VIP after checking it.</p><button class="primary" type="button" data-open-page="join">See how to join VIP</button></div>
           <div class="panel" id="home-report" hidden><div class="card-head"><h2>Signals report</h2><button class="link" type="button" data-open-page="vip-report">Full report</button></div><div id="home-report-body"></div></div>
           <div class="panel"><div class="card-head"><h2>Gold technicals</h2><button class="link" type="button" data-open-page="charts">Full chart</button></div><div class="widget" data-widget="technical-analysis" data-symbol="OANDA:XAUUSD" style="height:390px"></div></div>
-          <div class="panel"><div class="card-head"><h2>Journal</h2><button class="link" type="button" data-open-page="journal">Open journal</button></div><p class="muted"><strong id="journal-count">00</strong> notes saved on this device</p><ul class="rows" id="journal-latest"></ul></div>
+          <div class="panel"><div class="card-head"><h2>Journal</h2><button class="link" type="button" data-open-page="journal">Open journal</button></div><p class="muted"><strong id="journal-count">00</strong> trades saved on this device</p><ul class="rows" id="journal-latest"></ul></div>
         </div>
 
         <div class="group"><h2>What moves the market</h2><p>Important news, in your own time</p></div>
@@ -202,6 +203,7 @@
           <div id="broker-list"><p class="empty">Loading brokers…</p></div>
           <p class="muted">Taurus may earn a commission from the broker when you trade through these links. Leveraged trading can lose all the money you deposit. Check that the broker is allowed to serve your country.</p>
         </div>
+        <div class="panel"><h2>What is free and what is VIP</h2><div class="table-wrap"><table class="compare"><thead><tr><th></th><th>Free</th><th>VIP</th></tr></thead><tbody><tr><td>Live charts and market quotes</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>News, calendar, Trump news and Fed watch</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>Trade journal and lot size calculator</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>Trading basics</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>Messages to the TTW Team</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>VIP signals with entry, stop loss and target</td><td>—</td><td><b class="up">Yes</b></td></tr><tr><td>Signal report with wins and losses</td><td>—</td><td><b class="up">Yes</b></td></tr><tr><td>Challenges</td><td>—</td><td><b class="up">Yes</b></td></tr><tr><td>Learning videos</td><td>—</td><td><b class="up">Yes</b></td></tr><tr><td>Announcements and live session links</td><td>—</td><td><b class="up">Yes</b></td></tr></tbody></table></div><p class="muted">VIP has no monthly fee when you open a trading account through a Taurus link.</p></div>
         <div class="panel"><h2>Send your account number</h2>
           <div id="claim-signin"><p class="muted">Sign in first, so we know which member to unlock.</p><button class="primary" type="button" id="claim-signin-button">Sign in or create an account</button></div>
           <form id="claim-form" hidden>
@@ -239,15 +241,29 @@
       </section>
 
       <section id="panel-journal" aria-labelledby="tab-journal" hidden>
-        <div class="panel"><h2>Trade journal</h2><p class="muted">Entries are saved only in this browser on this device. They are not sent to the site.</p>
-          <form id="journal-form">
-            <div class="form-grid"><label class="field">Date<input id="journal-date" type="date" required></label><label class="field">Symbol<input id="journal-symbol" placeholder="XAUUSD" required></label></div>
-            <label class="field" style="margin-top:14px">Setup / observation<input id="journal-setup" placeholder="e.g. prior range level"></label>
-            <label class="field" style="margin-top:14px">Review note<textarea id="journal-note" placeholder="Record what you observed."></textarea></label>
-            <button class="primary" style="margin-top:13px" type="submit">Save note on this device</button>
-          </form>
-          <div id="journal-list" class="table-wrap"></div>
+        <div class="metrics"><div class="metric"><small>Total result</small><strong id="j-net">—</strong></div><div class="metric"><small>Winning trades</small><strong id="j-rate">—</strong></div><div class="metric"><small>Average win</small><strong id="j-win">—</strong></div><div class="metric"><small>Average loss</small><strong id="j-loss">—</strong></div></div>
+        <div class="grid journal-grid">
+          <div class="panel w7" id="j-calendar"><div class="card-head"><h2 id="j-month"></h2><span><button class="secondary small" type="button" id="j-prev" aria-label="Previous month">‹</button> <button class="secondary small" type="button" id="j-next" aria-label="Next month">›</button></span></div><div class="j-days" id="j-days"></div><p class="muted">Green days made money, red days lost it. Press a day to see its trades.</p></div>
+          <div class="panel w5" id="j-add"><h2>Add a trade</h2>
+            <form id="journal-form">
+              <div class="form-grid"><label class="field">Date<input id="journal-date" type="date" required></label><label class="field">Symbol<input id="journal-symbol" placeholder="XAUUSD" maxlength="24" required></label>
+              <label class="field">Direction<select id="journal-side"><option value="">Not set</option><option value="Buy">Buy</option><option value="Sell">Sell</option></select></label><label class="field">Result<select id="journal-result"><option value="">Still open</option><option value="win">Won</option><option value="loss">Lost</option><option value="even">Break even</option></select></label>
+              <label class="field">Amount (USD)<input id="journal-pnl" type="number" min="0" step="0.01" inputmode="decimal" placeholder="25.00"></label><label class="field">Mistake<select id="journal-mistake"><option value="">None</option><option value="No stop loss">No stop loss</option><option value="Moved the stop loss">Moved the stop loss</option><option value="Lot too big">Lot too big</option><option value="Traded into news">Traded into news</option><option value="Entered too early">Entered too early</option><option value="Revenge trade">Revenge trade</option><option value="No plan">No plan</option><option value="Closed too early">Closed too early</option></select></label></div>
+              <label class="field">Why you took it<input id="journal-setup" maxlength="200" placeholder="e.g. order block on the 15 minute chart"></label>
+              <label class="field">What you learned<textarea id="journal-note" maxlength="1000"></textarea></label>
+              <button class="primary" type="submit">Save trade</button><p class="file-hint" id="journal-message" role="status"></p>
+            </form></div>
+          <div class="panel w5" id="j-why"><h2>What each mistake costs you</h2><div id="j-mistakes"></div></div>
+          <div class="panel" id="j-week"><h2>Result by weekday</h2><div id="j-weekdays"></div></div>
+          <div class="panel j-limit"><h2>Daily limit</h2><label class="field">Most trades in one day<input id="j-limit" type="number" min="1" max="50" value="3"></label><p id="j-rule" class="muted"></p><p id="j-today" class="warn" role="status"></p></div>
         </div>
+        <div class="panel"><div class="card-head"><h2>Your trades</h2><button class="link" type="button" id="j-clear" hidden>Show all days</button></div><div id="journal-list" class="table-wrap"></div>
+          <p class="muted">Your journal is saved only in this browser on this device. Taurus cannot see it, and clearing the browser deletes it, so keep a copy.</p><button class="secondary" type="button" id="journal-export">Save a copy for Excel</button></div>
+      </section>
+
+      <section id="panel-basics" aria-labelledby="tab-basics" hidden>
+        <div class="basics"><article class="panel"><h2>What is forex?</h2><p>Forex is swapping one currency for another. EUR/USD at 1.1000 means one euro costs 1.10 dollars. You buy when you expect the first one to rise, and sell when you expect it to fall. Gold works the same way: XAU/USD is the dollar price of one ounce of gold.</p></article><article class="panel"><h2>What is a pip?</h2><p>A pip is the small step prices are counted in. In EUR/USD it is the fourth decimal: from 1.1000 to 1.1010 is 10 pips. In gold most traders call 0.10 dollars one pip, so from 4000 to 4001 is 10 pips.</p></article><article class="panel"><h2>What is a lot?</h2><p>Lot is the size of your trade. On a standard gold account 1 lot is 100 ounces, so a 1 dollar move is worth 100 dollars. With 0.01 lot the same move is worth 1 dollar. Start with the smallest size.</p><button class="link" type="button" data-open-page="risk">Open the lot size calculator</button></article><article class="panel"><h2>How to read a candle</h2><p>One candle shows one period of time. The thick body runs from the opening price to the closing price. The thin lines are the highest and lowest prices reached. Green closed higher than it opened, red closed lower.</p><svg class="candles" viewBox="0 0 170 92" role="img" aria-label="A green candle closing higher and a red candle closing lower"><g stroke-width="3"><path d="M50 6v80" stroke="var(--up)"/><path d="M120 6v80" stroke="var(--down)"/></g><rect x="38" y="24" width="24" height="44" rx="3" fill="var(--up)"/><rect x="108" y="24" width="24" height="44" rx="3" fill="var(--down)"/></svg></article><article class="panel"><h2>What is a stop loss?</h2><p>A stop loss closes your trade for you when price goes the wrong way, so one trade cannot empty the account. Decide it before you enter and do not move it further away. In fast news the price can jump past it, so the loss can be a little bigger.</p></article><article class="panel"><h2>What is leverage?</h2><p>Leverage lets you open a trade bigger than your money. Profit grows, and loss grows just as fast. Many new traders lose their deposit this way. A common habit is to risk 1% or less of the account on one trade.</p></article><article class="panel"><h2>Spread and swap</h2><p>Spread is the gap between the buying and the selling price, and you pay it on every trade. Swap is a charge, or sometimes a credit, for keeping a trade open overnight. Some brokers offer swap-free accounts.</p></article><article class="panel"><h2>Before every trade</h2><p>Check the calendar for red news. Mark your entry, stop loss and target. Work out the lot size. Then write the trade in your journal, win or lose.</p><button class="link" type="button" data-open-page="calendar">Open the calendar</button> <button class="link" type="button" data-open-page="journal">Open journal</button></article></div>
+        <div class="panel vip-card"><h2>Next: the full lessons</h2><p class="muted">Price action, liquidity, order blocks, fair value gaps and Fibonacci are on video for VIP members.</p><button class="primary" type="button" data-open-page="videos">Open learning videos</button></div>
       </section>
 
       <section id="panel-news" aria-labelledby="tab-news" hidden>
@@ -330,9 +346,10 @@
       <button type="button" id="menu-button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     </nav>
   </div>
-  <script src="i18n.js?v=13"></script>
-  <script src="site.js?v=13"></script>
+  <script src="i18n.js?v=14"></script>
+  <script src="journal.js?v=14"></script>
+  <script src="site.js?v=14"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
-  <script src="supabase-client.js?v=13" defer></script>
+  <script src="supabase-client.js?v=14" defer></script>
 </body>
 </html>

@@ -319,7 +319,94 @@ Nothing matches that.|کچھ نہیں ملا۔
 Page|صفحہ
 Live chart|لائیو چارٹ
 This did not load. Check your connection and refresh, or|یہ نہیں کھلا۔ انٹرنیٹ دیکھ کر ریفریش کریں، یا
-open TradingView|TradingView کھولیں`.trim().split('\n').map((line) => line.split('|')));
+open TradingView|TradingView کھولیں
+Trading basics|ٹریڈنگ کی بنیاد
+Trading basics.|ٹریڈنگ کی بنیاد۔
+New to trading? Start here. Free for everyone.|نئے ہیں؟ یہاں سے شروع کریں۔ سب کے لیے مفت۔
+See which days and which mistakes cost you money.|دیکھیں کن دنوں اور کن غلطیوں سے نقصان ہوتا ہے۔
+trades saved on this device|ٹریڈز اس ڈیوائس پر محفوظ ہیں
+Total result|کل نتیجہ
+Winning trades|جیتی ہوئی ٹریڈز
+Average win|اوسط جیت
+Average loss|اوسط ہار
+Previous month|پچھلا مہینہ
+Next month|اگلا مہینہ
+Green days made money, red days lost it. Press a day to see its trades.|ہرے دن نفع کے ہیں، لال دن نقصان کے۔ کسی دن کو دبائیں تو اس کی ٹریڈز دکھیں گی۔
+Add a trade|ٹریڈ لکھیں
+Direction|سمت
+Not set|نہیں چنا
+Buy|خرید
+Sell|فروخت
+Result|نتیجہ
+Still open|ابھی کھلی ہے
+Won|جیت
+Lost|ہار
+Break even|برابر
+Amount (USD)|رقم (ڈالر)
+Mistake|غلطی
+None|کوئی نہیں
+No stop loss|اسٹاپ لاس نہیں لگایا
+Moved the stop loss|اسٹاپ لاس ہٹایا
+Lot too big|لاٹ بہت بڑا
+Traded into news|خبر کے وقت ٹریڈ
+Entered too early|جلدی انٹری
+Revenge trade|غصے میں ٹریڈ
+No plan|پلان نہیں تھا
+Closed too early|جلدی بند کی
+Why you took it|ٹریڈ کیوں لی
+e.g. order block on the 15 minute chart|مثلاً 15 منٹ کے چارٹ پر آرڈر بلاک
+What you learned|کیا سیکھا
+Save trade|ٹریڈ محفوظ کریں
+What each mistake costs you|ہر غلطی کتنے کی پڑی
+Choose a mistake when you save a trade, and its total cost shows here.|ٹریڈ محفوظ کرتے وقت غلطی چنیں، اس کا کل نقصان یہاں دکھے گا۔
+Result by weekday|ہفتے کے دن کا نتیجہ
+Save a few results to see your best and worst days.|چند نتیجے محفوظ کریں، اچھے اور برے دن یہاں دکھیں گے۔
+Daily limit|روز کی حد
+Most trades in one day|ایک دن میں زیادہ سے زیادہ ٹریڈز
+Your score shows here after your first result.|پہلے نتیجے کے بعد آپ کا حساب یہاں دکھے گا۔
+You are over your limit today. Stop here.|آج آپ اپنی حد سے آگے نکل گئے ہیں۔ یہیں رک جائیں۔
+That was your last trade for today.|آج کی آخری ٹریڈ ہو گئی۔
+Your trades|آپ کی ٹریڈز
+Show all days|سب دن دکھائیں
+No trades saved on this device yet.|ابھی اس ڈیوائس پر کوئی ٹریڈ محفوظ نہیں۔
+Your journal is saved only in this browser on this device. Taurus cannot see it, and clearing the browser deletes it, so keep a copy.|آپ کا جرنل صرف اسی ڈیوائس کے اسی براؤزر میں محفوظ ہے۔ ٹورس اسے نہیں دیکھ سکتا۔ براؤزر صاف کرنے سے یہ مٹ جاتا ہے، اس لیے کاپی رکھیں۔
+Save a copy for Excel|Excel کے لیے کاپی محفوظ کریں
+Enter how much you won or lost.|لکھیں کتنا جیتا یا ہارا۔
+Could not save in this browser.|اس براؤزر میں محفوظ نہیں ہو سکا۔
+Trade saved on this device.|ٹریڈ اس ڈیوائس پر محفوظ ہو گئی۔
+There is nothing to save yet.|ابھی محفوظ کرنے کو کچھ نہیں۔
+What is free and what is VIP|مفت میں کیا ہے اور VIP میں کیا
+Free|مفت
+Yes|ہاں
+Live charts and market quotes|لائیو چارٹ اور مارکیٹ ریٹ
+News, calendar, Trump news and Fed watch|خبریں، کیلنڈر، ٹرمپ کی خبریں اور فیڈ واچ
+Trade journal and lot size calculator|ٹریڈ جرنل اور لاٹ سائز کیلکولیٹر
+Messages to the TTW Team|TTW ٹیم کو میسج
+VIP signals with entry, stop loss and target|VIP سگنل، انٹری، اسٹاپ لاس اور ٹارگٹ کے ساتھ
+Signal report with wins and losses|سگنل رپورٹ، جیت اور ہار دونوں
+Announcements and live session links|اعلانات اور لائیو سیشن کے لنک
+VIP has no monthly fee when you open a trading account through a Taurus link.|ٹورس کے لنک سے ٹریڈنگ اکاؤنٹ کھولنے پر VIP کی کوئی ماہانہ فیس نہیں۔
+Next: the full lessons|اگلا قدم: مکمل اسباق
+Price action, liquidity, order blocks, fair value gaps and Fibonacci are on video for VIP members.|پرائس ایکشن، لیکویڈیٹی، آرڈر بلاک، فیئر ویلیو گیپ اور فبوناچی کی ویڈیوز VIP ممبروں کے لیے ہیں۔
+Open learning videos|سیکھنے کی ویڈیوز کھولیں
+Open the lot size calculator|لاٹ سائز کیلکولیٹر کھولیں
+Open the calendar|کیلنڈر کھولیں
+What is forex?|فاریکس کیا ہے؟
+What is a pip?|پپ کیا ہے؟
+What is a lot?|لاٹ کیا ہے؟
+How to read a candle|کینڈل کیسے پڑھیں
+What is a stop loss?|اسٹاپ لاس کیا ہے؟
+What is leverage?|لیوریج کیا ہے؟
+Spread and swap|اسپریڈ اور سواپ
+Before every trade|ہر ٹریڈ سے پہلے
+Forex is swapping one currency for another. EUR/USD at 1.1000 means one euro costs 1.10 dollars. You buy when you expect the first one to rise, and sell when you expect it to fall. Gold works the same way: XAU/USD is the dollar price of one ounce of gold.|فاریکس کا مطلب ہے ایک کرنسی دے کر دوسری لینا۔ EUR/USD اگر 1.1000 ہو تو ایک یورو 1.10 ڈالر کا ہے۔ پہلی کرنسی اوپر جانے کی امید ہو تو خریدتے ہیں، نیچے جانے کی امید ہو تو بیچتے ہیں۔ گولڈ بھی ایسے ہی ہے: XAU/USD ایک اونس سونے کی ڈالر میں قیمت ہے۔
+A pip is the small step prices are counted in. In EUR/USD it is the fourth decimal: from 1.1000 to 1.1010 is 10 pips. In gold most traders call 0.10 dollars one pip, so from 4000 to 4001 is 10 pips.|پپ وہ چھوٹا قدم ہے جس میں قیمت گنی جاتی ہے۔ EUR/USD میں یہ چوتھا ہندسہ ہے: 1.1000 سے 1.1010 تک 10 پپس۔ گولڈ میں زیادہ تر ٹریڈر 0.10 ڈالر کو ایک پپ کہتے ہیں، تو 4000 سے 4001 تک 10 پپس ہیں۔
+Lot is the size of your trade. On a standard gold account 1 lot is 100 ounces, so a 1 dollar move is worth 100 dollars. With 0.01 lot the same move is worth 1 dollar. Start with the smallest size.|لاٹ آپ کی ٹریڈ کا سائز ہے۔ عام گولڈ اکاؤنٹ میں 1 لاٹ 100 اونس ہے، تو 1 ڈالر کی حرکت 100 ڈالر کی ہوتی ہے۔ 0.01 لاٹ میں وہی حرکت 1 ڈالر کی ہے۔ سب سے چھوٹے سائز سے شروع کریں۔
+One candle shows one period of time. The thick body runs from the opening price to the closing price. The thin lines are the highest and lowest prices reached. Green closed higher than it opened, red closed lower.|ایک کینڈل ایک وقت کی کہانی ہے۔ موٹا حصہ کھلنے کی قیمت سے بند ہونے کی قیمت تک ہے۔ پتلی لکیریں سب سے اونچی اور سب سے نیچی قیمت ہیں۔ ہری کینڈل اوپر بند ہوئی، لال نیچے۔
+A stop loss closes your trade for you when price goes the wrong way, so one trade cannot empty the account. Decide it before you enter and do not move it further away. In fast news the price can jump past it, so the loss can be a little bigger.|قیمت الٹی طرف جائے تو اسٹاپ لاس ٹریڈ خود بند کر دیتا ہے، تاکہ ایک ٹریڈ پورا اکاؤنٹ خالی نہ کرے۔ اسے انٹری سے پہلے طے کریں اور پیچھے نہ ہٹائیں۔ تیز خبر میں قیمت اسے چھلانگ کر نکل سکتی ہے، تو نقصان تھوڑا زیادہ ہو سکتا ہے۔
+Leverage lets you open a trade bigger than your money. Profit grows, and loss grows just as fast. Many new traders lose their deposit this way. A common habit is to risk 1% or less of the account on one trade.|لیوریج سے آپ اپنے پیسے سے بڑی ٹریڈ کھول سکتے ہیں۔ نفع بڑھتا ہے، اور نقصان بھی اتنی ہی تیزی سے۔ بہت سے نئے ٹریڈر اسی سے اپنا ڈپازٹ کھو دیتے ہیں۔ عام عادت یہ ہے کہ ایک ٹریڈ پر اکاؤنٹ کا 1% یا اس سے کم خطرے میں ڈالیں۔
+Spread is the gap between the buying and the selling price, and you pay it on every trade. Swap is a charge, or sometimes a credit, for keeping a trade open overnight. Some brokers offer swap-free accounts.|خریدنے اور بیچنے کی قیمت کے فرق کو اسپریڈ کہتے ہیں، اور یہ ہر ٹریڈ پر لگتا ہے۔ سواپ رات بھر ٹریڈ کھلی رکھنے کا خرچ ہے، کبھی کبھی کچھ ملتا بھی ہے۔ کچھ بروکر بغیر سواپ والے اکاؤنٹ دیتے ہیں۔
+Check the calendar for red news. Mark your entry, stop loss and target. Work out the lot size. Then write the trade in your journal, win or lose.|کیلنڈر میں لال خبر دیکھیں۔ انٹری، اسٹاپ لاس اور ٹارگٹ طے کریں۔ لاٹ سائز نکالیں۔ پھر ٹریڈ جرنل میں لکھیں، چاہے جیت ہو یا ہار۔`.trim().split('\n').map((line) => line.split('|')));
   const city = (t) => t.replace(/Sydney|Tokyo|London|New York/g, (c) => words[c]).replace(/, /g, '، ').replace(/ and /g, ' اور ');
   const patterns = [
     [/^until (.+) (closes|opens)$/, (_, c, what) => `میں ${city(c)} ${what === 'closes' ? 'بند' : 'کھلے'} گا`],
@@ -337,12 +424,13 @@ open TradingView|TradingView کھولیں`.trim().split('\n').map((line) => line
     [/^Typical hours in your time \((.+?)\).*$/, (_, z) => `عام اوقات، آپ کے وقت (${z}) میں۔ ہفتہ، اتوار، 1 جنوری اور 25 دسمبر بند گنے گئے ہیں؛ باقی مقامی چھٹیاں شامل نہیں۔`],
     [/^Usual times, shown in your time \((.+?)\).*$/, (_, z) => `عام اوقات، آپ کے وقت (${z}) میں۔ امریکہ میں گھڑی بدلنے پر ایک گھنٹے کا فرق آتا ہے، اس لیے صحیح تاریخ اور وقت اوپر کیلنڈر میں دیکھیں۔`],
     [/^Stop distance (.+?) pips \(1 pip = (.+?)\)\. Lot size is rounded down to 0\.01 to stay within (.+)\.$/, (_, d, p, c) => `اسٹاپ کا فاصلہ ${d} پپس (1 پپ = ${p})۔ لاٹ سائز نیچے گول کیا گیا ہے تاکہ خطرہ ${c} سے نہ بڑھے۔`],
-[/^Last checked (.+?)\. New headlines.*$/, (_, t) => `آخری بار ${t} پر دیکھا گیا۔ نئی سرخیاں ہر گھنٹے میں چند بار آتی ہیں۔`]
+    [/^Rule kept on (\d+) of (\d+) trading days\.$/, (_, a, b) => `${b} میں سے ${a} دن آپ نے اپنی حد مانی۔`],
+    [/^Last checked (.+?)\. New headlines.*$/, (_, t) => `آخری بار ${t} پر دیکھا گیا۔ نئی سرخیاں ہر گھنٹے میں چند بار آتی ہیں۔`]
   ];
   const time = (t) => t.replace(/(\d+)h/, '$1 گھنٹے').replace(/(\d+)m/, '$1 منٹ');
   const own = '[data-vip-view=admin],.admin-only,#vip-signal-form,.bubble,.thread,.headlines,.notice-card h3,.notice-card p,.post h3,.post p,.challenge h3,.note-title,#journal-list td,#account-label,script,style,textarea';
   const translate = (raw) => { const t = raw.trim().replace(/\s+/g, ' '); if (!t) return null; let found = Object.hasOwn(words, t) ? words[t] : null; if (!found) for (const [re, to] of patterns) if (re.test(t)) { found = t.replace(re, to); break; } return found === null ? null : raw.replace(raw.trim(), () => found); };
-  const text = (n) => { const p = n.parentElement; if (!p || p.closest(own) && !p.closest('#journal-list button')) return; const to = translate(n.data); if (to !== null && to !== n.data) n.data = to; };
+  const text = (n) => { const p = n.parentElement; if (!p || p.closest(own) && !p.closest('#journal-list button,#journal-list .mistake,#journal-list .empty')) return; const to = translate(n.data); if (to !== null && to !== n.data) n.data = to; };
   const attrs = (el) => { if (el.closest('[data-vip-view=admin],.admin-only,#vip-signal-form')) return; for (const a of ['placeholder', 'aria-label']) { const v = el.getAttribute?.(a), to = v && translate(v); if (to && to !== v) el.setAttribute(a, to); } };
   function sweep(node) { if (node.nodeType === 3) { text(node); return; } if (node.nodeType !== 1) return; attrs(node); const w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT); while (w.nextNode()) w.currentNode.nodeType === 3 ? text(w.currentNode) : attrs(w.currentNode); }
   sweep(document.body);

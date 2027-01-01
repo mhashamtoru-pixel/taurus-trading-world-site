@@ -2,7 +2,7 @@
 
 Static site published from `main` by Cloudflare Pages at https://taurustradingworld.pages.dev/ (main address) and by GitHub Pages at https://mhashamtoru-pixel.github.io/taurus-trading-world-site/ (older links and app version 3). Sign-in and VIP data use Supabase, and row-level security decides who can read what.
 
-- **Everyone:** charts, quotes, news, economic calendar, sessions, lot size calculator, journal (kept on the visitor's device), app download.
+- **Everyone:** charts, quotes, news, economic calendar, sessions, lot size calculator, trading basics, journal (kept on the visitor's device), app download.
 - **VIP:** signals, attachments and performance. Given by an admin, or by approving a referral request.
 - **Admin (VIP signals > Admin):** VIP requests, referral list, broker links, public updates, member access.
 
@@ -14,7 +14,7 @@ A match with the referral list shows that the account is in your list, not that 
 
 ## Files
 
-`index.html` page, `site.css` look, `i18n.js` Urdu, `site.js` public tools, `supabase-client.js` sign-in, VIP and admin, `taurus-trading.apk` Android app that opens this site. Site changes appear in the app without a new APK. Never upload the app signing key or a Supabase secret key here.
+`index.html` page, `site.css` look, `i18n.js` Urdu, `site.js` public tools, `journal.js` trade journal (kept on the visitor's device), `supabase-client.js` sign-in, VIP and admin, `taurus-trading.apk` Android app that opens this site. Site changes appear in the app without a new APK. Never upload the app signing key or a Supabase secret key here.
 
 `scene.js` is the 3D home scene, bundled with three.js. `hero-wide.webp` and `hero-tall.webp` are still pictures of it for devices that cannot run it.
 

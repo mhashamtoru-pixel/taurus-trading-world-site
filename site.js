@@ -1,4 +1,4 @@
-// Public pages: navigation, TradingView widgets, sessions, calculator, journal. No account needed.
+// Public pages: navigation, TradingView widgets, sessions, calculator, checklist. No account needed.
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
@@ -75,7 +75,8 @@
     admin: ['Admin.', 'Requests, members, brokers, updates and backup.', 'vip', 'admin'],
     join: ['Join VIP.', 'Open a trading account through a Taurus referral link and VIP is included.'],
     support: ['Support team.', 'Send the TTW Team a message.'],
-    journal: ['Journal.', 'Write down what you saw and how you decided.'],
+    journal: ['Journal.', 'See which days and which mistakes cost you money.'],
+    basics: ['Trading basics.', 'New to trading? Start here. Free for everyone.'],
     app: ['Taurus on your phone.', 'Download the Android app.']
   };
   if (navigator.userAgent.includes('TaurusApp')) $('tab-app').hidden = true;
@@ -257,31 +258,13 @@
   for (const id of ['balance', 'risk-percent', 'contract', 'entry', 'stop', 'target']) $(id).addEventListener('input', calculate);
   setMarket();
 
-  // ---- checklist and journal, kept on this device under the same keys as before ----
+  // ---- checklist, kept on this device ----
   const boxes = [...document.querySelectorAll('#session-checklist input')];
   store.get('taurus-session-checklist', []).forEach((on, i) => { if (boxes[i]) boxes[i].checked = Boolean(on); });
   const updateChecklist = () => { const done = boxes.filter((b) => b.checked).length; $('checklist-status').textContent = `${done} of ${boxes.length} complete`; $('checklist-progress').value = done; store.set('taurus-session-checklist', boxes.map((b) => b.checked)); };
   boxes.forEach((b) => b.addEventListener('change', updateChecklist));
   $('checklist-reset').addEventListener('click', () => { boxes.forEach((b) => { b.checked = false; }); updateChecklist(); });
   updateChecklist();
-
-  const JOURNAL = 'taurus-public-demo-journal';
-  let entries = store.get(JOURNAL, []);
-  const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
-  function drawJournal() {
-    $('journal-count').textContent = String(entries.length).padStart(2, '0');
-    $('journal-latest').innerHTML = entries.length ? entries.slice(0, 4).map((e) => `<li><span><b>${escapeHtml(e.symbol)}</b><small>${escapeHtml((e.setup || e.note || 'No details').slice(0, 60))}</small></span><small class="end">${escapeHtml(e.date)}</small></li>`).join('') : '<li><small>Your latest trade notes appear here.</small></li>';
-    $('journal-list').innerHTML = entries.length ? '<table><thead><tr><th>Date</th><th>Symbol</th><th>Observation</th><th>Note</th><th></th></tr></thead><tbody>' + entries.map((e, i) => `<tr><td>${escapeHtml(e.date)}</td><td>${escapeHtml(e.symbol)}</td><td>${escapeHtml(e.setup || '—')}</td><td style="white-space:normal">${escapeHtml(e.note || '—')}</td><td><button class="secondary" type="button" data-delete="${i}">Delete</button></td></tr>`).join('') + '</tbody></table>' : '<p class="empty">No notes saved on this device yet.</p>';
-  }
-  $('journal-list').addEventListener('click', (e) => { const i = e.target.dataset?.delete; if (i === undefined || !confirm('Delete this note?')) return; entries.splice(Number(i), 1); store.set(JOURNAL, entries); drawJournal(); });
-  $('journal-date').value = today();
-  $('journal-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const next = [{ date: $('journal-date').value, symbol: $('journal-symbol').value.trim().toUpperCase(), setup: $('journal-setup').value.trim(), note: $('journal-note').value.trim() }, ...entries];
-    if (!store.set(JOURNAL, next)) { alert('Could not save in this browser.'); return; }
-    entries = next; drawJournal(); e.target.reset(); $('journal-date').value = today();
-  });
-  drawJournal();
 
   // Supabase puts sign-in results in the address after an email link, so leave any unknown hash alone.
   show(titles[location.hash.slice(1)] ? location.hash.slice(1) : 'overview', false);
