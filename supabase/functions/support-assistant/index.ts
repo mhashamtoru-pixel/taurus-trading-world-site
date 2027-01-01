@@ -3,7 +3,7 @@
 // It needs one secret, GEMINI_API_KEY, from https://aistudio.google.com/apikey. Never put that key in the website.
 // Limits and saved messages are handled by supabase/migrations/20270107_support_ai.sql.
 const ORIGINS = ['https://taurustradingworld.github.io', 'https://mhashamtoru-pixel.github.io', 'https://taurustradingworld.pages.dev'];
-const MODELS = [Deno.env.get('GEMINI_SUPPORT_MODEL'), 'gemini-3.8-flash', 'gemini-3.5-flash-lite'].filter(Boolean) as string[];
+const MODELS = [Deno.env.get('GEMINI_SUPPORT_MODEL'), 'gemini-3.5-flash-lite', 'gemini-3.8-flash'].filter(Boolean) as string[];
 
 const FACTS = `
 ABOUT: Taurus Trading World (TTW) is a website and Android app with live charts, market news, an economic calendar, gold rates in Pakistan, trading tools and lessons. Address: https://taurustradingworld.github.io . It is for information and education, not financial advice.
@@ -21,9 +21,10 @@ RISK: trading forex, gold and crypto with leverage is high risk and the whole de
 LEGALITY IN PAKISTAN: the State Bank of Pakistan said in 2022 (EPD Circular Letter 08) that using offshore online forex platforms, or sending them money, is not allowed for residents of Pakistan, and the SECP says online forex and CFD services need its licence. Taurus cannot give legal advice; the person should check the current rules, or ask a lawyer, before opening an account. Say this honestly whenever someone asks if it is legal, allowed, halal by law, licensed or safe in Pakistan.
 `;
 const schema = { type: 'object', properties: {
-  answer: { type: 'string', description: 'The reply to show, plain text, at most 90 words' },
+  language: { type: 'string', enum: ['Urdu in Urdu script', 'Roman Urdu', 'Hindi in Devanagari', 'English', 'other'], description: "The language and script of the person's last message" },
+  answer: { type: 'string', description: 'The reply to show, written in that same language and script, plain text, at most 90 words' },
   team: { type: 'boolean', description: 'True when a person from the team is needed' }
-}, required: ['answer', 'team'] };
+}, required: ['language', 'answer', 'team'] };
 
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get('Origin') ?? '';
@@ -65,15 +66,19 @@ Deno.serve(async (req: Request) => {
     if (!await rpc('ttw_ai_take', { p_who: member, p_guest: false })) return reply(429, { error: 'limit' });
 
     const brokers = await fetch(`${site}/rest/v1/brokers?select=name,referral_url,partner_code&is_active=eq.true&order=id`, { headers: asMember, signal: AbortSignal.timeout(10000) }).then((r) => r.ok ? r.json() : []).catch(() => []);
+    // The script is read here, so a small model cannot answer Urdu in English letters.
+    const last = context.history.at(-1)?.text ?? '';
+    const language = /[\u0600-\u06FF]/.test(last) ? 'Write the whole reply in Urdu, in Urdu script.' : /[\u0900-\u097F]/.test(last) ? 'Write the whole reply in Hindi, in Devanagari script.'
+      : 'The last message is in Latin letters. If it is an English sentence, reply in English. If it is Urdu or Hindi written in Latin letters, reply in Roman Urdu.';
     const system = `You are the AI assistant in the message box of Taurus Trading World. Answer questions about the site using only the facts below.
 ${FACTS}
 BROKERS LISTED NOW: ${brokers.map((b: { name: string; referral_url: string; partner_code: string }) => `${b.name}${b.referral_url ? `, link ${b.referral_url}` : ''}${b.partner_code ? `, partner code ${b.partner_code}` : ''}`).join('; ') || 'see the Join VIP page'}.
 THE PERSON: signed in, VIP is ${context.vip ? 'on' : 'off'}, latest VIP request: ${context.request ?? 'none sent'}.
 
 Rules:
-- Reply in the language and script of the person's last message: Urdu script, Roman Urdu, Hindi or English. Simple, warm, short: two to four sentences, or short numbered steps. Plain text, no markdown.
+- ${language} Simple, warm, short: two to four sentences, or short numbered steps. Plain text, no markdown.
 - If the facts do not answer it, do not guess. Say you are not sure and set "team" to true. Also set "team" to true for a complaint, a payment or account problem, a VIP request that is waiting or rejected, or when they ask for a person.
-- When "team" is true, tell them the TTW Team will reply in this same chat. Never promise a time.
+- When "team" is true, tell them the TTW Team will reply in this same chat. Never say when, not even "soon".
 - Never tell anyone to buy or sell, never give a price target or a prediction, and never say profit is certain. You cannot approve VIP or change an account.
 - Never ask for a password, a card number or a code. If someone sends one, tell them to change it and not to share it.
 - If asked, say plainly that you are an AI.
@@ -87,8 +92,8 @@ Rules:
     for (const model of MODELS) {
       try {
         const ask = (shape: unknown) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-          method: 'POST', signal: AbortSignal.timeout(20000), headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ systemInstruction: { parts: [{ text: `${system}\nReply with JSON only: {"answer": "...", "team": true or false}` }] }, contents, generationConfig: shape })
+          method: 'POST', signal: AbortSignal.timeout(18000), headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: `${system}\nReply with JSON only: {"language": "...", "answer": "...", "team": true or false}` }] }, contents, generationConfig: shape })
         });
         let r = await ask({ responseMimeType: 'application/json', responseJsonSchema: schema });
         if (r.status === 400) { console.error('gemini shape refused', model, (await r.text()).slice(0, 300)); r = await ask({}); }
