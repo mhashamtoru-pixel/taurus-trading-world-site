@@ -176,6 +176,9 @@ details.admin-only{border-radius:14px;background:var(--well);margin-bottom:16px}
 [lang=ur],[lang=ur] body{font-family:Archivo,"Noto Naskh Arabic",system-ui,sans-serif}html[lang=ur] body{line-height:1.75}html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3,html[lang=ur] .hero h1{letter-spacing:0;line-height:1.5}html[lang=ur] .hero h1{line-height:1.35}html[lang=ur] .track span{line-height:30px}html[lang=ur] .band .count,html[lang=ur] .fed-count{font-size:34px;line-height:1.4;letter-spacing:0}
 [dir=rtl] .hero{background-position:left center}[dir=rtl] .hero.live{background:radial-gradient(55% 90% at 26% 58%,#28548f,transparent 72%),linear-gradient(240deg,#0d2140,#102a50)}.widget,#advanced-chart{direction:ltr}
 
+/* get the app */
+#panel-app .steps li{margin:11px 0}#panel-app h3{margin:16px 0 0;font-size:17px}#panel-app h3+p{margin:4px 0 0}.share{width:22px;height:22px;vertical-align:-5px;color:var(--link)}
+
 /* new app version */
 .app-update{margin:0 0 16px;padding:16px 18px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line)}.app-update[hidden]{display:none}.app-update .primary{display:table;margin-top:12px}.app-update p:empty,.push-row p:empty{display:none}.app-update p{margin:10px 0 0}.push-row{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.push-row[hidden]{display:none}.bell .push-row button{text-align:center;font-weight:700;color:var(--link)}.push-row p{margin:8px 2px 0}
 

@@ -174,9 +174,7 @@ Message the TTW Team|TTW ٹیم کو میسج کریں
 Taurus for Android|اینڈرائیڈ کے لیے ٹورس
 The same charts, news, tools and VIP area, one tap from your home screen. Needs Android 7.0 or newer.|یہی چارٹ، خبریں، ٹولز اور VIP، آپ کے فون پر۔ اینڈرائیڈ 7.0 یا نیا چاہیے۔
 Download the app|ایپ ڈاؤن لوڈ کریں
-Open the downloaded file on your phone.|ڈاؤن لوڈ ہوئی فائل فون پر کھولیں۔
 If Android asks, allow your browser to install apps.|فون پوچھے تو براؤزر کو ایپ انسٹال کرنے کی اجازت دیں۔
-Tap Install, then open Taurus.|Install دبائیں، پھر ٹورس کھولیں۔
 Only install the app from this site.|ایپ صرف اسی سائٹ سے لیں۔
 Live market charts|لائیو مارکیٹ چارٹ
 Interactive chart and selected-symbol stats are supplied by TradingView. Chart refresh follows the provider feed.|چارٹ TradingView سے آتا ہے۔
@@ -267,11 +265,28 @@ Notifications could not be turned on. Check your connection and try again.|اط�
 Notifications are blocked for Taurus. Allow them in the settings of your phone or browser.|ٹورس کی اطلاعیں بند کی ہوئی ہیں۔ فون یا براؤزر کی سیٹنگ میں اجازت دیں۔
 Taurus for iPhone|آئی فون کے لیے ٹورس
 Free, with no App Store. Taurus gets its own icon, opens in full screen and can send you notifications. Needs iOS 16.4 or newer.|مفت، App Store کے بغیر۔ ٹورس کا اپنا آئیکن بنتا ہے، پوری اسکرین پر کھلتا ہے اور اطلاعیں بھیج سکتا ہے۔ iOS 16.4 یا اس سے نیا چاہیے۔
-Open this site in Safari:|یہ سائٹ Safari میں کھولیں:
-Tap the Share button, the square with an arrow.|Share کا بٹن دبائیں، تیر والا چوکور نشان۔
-Tap Add to Home Screen, then Add. If you see Open as Web App, keep it on.|Add to Home Screen دبائیں، پھر Add۔ اگر Open as Web App لکھا آئے تو اسے آن رہنے دیں۔
-Open Taurus from its new icon and sign in there once.|ٹورس کو نئے آئیکن سے کھولیں اور وہاں ایک بار سائن اِن کریں۔
-Tap Turn on notifications, then Allow.|"اطلاعیں چالو کریں" دبائیں، پھر Allow۔
+Tap Download the app. Your phone may warn that this kind of file can be harmful. It says this for every app from outside the Play Store. Tap Download anyway.|ایپ ڈاؤن لوڈ کریں دبائیں۔ فون کہہ سکتا ہے کہ ایسی فائل نقصان دہ ہو سکتی ہے۔ Play Store سے باہر کی ہر ایپ پر یہی لکھا آتا ہے۔ Download anyway دبائیں۔
+When it has downloaded, tap Open. If you do not see it, open the Files app, then Downloads, and tap taurus-trading.apk.|ڈاؤن لوڈ ہو جائے تو Open دبائیں۔ نظر نہ آئے تو Files ایپ کھولیں، پھر Downloads، اور taurus-trading.apk دبائیں۔
+If the phone says it is not allowed to install apps from here, tap Settings, turn on Allow from this source, then go back.|اگر فون کہے کہ یہاں سے ایپ انسٹال کرنے کی اجازت نہیں، تو Settings دبائیں، Allow from this source آن کریں، اور واپس آ جائیں۔
+Tap Install. If you already have Taurus, tap Update. Do not delete the old app first, and you stay signed in.|Install دبائیں۔ ٹورس پہلے سے ہے تو Update دبائیں۔ پرانی ایپ پہلے نہ مٹائیں، آپ کا لاگ اِن رہے گا۔
+Open Taurus. When it asks to send notifications, tap Allow.|ٹورس کھولیں۔ جب اطلاعیں بھیجنے کا پوچھے تو Allow دبائیں۔
+Sign in with your email, so messages and VIP signals reach this phone too.|اپنی ای میل سے سائن اِن کریں، تاکہ میسج اور VIP سگنل بھی اس فون پر آئیں۔
+Open the Safari browser and go to:|Safari براؤزر کھولیں اور یہ پتہ لکھیں:
+Tap the Share button, a square with an arrow pointing up. On newer iPhones, tap the three dots first and then Share.|Share کا بٹن دبائیں، چوکور جس سے تیر اوپر نکل رہا ہے۔ نئے iPhone میں پہلے تین نقطے دبائیں، پھر Share۔
+Scroll down the list and tap Add to Home Screen. If it is not there, tap More or Edit Actions at the end of the list.|فہرست میں نیچے جائیں اور Add to Home Screen دبائیں۔ نظر نہ آئے تو فہرست کے آخر میں More یا Edit Actions دبائیں۔
+If you see Open as Web App, keep it on. Then tap Add at the top.|اگر Open as Web App لکھا آئے تو اسے آن رہنے دیں۔ پھر اوپر Add دبائیں۔
+Close Safari. The Taurus icon is now on your home screen with your other apps. Open it from there.|Safari بند کر دیں۔ ٹورس کا آئیکن اب ہوم اسکرین پر باقی ایپوں کے ساتھ ہے۔ اسے وہیں سے کھولیں۔
+Sign in once inside it, even if you were signed in on Safari. The two are separate.|اس کے اندر ایک بار سائن اِن کریں، چاہے Safari میں پہلے سے ہوں۔ دونوں الگ ہیں۔
+At the top of Home, tap Turn on notifications, then Allow.|ہوم پر سب سے اوپر "اطلاعیں چالو کریں" دبائیں، پھر Allow۔
+If something does not work|اگر کچھ نہ چلے
+No notifications on Android?|اینڈرائیڈ پر اطلاع نہیں آ رہی؟
+No notifications on iPhone?|آئی فون پر اطلاع نہیں آ رہی؟
+The file does not open on iPhone?|فائل آئی فون پر نہیں کھل رہی؟
+Which notifications will I get?|کون سی اطلاعیں آئیں گی؟
+Open your phone's Settings, then Apps, then Taurus Trading, then Notifications, and turn them on. In Battery, choose Unrestricted.|فون کی Settings کھولیں، پھر Apps، پھر Taurus Trading، پھر Notifications، اور آن کر دیں۔ Battery میں Unrestricted چنیں۔
+They come only when Taurus is opened from its home screen icon, not in Safari. Then check Settings, Notifications, Taurus.|اطلاعیں تبھی آتی ہیں جب ٹورس کو Safari کے بجائے ہوم اسکرین کے آئیکن سے کھول کر چالو کیا ہو۔ پھر Settings، Notifications، Taurus میں بھی دیکھ لیں۔
+The download file is only for Android. On an iPhone use the iPhone steps.|ڈاؤن لوڈ والی فائل صرف اینڈرائیڈ کے لیے ہے۔ آئی فون پر آئی فون والا طریقہ استعمال کریں۔
+Everyone gets Taurus announcements. Signed-in members also get replies from the TTW Team and news about their VIP request. VIP members also get new signals, lessons and challenges.|ٹورس کے اعلان سب کو آتے ہیں۔ سائن اِن ممبروں کو TTW ٹیم کے جواب اور اپنی VIP درخواست کی خبر بھی آتی ہے۔ VIP ممبروں کو نئے سگنل، لیسن اور چیلنج بھی۔
 Quick answers|فوری جواب
 Automatic answer|خودکار جواب
 AI assistant|AI مددگار
