@@ -1,0 +1,27 @@
+# Collects headlines for the Trump news and Fed watch pages and stores them on the news-data branch.
+name: Headlines
+on:
+  schedule:
+    - cron: "7,27,47 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/fetch_news.py, .github/workflows/news.yml]
+permissions:
+  contents: write
+concurrency: headlines
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/fetch_news.py /tmp/news.json
+      - name: Store on the news-data branch
+        run: |
+          git checkout --orphan news-data
+          git rm -rfq .
+          cp /tmp/news.json news.json
+          git add news.json
+          git -c user.name=headlines -c user.email=headlines@users.noreply.github.com commit -qm "Headlines"
+          git push -fq origin news-data
