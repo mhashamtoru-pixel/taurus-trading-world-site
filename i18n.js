@@ -320,6 +320,9 @@ Page|صفحہ
 Live chart|لائیو چارٹ
 This did not load. Check your connection and refresh, or|یہ نہیں کھلا۔ انٹرنیٹ دیکھ کر ریفریش کریں، یا
 open TradingView|TradingView کھولیں
+Medium and low|درمیانی اور چھوٹی
+two bars can move the market, one bar rarely does|دو لکیریں مارکیٹ ہلا سکتی ہیں، ایک لکیر کم ہی ہلاتی ہے
+Red with three bars is big news. Yellow with two bars is medium, with one bar small.|تین لکیروں والی لال خبر بڑی ہے۔ دو لکیروں والی پیلی درمیانی ہے، اور ایک لکیر والی چھوٹی۔
 Trading basics|ٹریڈنگ کی بنیاد
 Trading basics.|ٹریڈنگ کی بنیاد۔
 New to trading? Start here. Free for everyone.|نئے ہیں؟ یہاں سے شروع کریں۔ سب کے لیے مفت۔
