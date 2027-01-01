@@ -125,6 +125,7 @@
     for (const b of parents) { const here = Boolean($(b.getAttribute('aria-controls')).querySelector('[aria-current]')); b.classList.toggle('here', here); if (here) openGroup(b, true); }
     closeMenu();
     $('page-head').hidden = page === 'overview';
+    const tab = $(`tab-${page}`), icon = (tab.closest('.nav-group') || tab).querySelector('svg'); $('page-icon').replaceChildren(icon.cloneNode(true));
     [$('page-title').textContent, $('page-subtitle').textContent] = titles[page];
     if (page === 'overview') startScene();
     current = page; mountPage(page);
