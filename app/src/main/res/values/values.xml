@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Taurus Trading</string>
+  <string name="site_url" translatable="false">https://mhashamtoru-pixel.github.io/taurus-trading-world-site/</string>
+  <string name="channel_name">Signals, messages and news</string>
+  <!-- Public Firebase app settings (Firebase > Project settings > Your apps). They are not passwords. -->
+  <string name="google_app_id" translatable="false">0</string>
+  <string name="gcm_defaultSenderId" translatable="false">0</string>
+  <string name="google_api_key" translatable="false">0</string>
+  <string name="project_id" translatable="false">taurus</string>
+  <color name="gold">#dbab49</color>
+  <color name="navy">#14120f</color>
+  <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <item name="android:colorPrimary">@color/navy</item>
+    <item name="android:colorPrimaryDark">@color/navy</item>
+    <item name="android:colorAccent">#347b73</item>
+    <item name="android:statusBarColor">@color/navy</item>
+    <item name="android:windowBackground">@color/navy</item>
+  </style>
+</resources>

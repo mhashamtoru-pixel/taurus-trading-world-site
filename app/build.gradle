@@ -1,0 +1,10 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.taurustrading.world'
+    compileSdk 35
+    defaultConfig { applicationId 'com.taurustrading.world'; minSdk 24; targetSdk 34; versionCode 6; versionName '1.6' }
+    buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt') } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    lint { abortOnError false; checkReleaseBuilds false }
+}
+dependencies { implementation 'com.google.firebase:firebase-messaging:24.1.0' }
