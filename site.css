@@ -146,6 +146,9 @@ details.admin-only{border-radius:14px;background:var(--well);margin-bottom:16px}
 @media(max-width:860px){.cal-head{flex-wrap:wrap;gap:3px 14px;padding:9px 12px;font-size:13px}.cal-head span,.cal-head .grow,.cal-head .grow~span{min-width:0;flex:0 0 auto}.cal-key{grid-template-columns:1fr 1fr}}
 .w6 .cal-head{gap:8px;font-size:13px}.w6 .cal-head span,.w6 .cal-head .grow~span{min-width:0}
 
+.more-videos{margin-top:22px}.more-videos:empty{display:none}.lesson-langs{display:flex;gap:6px;margin-top:10px}.lesson-langs button{border:0;border-radius:9px;background:var(--well);color:var(--muted);padding:6px 13px;font-size:14px;font-weight:650;cursor:pointer}.lesson-langs button[aria-pressed=true]{background:#f3dca5;color:#1e1504}
+.soon{display:grid;place-content:center;justify-items:center;gap:6px;aspect-ratio:16/9;border-radius:14px;padding:16px;text-align:center;color:#fff;background:linear-gradient(125deg,var(--night2),var(--night))}.soon b{font-size:20px;color:#f3cf85}
+
 /* bell, search, Urdu */
 .icon-button{position:relative;flex:none}.icon-button.lang{width:auto;padding:0 13px;font-weight:600}.icon-button .badge{font-style:normal;top:-6px;right:-6px}
 .bell{position:fixed;z-index:24;top:82px;inset-inline-end:14px;width:min(400px,calc(100vw - 20px));max-height:70vh;overflow-y:auto;border-radius:20px;padding:16px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 30px 60px -12px #0d1b2e80}.bell h2{font-size:18px;margin-bottom:8px}

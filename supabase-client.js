@@ -28,7 +28,7 @@
     currentUser = null; profile = null; signals = []; signalsList.replaceChildren(); $('vip-performance-list').replaceChildren(); $('admin-user-list').replaceChildren(); $('request-list').replaceChildren();
     $('account-label').textContent = ''; $('signin-button').hidden = false; $('signout-button').hidden = true;
     $('vip-locked').hidden = false; $('vip-content').hidden = true; $('vip-invite').hidden = false;
-    $('tab-admin').hidden = true; document.querySelectorAll('.admin-only').forEach((el) => { el.hidden = true; }); for (const id of ['vip-update-list', 'vip-video-list', 'challenge-list']) $(id).replaceChildren();
+    $('tab-admin').hidden = true; document.querySelectorAll('.admin-only').forEach((el) => { el.hidden = true; }); for (const id of ['vip-update-list', 'vip-video-list', 'challenge-list', 'lesson-list']) $(id).replaceChildren();
     $('home-report').hidden = true; $('home-report-body').replaceChildren();
     resetChat(); loadNotices();
     renderClaims([]);
@@ -478,8 +478,31 @@
   const outLink = (label, url) => { const a = node('a', label, 'secondary'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
   const removeRow = (table, id, what) => press('Delete', 'secondary', async () => { if (!confirm(`Delete ${what}?`)) return; const { error } = await client.from(table).delete().eq('id', id); if (error) alert(error.message); await loadRooms(); });
 
+  // The Taurus course on YouTube, in learning order. A lesson with `from` opens by itself when YouTube publishes it.
+  const LESSONS = [
+    { title: 'Price action for beginners', about: 'Candles, market structure and managing risk, in 8 parts.', en: 'rJuXCL5LmDo', ur: 'efGOfNgy-K0' },
+    { title: 'Liquidity and stop hunts', about: 'Why price hits your stop loss and then turns, and how to plan for it.', en: 'rQYL6zUpLJo', ur: '2sqZIj6R9Fw' },
+    { title: 'Order blocks', about: 'What an order block is, how to mark it and when it fails.', en: 'k4bLEzZBC18', ur: 'dyzx7SkJ-Xc', from: '2027-01-02T05:02:00Z' },
+    { title: 'Fair value gap (FVG)', about: 'How to mark the gap, and whether price always respects it.', en: 'iX8wMEzxg7s', ur: 'YG0LiLQYtns', from: '2027-01-03T05:02:00Z' },
+    { title: 'Fibonacci retracement', about: 'Every level from 23.6 to 78.6, the golden zone and extensions.', en: '8qbAIEwIqJc', ur: 'jL6SDyyt5wY', from: '2027-01-04T05:02:00Z' }
+  ];
+  const player = (id, title) => { const f = node('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0`; f.title = title; f.loading = 'lazy'; f.allow = 'encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; return f; };
+  function drawLessons() {
+    const host = $('lesson-list'), open = LESSONS.filter((l) => !l.from || Date.parse(l.from) <= Date.now()).length;
+    if (host.dataset.open === String(open) && host.childElementCount) return; // Do not interrupt a video that is playing.
+    host.dataset.open = open;
+    host.replaceChildren(...LESSONS.map((l) => {
+      const card = node('article', '', 'video'), stage = node('div');
+      if (l.from && Date.parse(l.from) > Date.now()) { const soon = node('div', '', 'soon'); soon.append(node('b', 'Coming soon'), node('span', new Date(l.from).toLocaleString(document.documentElement.lang === 'ur' ? 'ur-PK-u-nu-latn' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }))); stage.append(soon); card.append(stage, node('h3', l.title), node('p', l.about, 'muted')); return card; }
+      const langs = node('div', '', 'lesson-langs'), play = (lang) => { stage.replaceChildren(player(l[lang], l.title)); for (const b of langs.children) b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); };
+      for (const [lang, label] of [['ur', 'اردو'], ['en', 'English']]) { const b = press(label, '', () => play(lang)); b.dataset.lang = lang; langs.append(b); }
+      play(document.documentElement.lang === 'ur' ? 'ur' : 'en'); card.append(stage, node('h3', l.title), node('p', l.about, 'muted'), langs); return card;
+    }));
+  }
+
   async function loadRooms() {
     if (!profile || !(profile.is_admin || profile.vip_access)) return;
+    drawLessons();
     const [posts, challenges, updates] = await Promise.all([
       client.from('vip_posts').select('*').order('id', { ascending: false }).limit(100),
       client.from('challenges').select('*').order('id', { ascending: false }).limit(30),
@@ -495,9 +518,9 @@
     }) : [node('p', 'No announcements yet.', 'empty')]));
     $('vip-video-list').replaceChildren(...(videos.length ? videos.map((p) => {
       const card = node('article', '', 'video'), id = youtubeId(p.url);
-      if (id) { const f = node('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${id}`; f.title = p.title; f.loading = 'lazy'; f.allow = 'encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; card.append(f); }
+      if (id) card.append(player(id, p.title));
       card.append(node('h3', p.title)); if (p.body) card.append(node('p', p.body, 'muted')); if (!id && safeUrl(p.url)) card.append(outLink('Watch', safeUrl(p.url))); if (profile.is_admin) card.append(removeRow('vip_posts', p.id, `“${p.title}”`)); return card;
-    }) : [node('p', 'No videos yet.', 'empty')]));
+    }) : []));
     $('challenge-list').replaceChildren(...(challenges.data.length ? challenges.data.map((c) => {
       const log = updates.data.filter((u) => u.challenge_id === c.id), start = Number(c.start_balance), goal = Number(c.target_balance), balance = log.length ? Number(log[0].balance) : start;
       const done = Math.max(0, Math.min(100, (balance - start) / (goal - start) * 100)), down = balance < start, change = (balance - start) / start * 100;

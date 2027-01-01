@@ -9,7 +9,7 @@
   <link rel="icon" href="taurus-logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Noto+Naskh+Arabic:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=6">
+  <link rel="stylesheet" href="site.css?v=7">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('taurus-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
@@ -114,7 +114,8 @@
           </div>
           <div id="vip-panel-videos" data-vip-view="videos" hidden>
             <details class="admin-only" hidden><summary>Add a video</summary><form id="vip-video-form"><label class="field">Title<input name="title" maxlength="140" required></label><label class="field">YouTube link<input name="url" type="url" pattern="https://.+" placeholder="https://www.youtube.com/watch?v=" required></label><label class="field">What it covers (optional)<textarea name="body" maxlength="4000"></textarea></label><button class="primary" type="submit">Add video</button><p class="file-hint" role="status">Set the video to Unlisted on YouTube so only people with the link can see it.</p></form></details>
-            <div id="vip-video-list" class="videos"></div>
+            <div id="lesson-list" class="videos"></div>
+            <div id="vip-video-list" class="videos more-videos"></div>
           </div>
           <div id="vip-panel-signals" data-vip-view="signals" hidden>
             <h2 class="section-title" id="vip-create-title" hidden>Create a signal post</h2>
@@ -325,9 +326,9 @@
       <button type="button" id="menu-button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     </nav>
   </div>
-  <script src="i18n.js?v=6"></script>
-  <script src="site.js?v=6"></script>
+  <script src="i18n.js?v=7"></script>
+  <script src="site.js?v=7"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
-  <script src="supabase-client.js?v=6" defer></script>
+  <script src="supabase-client.js?v=7" defer></script>
 </body>
 </html>

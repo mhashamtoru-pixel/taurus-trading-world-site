@@ -231,7 +231,17 @@ Delete|ہٹائیں
 Observation|مشاہدہ
 Note|نوٹ
 No announcements yet.|ابھی کوئی اعلان نہیں۔
-No videos yet.|ابھی کوئی ویڈیو نہیں۔
+Coming soon|جلد آ رہی ہے
+Price action for beginners|پرائس ایکشن، شروع سے
+Candles, market structure and managing risk, in 8 parts.|کینڈل، مارکیٹ کی ساخت اور خطرہ سنبھالنا، 8 حصوں میں۔
+Liquidity and stop hunts|لیکویڈیٹی اور اسٹاپ ہنٹ
+Why price hits your stop loss and then turns, and how to plan for it.|قیمت اسٹاپ لاس کو لگ کر واپس کیوں مڑتی ہے، اور اس کا پلان کیسے بنائیں۔
+Order blocks|آرڈر بلاک
+What an order block is, how to mark it and when it fails.|آرڈر بلاک کیا ہے، چارٹ پر کیسے لگائیں اور کب فیل ہوتا ہے۔
+Fair value gap (FVG)|فیئر ویلیو گیپ (FVG)
+How to mark the gap, and whether price always respects it.|گیپ کیسے لگائیں، اور کیا قیمت ہمیشہ وہاں سے مڑتی ہے۔
+Fibonacci retracement|فبوناچی
+Every level from 23.6 to 78.6, the golden zone and extensions.|23.6 سے 78.6 تک ہر لیول، گولڈن زون اور ایکسٹینشن۔
 No challenge is running yet.|ابھی کوئی چیلنج نہیں چل رہا۔
 Join on Zoom|Zoom پر آئیں
 Open link|لنک کھولیں
