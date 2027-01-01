@@ -557,8 +557,8 @@
   roomForm('challenge-form', 'challenges', (v) => Number(v.target_balance) > Number(v.start_balance) ? { ...v, start_balance: Number(v.start_balance), target_balance: Number(v.target_balance) } : 'The target must be higher than the starting balance.');
 
   // ---- Messages: each member has one private conversation with the admins (supabase/migrations/20270103_vip_rooms.sql) ----
-  // The AI assistant answers first once it is switched on (README: Support assistant). Ready answers work without it.
-  const ASSISTANT_READY = false;
+  // The AI assistant answers members first (README: Support assistant). Set this to false to switch it off; ready answers work without it.
+  const ASSISTANT_READY = true;
   let assistant = ASSISTANT_READY; try { if (localStorage.getItem('taurus-assistant-test') === '1') assistant = true; } catch { /* not testing */ }
   const READY_ANSWERS = [
     ['How do I get VIP?', 'Open a trading account with a listed broker through the Taurus link, create an account here, then send your trading account number on the Join VIP page. The team checks it and unlocks VIP.'],
