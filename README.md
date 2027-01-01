@@ -1,19 +1,17 @@
-# TAURUS TRADING WORLD — Public Static Site
+# Taurus Trading World
 
-This folder contains the public static site published with GitHub Pages. Member sign-in and private VIP content use the connected Supabase project; the page itself remains static and has no broker account connection.
+Static site published with GitHub Pages from `main`. Sign-in and VIP data use Supabase, and row-level security decides who can read what.
 
-- The market pulse and interactive charts use free TradingView widgets. Their available symbols and update timing depend on the provider and market; some feeds may be delayed or unavailable.
-- Visitors must sign in with a confirmed email account before entering the site. New accounts can use regular tabs. Admins can grant or remove VIP access in the VIP Admin section.
-- Admins publish shared VIP signals with images or documents and record signal outcomes. VIP members can view these posts, attachments, and the shared performance summary. Access is enforced by Supabase row-level security and private storage policies.
-- Signal content is user-provided and should be educational. It is not verified or financial advice.
-- The risk calculator is hypothetical.
-- Journal notes are stored in the visitor's browser only.
-- Journals and checklist state stay in the visitor's browser. Supabase stores account profiles and VIP posts/files.
-- VIP performance shows estimated pips and USD P/L from each signal's entry, target, stop, and admin-recorded outcome. Its starting balance is 1,000 USDT; it is an illustrative tracker, not an account balance.
-- The News tab opens Forex Factory's live calendar and news pages at their source. It does not copy or store Forex Factory's calendar data.
+- **Everyone:** charts, quotes, news, economic calendar, sessions, lot size calculator, journal (kept on the visitor's device), app download.
+- **VIP:** signals, attachments and performance. Given by an admin, or by approving a referral request.
+- **Admin (VIP signals > Admin):** VIP requests, referral list, broker links, public updates, member access.
 
-The widgets load from TradingView, so visitors need an internet connection and the provider must be reachable for quote and chart updates.
+## Set up the referral features
 
-The Supabase schema and first-admin instructions are kept in the project folder's `supabase/` directory.
+Run `supabase/migrations/20270101_referral_vip.sql` once in the Supabase SQL editor. It only adds tables and functions. Then open the Admin tab and save your referral links.
 
-To publish, place the contents of this folder at the root of a public GitHub repository and enable Pages from the `main` branch and `/(root)` source.
+A match with the referral list shows that the account is in your list, not that the member owns it. Question anything that looks odd.
+
+## Files
+
+`index.html` page, `site.js` public tools, `supabase-client.js` sign-in, VIP and admin, `taurus-trading.apk` Android app that opens this site. Site changes appear in the app without a new APK. Never upload the app signing key or a Supabase secret key here.

@@ -21,11 +21,22 @@
 
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const setMessage = (text) => { authMessage.textContent = text || ''; };
-  const showAuth = (message = '') => { currentUser = null; profile = null; passwordRecovery = false; $('auth-form').hidden = false; $('recovery-form').hidden = true; shell.hidden = true; authScreen.hidden = false; setMessage(message); };
-  const showApp = () => { authScreen.hidden = true; shell.hidden = false; $('account-label').textContent = currentUser.email || 'Signed in'; };
+  // The site is public. The sign-in screen opens only when a visitor asks for it.
+  const openAuth = (message = '') => { $('auth-form').hidden = false; $('recovery-form').hidden = true; shell.hidden = true; authScreen.hidden = false; setMessage(message); window.scrollTo(0, 0); };
+  const closeAuth = () => { authScreen.hidden = true; shell.hidden = false; setMessage(''); };
+  const showGuest = () => {
+    currentUser = null; profile = null; signals = []; signalsList.replaceChildren(); $('vip-performance-list').replaceChildren(); $('admin-user-list').replaceChildren(); $('request-list').replaceChildren();
+    $('account-label').textContent = ''; $('signin-button').hidden = false; $('signout-button').hidden = true;
+    $('vip-locked').hidden = false; $('vip-content').hidden = true; $('vip-invite').hidden = false;
+    renderClaims([]);
+  };
+
+  $('auth-back').addEventListener('click', closeAuth);
+  for (const id of ['signin-button', 'claim-signin-button']) $(id).addEventListener('click', () => openAuth());
 
   if (!client) {
     setMessage('Sign-in could not start. Refresh this page and check your connection.');
+    $('broker-list').innerHTML = '<p class="empty">Brokers could not load. Check your connection and refresh.</p>';
     return;
   }
 
@@ -68,22 +79,23 @@
     await syncSession(data.session);
   });
 
-  $('signout-button').addEventListener('click', async () => { await client.auth.signOut(); showAuth('You are signed out.'); });
+  $('signout-button').addEventListener('click', async () => { await client.auth.signOut(); showGuest(); });
 
   async function loadProfile(user) {
     const { data, error } = await client.from('profiles').select('user_id,email,is_admin,vip_access,created_at').eq('user_id', user.id).single();
     if (error) throw error;
     profile = data;
-    showApp();
+    closeAuth();
+    $('account-label').textContent = `${user.email || 'Signed in'}${data.is_admin ? ' · Admin' : data.vip_access ? ' · VIP' : ''}`; $('signin-button').hidden = true;
     const isVip = Boolean(data.is_admin || data.vip_access);
     $('vip-locked').hidden = isVip;
     $('vip-content').hidden = !isVip;
     $('vip-tab-admin').hidden = !data.is_admin;
-    $('vip-signal-form').hidden = !data.is_admin;
+    $('vip-signal-form').hidden = !data.is_admin; $('vip-create-title').hidden = !data.is_admin;
+    $('vip-invite').hidden = isVip;
     $('signout-button').hidden = false;
-    if (!isVip) $('vip-locked').setAttribute('aria-live', 'polite');
     if (isVip) await loadPerformanceSettings();
-    await loadSignals();
+    await Promise.all([loadSignals(), loadCommunity()]);
   }
 
   $('tab-vip').addEventListener('click', () => {
@@ -116,7 +128,9 @@
     return { pips, usd: Number.isFinite(usdPerPip) && usdPerPip >= 0 ? pips * usdPerPip : null };
   }
 
+  let renderRun = 0;
   async function renderSignals() {
+    const run = ++renderRun; // A newer render cancels this one, so cards are never listed twice.
     signalsList.replaceChildren();
     if (!signals.length) signalsList.innerHTML = '<p class="empty">No VIP signals have been posted yet.</p>';
     const reviewed = signals.filter((s) => s.outcome !== 'Pending');
@@ -150,6 +164,7 @@
       const fileWrap = document.createElement('div'); fileWrap.className = 'upload-files';
       for (const file of signal.vip_signal_files || []) {
         const { data, error } = await client.storage.from(BUCKET).createSignedUrl(file.object_path, 600);
+        if (run !== renderRun) return;
         if (error || !data?.signedUrl) continue;
         const link = document.createElement('a'); link.className = 'upload-file'; link.href = data.signedUrl; link.target = '_blank'; link.rel = 'noopener'; link.textContent = `${file.file_name} · ${Math.max(1, Math.round(file.size_bytes / 1024))} KB`; fileWrap.append(link);
         if ((file.content_type || '').startsWith('image/')) { const img = document.createElement('img'); img.className = 'upload-preview'; img.src = data.signedUrl; img.alt = `Preview: ${file.file_name}`; card.append(img); }
@@ -164,6 +179,7 @@
         remove.addEventListener('click', async () => { if (!confirm('Remove this signal and its attached files?')) return; const paths = (signal.vip_signal_files || []).map((f) => f.object_path); if (paths.length) { const { error: storageError } = await client.storage.from(BUCKET).remove(paths); if (storageError) { alert(`Could not remove attached files: ${storageError.message}`); return; } } const { error } = await client.from('vip_signals').delete().eq('id', signal.id); if (error) alert(`Could not remove signal: ${error.message}`); await loadSignals(); });
         actions.append(status, remove); card.append(actions);
       }
+      if (run !== renderRun) return;
       signalsList.append(card);
     }
   }
@@ -202,7 +218,7 @@
 
   async function loadAdminUsers() {
     if (!profile?.is_admin) return;
-    await loadPerformanceSettings();
+    await Promise.all([loadPerformanceSettings(), loadCommunity()]);
     const host = $('admin-user-list'); host.innerHTML = '<p class="empty">Loading members…</p>';
     const { data, error } = await client.from('profiles').select('user_id,email,is_admin,vip_access,created_at').order('created_at', { ascending: true });
     if (error) { host.innerHTML = `<p class="empty">Could not load members: ${escapeHtml(error.message)}</p>`; return; }
@@ -243,12 +259,185 @@
     message.textContent = 'Starting balance saved.';
   });
 
+  let syncing = null;
   async function syncSession(session) {
-    if (!session?.user) { showAuth(); return; }
+    if (!session?.user) { showGuest(); return; }
+    if (profile && currentUser?.id === session.user.id) return; // Token refreshes do not need a reload.
+    if (syncing === session.user.id) return;
+    syncing = session.user.id;
     currentUser = session.user;
     try { await loadProfile(currentUser); }
-    catch (error) { showAuth(`Could not load your access profile: ${error.message}. Ask the site admin to check the Supabase setup.`); }
+    catch (error) { showGuest(); openAuth(`Could not load your access profile: ${error.message}. Ask the site admin to check the Supabase setup.`); }
+    finally { syncing = null; }
   }
+
+  // ---- Brokers, VIP requests, referral lists and public updates (supabase/migrations/20270101_referral_vip.sql) ----
+  let brokers = [];
+  const say = (id, text) => { $(id).textContent = text; };
+  const friendly = (error) => error.code === '23505' ? 'That entry already exists.' : error.message;
+  const safeUrl = (value) => { try { const u = new URL(value); return u.protocol === 'https:' ? u.href : ''; } catch { return ''; } };
+  const node = (tag, text, className) => { const el = document.createElement(tag); if (text) el.textContent = text; if (className) el.className = className; return el; };
+
+  async function loadPublic() {
+    const [brokerResult, postResult] = await Promise.all([
+      client.from('brokers').select('id,name,referral_url,partner_code,is_active').order('id'),
+      client.from('announcements').select('id,title,body,created_at').order('id', { ascending: false }).limit(20)
+    ]);
+    $('community-setup').hidden = !brokerResult.error;
+    if (brokerResult.error) say('community-setup', `Referral features are not set up yet. Run supabase/migrations/20270101_referral_vip.sql in the Supabase SQL editor. (${brokerResult.error.message})`);
+    brokers = brokerResult.data || [];
+    renderBrokers();
+    renderPosts(postResult.data || []);
+  }
+
+  function renderBrokers() {
+    const open = brokers.filter((b) => b.is_active);
+    const host = $('broker-list'); host.replaceChildren();
+    if (!open.length) host.append(node('p', 'Broker links are being added. Please check back soon.', 'empty'));
+    for (const b of open) {
+      const row = node('div', '', 'broker'), info = node('div');
+      info.append(node('h3', b.name));
+      const url = safeUrl(b.referral_url);
+      if (b.partner_code) info.append(node('p', `Partner code: ${b.partner_code}`, 'muted'));
+      if (!url && !b.partner_code) info.append(node('p', 'The referral link has not been added yet.', 'muted'));
+      row.append(info);
+      if (url) { const a = node('a', `Open a ${b.name} account`, 'primary'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer sponsored'; row.append(a); }
+      host.append(row);
+    }
+    for (const [id, list] of [['claim-broker', open], ['referral-broker', brokers]]) {
+      const kept = $(id).value; $(id).replaceChildren(...list.map((b) => new Option(b.name, b.id))); if (list.some((b) => String(b.id) === kept)) $(id).value = kept;
+    }
+  }
+
+  function renderPosts(posts) {
+    for (const panel of document.querySelectorAll('[data-posts]')) {
+      const shown = posts.slice(0, Number(panel.dataset.posts)); panel.hidden = !shown.length;
+      panel.querySelector('.posts').replaceChildren(...shown.map((p) => { const el = node('article', '', 'post'); el.append(node('h3', p.title), node('span', new Date(p.created_at).toLocaleString(), 'muted')); if (p.body) el.append(node('p', p.body)); return el; }));
+    }
+    $('post-admin').replaceChildren(...posts.map((p) => {
+      const row = node('div', '', 'broker'), remove = node('button', 'Delete', 'secondary'); remove.type = 'button';
+      remove.addEventListener('click', async () => { if (!confirm(`Delete “${p.title}”?`)) return; const { error } = await client.from('announcements').delete().eq('id', p.id); if (error) alert(error.message); await loadPublic(); });
+      row.append(node('span', p.title), remove); return row;
+    }));
+  }
+
+  function renderClaims(claims) {
+    const member = Boolean(profile && !profile.is_admin);
+    $('claim-signin').hidden = Boolean(profile); $('claim-form').hidden = !member;
+    say('claim-status', profile?.vip_access ? 'VIP is active on your account.' : '');
+    const host = $('claim-list'); host.replaceChildren();
+    if (!claims.length) return;
+    const names = Object.fromEntries(brokers.map((b) => [b.id, b.name]));
+    host.innerHTML = '<table><thead><tr><th>Broker</th><th>Account</th><th>Status</th><th>Note</th></tr></thead><tbody>' + claims.map((c) => `<tr><td>${escapeHtml(names[c.broker_id] || '')}</td><td>${escapeHtml(c.account_number)}</td><td>${escapeHtml(c.status)}</td><td>${escapeHtml(c.admin_note)}</td></tr>`).join('') + '</tbody></table>';
+  }
+
+  async function loadCommunity() {
+    if (!profile) return;
+    await publicReady;
+    if (!profile) return;
+    if (profile.is_admin) { renderClaims([]); renderBrokerAdmin(); await loadRequests(); return; }
+    const { data } = await client.from('vip_requests').select('broker_id,account_number,status,admin_note').eq('user_id', currentUser.id).order('id', { ascending: false });
+    renderClaims(data || []);
+  }
+
+  $('claim-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = event.target.querySelector('button'); button.disabled = true;
+    const { error } = await client.from('vip_requests').insert({ broker_id: Number($('claim-broker').value), account_number: $('claim-account').value.trim() });
+    button.disabled = false;
+    if (error) { say('claim-message', error.code === '23505' ? 'That account number has already been sent. Contact Taurus if it is yours.' : error.message); return; }
+    $('claim-account').value = ''; say('claim-message', 'Sent. VIP opens on your account as soon as it is confirmed.');
+    await loadCommunity();
+  });
+
+  async function decide(id, approve, note) {
+    const { error } = await client.rpc('decide_vip_request', { p_id: id, p_approve: approve, p_note: note });
+    if (error) alert(`Could not save: ${error.message}`);
+    return !error;
+  }
+
+  async function loadRequests() {
+    const host = $('request-list');
+    const { data, error } = await client.rpc('pending_vip_requests');
+    if (!profile?.is_admin) return;
+    if (error) { host.replaceChildren(node('p', `Could not load requests: ${error.message}`, 'empty')); return; }
+    host.replaceChildren();
+    if (!data.length) { host.append(node('p', 'No requests are waiting.', 'empty')); return; }
+    const matched = data.filter((r) => r.matched);
+    if (matched.length) {
+      const all = node('button', `Approve all ${matched.length} found in the referral list`, 'primary'); all.type = 'button';
+      all.addEventListener('click', async () => { all.disabled = true; for (const r of matched) if (!await decide(r.id, true, '')) break; await loadAdminUsers(); });
+      host.append(all);
+    }
+    for (const r of data) {
+      const card = node('div', '', 'request');
+      card.append(node('strong', r.email), node('p', `${r.broker} · ${r.account_number} · sent ${new Date(r.created_at).toLocaleString()}`, 'muted'),
+        node('p', r.matched ? 'Found in your referral list' : 'Not in the saved list. Check it in your partner area.', r.matched ? 'match' : 'muted'));
+      const note = node('input'); note.placeholder = 'Note to member (optional)'; note.maxLength = 200; note.setAttribute('aria-label', `Note to ${r.email}`);
+      const actions = node('div', '', 'upload-actions');
+      for (const [label, approve, style] of [['Approve', true, 'primary'], ['Reject', false, 'secondary']]) {
+        const b = node('button', label, style); b.type = 'button';
+        b.addEventListener('click', async () => { b.disabled = true; await decide(r.id, approve, note.value.trim()); await loadAdminUsers(); }); actions.append(b);
+      }
+      card.append(note, actions); host.append(card);
+    }
+  }
+
+  function renderBrokerAdmin() {
+    $('broker-admin').replaceChildren(...[...brokers, { id: null, name: '', referral_url: '', partner_code: '', is_active: true }].map((b) => {
+      const form = node('form', '', 'request'), grid = node('div', '', 'form-grid');
+      const field = (label, value, attrs) => { const l = node('label', label, 'field'), i = node('input'); Object.assign(i, attrs); i.value = value || ''; l.append(i); grid.append(l); return i; };
+      const name = field(b.id ? 'Broker' : 'Add another broker', b.name, { required: true, maxLength: 40 });
+      const url = field('Your referral link', b.referral_url, { type: 'url', placeholder: 'https://', pattern: 'https://.+', maxLength: 500 });
+      const code = field('Partner code (optional)', b.partner_code, { maxLength: 60 });
+      const label = node('label', '', 'field'), active = node('input'); active.type = 'checkbox'; active.checked = b.is_active; label.append(document.createTextNode('Show to visitors'), active); grid.append(label);
+      const save = node('button', 'Save broker', 'primary'), message = node('p', '', 'file-hint'); save.type = 'submit'; save.style.marginTop = '12px'; message.setAttribute('aria-live', 'polite');
+      form.append(grid, save, message);
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const row = { name: name.value.trim(), referral_url: url.value.trim(), partner_code: code.value.trim(), is_active: active.checked };
+        const { error } = b.id ? await client.from('brokers').update(row).eq('id', b.id) : await client.from('brokers').insert(row);
+        if (error) { message.textContent = friendly(error); return; }
+        message.textContent = 'Saved.'; await loadPublic(); if (!b.id) renderBrokerAdmin();
+      });
+      return form;
+    }));
+  }
+
+  $('post-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const { error } = await client.from('announcements').insert({ title: $('post-title').value.trim(), body: $('post-body').value.trim() });
+    if (error) { alert(`Could not publish: ${error.message}`); return; }
+    event.target.reset(); await loadPublic();
+  });
+
+  let csvRows = [];
+  const fillFromColumn = () => { const i = Number($('referral-column').value); $('referral-numbers').value = csvRows.slice(1).map((r) => (r[i] || '').trim().replace(/\.0$/, '')).filter(Boolean).join('\n'); };
+  $('referral-column').addEventListener('change', fillFromColumn);
+  $('referral-file').addEventListener('change', async (event) => {
+    const file = event.target.files[0]; if (!file) return;
+    const text = (await file.text()).replace(/^\uFEFF/, '');
+    const first = text.split(/\r?\n/)[0]; const sep = [',', ';', '\t'].sort((a, b) => first.split(b).length - first.split(a).length)[0];
+    csvRows = text.split(/\r?\n/).filter((l) => l.trim()).map((l) => { const out = ['']; let quoted = false; for (const c of l) { if (c === '"') quoted = !quoted; else if (c === sep && !quoted) out.push(''); else out[out.length - 1] += c; } return out; });
+    if (!csvRows.length) return;
+    $('referral-column').replaceChildren(...csvRows[0].map((h, i) => new Option(h.trim() || `Column ${i + 1}`, i)));
+    const guess = csvRows[0].findIndex((h) => /account|login|trader/i.test(h)); if (guess >= 0) $('referral-column').value = guess;
+    $('referral-column-field').hidden = false; fillFromColumn();
+  });
+  $('referral-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const broker_id = Number($('referral-broker').value);
+    const numbers = [...new Set($('referral-numbers').value.split(/[\s,;]+/).filter((n) => /^\d{4,15}$/.test(n)))];
+    if (!numbers.length) { say('referral-message', 'No account numbers were found. They should be 4 to 15 digits.'); return; }
+    for (let i = 0; i < numbers.length; i += 500) {
+      const { error } = await client.from('referral_accounts').upsert(numbers.slice(i, i + 500).map((account_number) => ({ broker_id, account_number })), { onConflict: 'broker_id,account_number', ignoreDuplicates: true });
+      if (error) { say('referral-message', `Could not save: ${error.message}`); return; }
+    }
+    event.target.reset(); csvRows = []; $('referral-column-field').hidden = true;
+    say('referral-message', `${numbers.length} account numbers saved.`); await loadRequests();
+  });
+
+  const publicReady = loadPublic();
 
   client.auth.onAuthStateChange((event, session) => {
     if (event === 'PASSWORD_RECOVERY') {
