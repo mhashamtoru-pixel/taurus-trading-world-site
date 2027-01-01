@@ -199,7 +199,7 @@
   // ---- Fed watch: decision days from the Federal Reserve's revised 2027 schedule (12 November 2026). 26-27 October has no decision. ----
   const FED = ['2027-01-27', '2027-03-17', '2027-04-28', '2027-06-09', '2027-07-28', '2027-09-15', '2027-11-17'].map((d) => newYork(d, 14, 0));
   function drawFed() {
-    const next = FED.find((t) => t > Date.now()), long = new Intl.DateTimeFormat(document.documentElement.lang === 'ur' ? 'ur-PK-u-nu-latn' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+    const next = FED.find((t) => t > Date.now()), long = new Intl.DateTimeFormat(document.documentElement.lang === 'ur' ? 'ur-PK-u-nu-latn' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
     if (!next) { $('fed-count').textContent = 'To be announced'; $('fed-when').textContent = 'Check the Federal Reserve calendar for the next schedule.'; $('fed-dates').replaceChildren(); return; }
     const hours = Math.floor((next - Date.now()) / 3600000);
     $('fed-count').textContent = hours >= 48 ? `${Math.floor(hours / 24)} days` : `${hours}h ${Math.floor((next - Date.now()) / 60000) % 60}m`;
@@ -208,39 +208,27 @@
   }
   drawFed(); setInterval(drawFed, 60000);
 
-  // ---- Headlines from GDELT, a free public news index. It allows about one request every five seconds. ----
-  const SOURCES = ['reuters.com', 'apnews.com', 'cnbc.com', 'bloomberg.com', 'bbc.com', 'cnn.com', 'theguardian.com', 'aljazeera.com', 'marketwatch.com', 'foxbusiness.com', 'politico.com', 'yahoo.com'];
-  const TOPICS = { trump: 'trump (tariff OR tariffs OR fed OR dollar OR economy OR trade OR oil OR china OR sanctions)', fed: '("federal reserve" OR fomc OR "interest rates")' };
-  const waiting = {}; let lastRequest = 0;
-  function drawHeadlines(topic, items, at) {
-    const host = document.querySelector(`[data-headlines=${topic}]`), list = document.createElement('ul'), when = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-    list.className = 'headlines';
-    for (const item of items) { const li = document.createElement('li'), time = document.createElement('time'), box = document.createElement('div'), a = document.createElement('a'), source = document.createElement('small'); time.textContent = when.format(item.at); a.href = item.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = item.title; source.textContent = item.source; box.append(a, source); li.append(time, box); list.append(li); }
-    const note = document.createElement('p'); note.className = 'muted'; note.textContent = `Found by GDELT, checked ${when.format(at)}. Times show when each story was found.`;
-    host.replaceChildren(list, note);
+  // ---- Headlines: .github/workflows/news.yml collects them from publishers' RSS feeds and stores them on the news-data branch ----
+  const NEWS = 'https://raw.githubusercontent.com/mhashamtoru-pixel/taurus-trading-world-site/news-data/news.json';
+  let newsRequest = null, newsAt = 0;
+  function drawHeadlines(topic, news) {
+    const when = new Intl.DateTimeFormat(document.documentElement.lang === 'ur' ? 'ur-PK-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    const el = (tag, text, className) => { const e = document.createElement(tag); if (text) e.textContent = text; if (className) e.className = className; return e; };
+    const list = (items) => { const ul = el('ul', '', 'headlines'); for (const item of items) { if (!/^https:\/\//.test(item.url)) continue; const li = el('li'), box = el('div'), a = el('a', item.title); a.href = item.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.dir = 'ltr'; a.style.display = 'block'; a.style.textAlign = 'start'; box.dir = 'ltr'; box.append(a, el('small', item.source)); li.append(el('time', when.format(item.at)), box); ul.append(li); } return ul; };
+    document.querySelector(`[data-headlines=${topic}]`).replaceChildren(news[topic]?.length ? list(news[topic]) : el('p', 'No recent headlines on this topic.', 'empty'), el('p', `Last checked ${when.format(news.at)}. New headlines are collected a few times an hour.`, 'muted'));
+    if (topic === 'trump') { $('trump-posts-card').hidden = !news.posts?.length; if (news.posts?.length) $('trump-posts').replaceChildren(list(news.posts)); }
   }
   async function loadHeadlines(topic) {
-    const key = `taurus-headlines-${topic}`, saved = store.get(key, null);
-    if (saved?.items?.length) drawHeadlines(topic, saved.items, saved.at);
-    if (waiting[topic] || saved && Date.now() - saved.at < 600000) return;
-    waiting[topic] = true;
+    const saved = store.get('taurus-news', null); if (saved?.at) drawHeadlines(topic, saved);
+    if (Date.now() - newsAt < 300000 && saved?.at) return;
     try {
-      const pause = Math.max(0, lastRequest + 6000 - Date.now()); lastRequest = Date.now() + pause;
-      if (pause) await new Promise((ok) => setTimeout(ok, pause));
-      const query = `${TOPICS[topic]} (${SOURCES.map((d) => `domainis:${d}`).join(' OR ')}) sourcelang:english`;
-      const response = await fetch(`https://api.gdeltproject.org/api/v2/doc/doc?${new URLSearchParams({ query, mode: 'artlist', format: 'json', sort: 'datedesc', timespan: '3d', maxrecords: '60' })}`, { signal: AbortSignal.timeout(20000) });
-      const seen = new Set(), items = [];
-      for (const a of (await response.json()).articles || []) {
-        const title = String(a.title || '').replace(/\s+([,.:;!?'’%])/g, '$1').trim(), id = title.toLowerCase().slice(0, 60), d = String(a.seendate).match(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)/);
-        if (!title || !d || seen.has(id) || !/^https?:\/\//.test(a.url)) continue;
-        seen.add(id); items.push({ title, url: a.url, source: a.domain, at: Date.UTC(d[1], d[2] - 1, d[3], d[4], d[5]) }); if (items.length === 20) break;
-      }
-      if (!items.length) throw new Error('empty');
-      store.set(key, { at: Date.now(), items }); drawHeadlines(topic, items, Date.now());
+      newsRequest ??= fetch(NEWS, { cache: 'no-cache', signal: AbortSignal.timeout(20000) }).then((response) => { if (!response.ok) throw new Error(response.status); return response.json(); });
+      const news = await newsRequest; newsAt = Date.now(); store.set('taurus-news', news); drawHeadlines(topic, news);
     } catch {
-      if (!saved?.items?.length) document.querySelector(`[data-headlines=${topic}]`).innerHTML = `<p class="empty">Headlines did not load. Try again in a minute, or <a href="https://news.google.com/search?q=${topic === 'trump' ? 'Trump%20economy' : 'Federal%20Reserve'}" target="_blank" rel="noopener noreferrer">open Google News</a>.</p>`;
-    } finally { waiting[topic] = false; }
+      if (!saved?.at) document.querySelector(`[data-headlines=${topic}]`).innerHTML = `<p class="empty">Headlines did not load. Check your connection and refresh, or <a href="https://news.google.com/search?q=${topic === 'trump' ? 'Trump%20economy' : 'Federal%20Reserve'}" target="_blank" rel="noopener noreferrer">open Google News</a>.</p>`;
+    } finally { newsRequest = null; }
   }
+  setInterval(() => { if (!document.hidden && (current === 'trump' || current === 'fed')) loadHeadlines(current); }, 300000);
 
   // ---- lot size calculator ----
   // label: [contract size, pip size, quoted in JPY, sample entry, sample stop]

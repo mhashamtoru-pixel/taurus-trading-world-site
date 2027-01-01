@@ -68,7 +68,8 @@ for url in POSTS:
     found = read(("Truth Social", url))
     for i in found:
         words = i["text"] if len(i["text"]) > len(i["title"]) else i["title"]
-        if len(re.sub(r"https?://\S+|\W", "", words)) > 15 and not re.match(r"\[?No Title", words, re.I): posts.append({**i, "title": words if len(words) <= 280 else words[:279].rsplit(" ", 1)[0] + "…"})
+        words = re.sub(r"\s*https?://\S+", "", words).strip()
+        if len(re.sub(r"https?://\S+|\W", "", words)) > 15 and not re.match(r"\[?No Title|(Video|Image|Photo)s? post from", words, re.I): posts.append({**i, "title": words if len(words) <= 280 else words[:279].rsplit(" ", 1)[0] + "…"})
     if posts: break
 posts = pick(posts, lambda i: True, 4, 15)
 for i in posts[:4]: print("POST", i["title"][:120], i["url"])

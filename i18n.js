@@ -150,6 +150,9 @@ High|زیادہ
 Medium|درمیانی
 prices often jump|قیمت اکثر تیزی سے ہلتی ہے
 can move the market|مارکیٹ ہل سکتی ہے
+His latest posts|ان کی تازہ پوسٹیں
+From an independent archive of his Truth Social posts. Open the post to check it.|یہ ان کی Truth Social پوسٹوں کے ایک آزاد ریکارڈ سے ہیں۔ تصدیق کے لیے پوسٹ کھول کر دیکھیں۔
+No recent headlines on this topic.|اس موضوع پر ابھی کوئی تازہ سرخی نہیں۔
 Loading headlines…|سرخیاں آ رہی ہیں…
 Read it at the source|اصل جگہ پر پڑھیں
 His posts can move gold, the dollar and indices within minutes. Check the original before you act on a headline.|ان کی پوسٹ سے سونا، ڈالر اور انڈیکس منٹوں میں ہل سکتے ہیں۔ کسی سرخی پر ٹریڈ سے پہلے اصل پوسٹ دیکھ لیں۔
@@ -331,7 +334,7 @@ open TradingView|TradingView کھولیں`.trim().split('\n').map((line) => line
     [/^Typical hours in your time \((.+?)\).*$/, (_, z) => `عام اوقات، آپ کے وقت (${z}) میں۔ ہفتہ، اتوار، 1 جنوری اور 25 دسمبر بند گنے گئے ہیں؛ باقی مقامی چھٹیاں شامل نہیں۔`],
     [/^Usual times, shown in your time \((.+?)\).*$/, (_, z) => `عام اوقات، آپ کے وقت (${z}) میں۔ امریکہ میں گھڑی بدلنے پر ایک گھنٹے کا فرق آتا ہے، اس لیے صحیح تاریخ اور وقت اوپر کیلنڈر میں دیکھیں۔`],
     [/^Stop distance (.+?) pips \(1 pip = (.+?)\)\. Lot size is rounded down to 0\.01 to stay within (.+)\.$/, (_, d, p, c) => `اسٹاپ کا فاصلہ ${d} پپس (1 پپ = ${p})۔ لاٹ سائز نیچے گول کیا گیا ہے تاکہ خطرہ ${c} سے نہ بڑھے۔`],
-    [/^Found by GDELT, checked (.+?)\. .*$/, (_, t) => `ماخذ GDELT، آخری بار ${t} پر دیکھا گیا۔ وقت وہ ہے جب خبر ملی۔`]
+[/^Last checked (.+?)\. New headlines.*$/, (_, t) => `آخری بار ${t} پر دیکھا گیا۔ نئی سرخیاں ہر گھنٹے میں چند بار آتی ہیں۔`]
   ];
   const time = (t) => t.replace(/(\d+)h/, '$1 گھنٹے').replace(/(\d+)m/, '$1 منٹ');
   const own = '[data-vip-view=admin],.admin-only,#vip-signal-form,.bubble,.thread,.headlines,.notice-card h3,.notice-card p,.post h3,.post p,.challenge h3,.note-title,#journal-list td,#account-label,script,style,textarea';
