@@ -10,7 +10,7 @@
   <link rel="icon" href="taurus-logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Noto+Naskh+Arabic:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=21">
+  <link rel="stylesheet" href="site.css?v=22">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('taurus-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
@@ -75,6 +75,13 @@
           <div class="panel"><h2>Today's chart game</h2><p class="muted">One old gold chart, date hidden. Did it go up or down? A new one every day.</p><button class="primary" type="button" data-open-page="game">Play today's chart</button></div>
           <div class="panel"><h2>Weekly gold poll</h2><p class="muted">Up or down by Friday? See what other traders think and how last week ended.</p><button class="secondary" type="button" data-open-page="poll">Open the poll</button></div>
         </div>
+
+        <div class="panel big-traders"><h2>Big traders in gold</h2><p class="muted">Are large funds and speculators buying or selling? From the weekly US government report.</p>
+          <p class="muted" id="big-wait" role="status">Loading the report…</p>
+          <div id="big-body" hidden><div class="big-ends" dir="ltr"><span>Buying</span><span>Selling</span></div><div class="poll-bar" id="big-bar" role="img" dir="ltr"><span></span><span></span></div>
+            <p><b id="big-change"></b> <span id="big-year"></span></p></div>
+          <p class="muted">This shows which way they lean, not where price will go. They can be wrong, and it is not a signal.</p>
+          <p class="muted"><span id="big-stamp" hidden><span>Positions on</span> <bdi id="big-date"></bdi>. </span><span>A new report usually comes every Friday.</span> <span>Source:</span> <a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm" target="_blank" rel="noopener">CFTC</a></p></div>
 
         <div class="band" aria-label="Market sessions">
           <div><h2>Market sessions</h2><p class="count" id="session-count"></p><div class="who" id="session-who"></div></div>
@@ -409,14 +416,15 @@
       <button type="button" id="menu-button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     </nav>
   </div>
-  <script src="i18n.js?v=21"></script>
-  <script src="journal.js?v=21"></script>
-  <script src="gold.js?v=21"></script>
-  <script src="site.js?v=21"></script>
+  <script src="i18n.js?v=22"></script>
+  <script src="journal.js?v=22"></script>
+  <script src="gold.js?v=22"></script>
+  <script src="site.js?v=22"></script>
+  <script src="bigtraders.js?v=22" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
-  <script src="visits.js?v=21" defer></script>
-  <script src="daily.js?v=21" defer></script>
-  <script src="analyzer.js?v=21" defer></script>
-  <script src="supabase-client.js?v=21" defer></script>
+  <script src="visits.js?v=22" defer></script>
+  <script src="daily.js?v=22" defer></script>
+  <script src="analyzer.js?v=22" defer></script>
+  <script src="supabase-client.js?v=22" defer></script>
 </body>
 </html>

@@ -328,6 +328,17 @@ Play and learn|کھیلیں اور سیکھیں
 Daily chart game|روز کا چارٹ گیم
 Daily chart game.|روز کا چارٹ گیم۔
 Read an old gold chart and say what came next.|گولڈ کا پرانا چارٹ پڑھیں اور بتائیں آگے کیا ہوا۔
+Big traders in gold|سونے میں بڑے ٹریڈر
+Are large funds and speculators buying or selling? From the weekly US government report.|بڑے فنڈ اور بڑے سرمایہ کار سونا خرید رہے ہیں یا بیچ رہے ہیں؟ امریکی حکومت کی ہفتہ وار رپورٹ سے۔
+Loading the report…|رپورٹ آ رہی ہے…
+Buying|خریداری
+Selling|فروخت
+No change from the week before.|پچھلے ہفتے سے کوئی فرق نہیں۔
+This shows which way they lean, not where price will go. They can be wrong, and it is not a signal.|یہ صرف ان کا جھکاؤ بتاتا ہے، قیمت کا رخ نہیں۔ وہ بھی غلط ہو سکتے ہیں، اور یہ سگنل نہیں ہے۔
+Positions on|سودے بتاریخ
+A new report usually comes every Friday.|نئی رپورٹ عموماً ہر جمعے کو آتی ہے۔
+Source:|ذریعہ:
+The report did not load. Check your connection and refresh.|رپورٹ نہیں کھلی۔ انٹرنیٹ دیکھیں اور صفحہ دوبارہ کھولیں۔
 Weekly gold poll|ہفتے کا گولڈ پول
 Weekly gold poll.|ہفتے کا گولڈ پول۔
 Say where gold closes on Friday and see what others think.|بتائیں جمعے کو گولڈ کہاں بند ہوگا، اور دیکھیں باقی لوگ کیا کہتے ہیں۔
@@ -640,6 +651,9 @@ Check the calendar for red news. Mark your entry, stop loss and target. Work out
     [/^Typical hours in your time \((.+?)\).*$/, (_, z) => `عام اوقات، آپ کے وقت (${z}) میں۔ ہفتہ، اتوار، 1 جنوری اور 25 دسمبر بند گنے گئے ہیں؛ باقی مقامی چھٹیاں شامل نہیں۔`],
     [/^Usual times, shown in your time \((.+?)\).*$/, (_, z) => `عام اوقات، آپ کے وقت (${z}) میں۔ امریکہ میں گھڑی بدلنے پر ایک گھنٹے کا فرق آتا ہے، اس لیے صحیح تاریخ اور وقت اوپر کیلنڈر میں دیکھیں۔`],
     [/^Stop distance (.+?) pips \(1 pip = (.+?)\)\. Lot size is rounded down to 0\.01 to stay within (.+)\.$/, (_, d, p, c) => `اسٹاپ کا فاصلہ ${d} پپس (1 پپ = ${p})۔ لاٹ سائز نیچے گول کیا گیا ہے تاکہ خطرہ ${c} سے نہ بڑھے۔`],
+    [/^Buying is (up|down) (\d+) points from the week before\.$/, (_, w, n) => `خریداری پچھلے ہفتے سے ${n} پوائنٹ ${w === 'up' ? 'بڑھی' : 'کم ہوئی'} ہے۔`],
+    [/^Over the last year buying was between (\d+)% and (\d+)%\.$/, (_, a, b) => `پچھلے ایک سال میں خریداری ${a}% سے ${b}% کے درمیان رہی۔`],
+    [/^Buying (\d+)%, selling (\d+)%$/, (_, a, b) => `خریداری ${a}%، فروخت ${b}%`],
     [/^(\d) of 5 left today$/, (_, n) => `آج 5 میں سے ${n} باقی`],
     [/^(\d+) votes$/, (_, n) => `${n} ووٹ`], [/^(\d+)% of voters were right\.$/, (_, n) => `${n}% لوگ درست تھے۔`], [/^of (\d+)$/, (_, n) => `/ ${n}`], [/^Question (\d+) of (\d+)$/, (_, a, b) => `سوال ${a} از ${b}`],
     [/^Rule kept on (\d+) of (\d+) trading days\.$/, (_, a, b) => `${b} میں سے ${a} دن آپ نے اپنی حد مانی۔`],

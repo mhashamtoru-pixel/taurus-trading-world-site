@@ -28,6 +28,8 @@ Members send a chart picture to the Supabase function `analyze-chart`, which che
 
 ## Visitor counts
 
+`bigtraders.js` shows how large speculators are positioned in gold futures on the home page, from the CFTC's weekly Commitments of Traders data (free, no key; legacy futures-only report, non-commercial longs and shorts, contract 088691).
+
 `visits.js` counts visits into Supabase (`supabase/migrations/20270106_visits.sql`) and shows them at the top of the Admin page: people, pages, country, device, where they came from, and signed-in members. No IP address is stored and the admin's own browser is left out.
 
 ## Backup
