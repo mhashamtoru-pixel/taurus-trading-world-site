@@ -16,7 +16,7 @@
     'forex-heat-map': () => ({ currencies: ['USD', 'EUR', 'GBP', 'JPY', 'CHF', 'AUD', 'CAD'] }),
     'forex-cross-rates': () => ({ currencies: ['EUR', 'USD', 'JPY', 'GBP', 'CHF', 'AUD', 'CAD', 'NZD'] }),
     timeline: (host) => ({ feedMode: 'market', market: host.dataset.fixed || $('news-market').value, displayMode: 'regular' }),
-    events: (host) => host.dataset.fixed === 'usd' ? { importanceFilter: '1', countryFilter: 'us' } : { importanceFilter: $('calendar-impact').value, countryFilter: $('calendar-currency').value }
+    events: (host) => host.dataset.fixed === 'usd' ? { importanceFilter: '1', countryFilter: 'us' } : { importanceFilter: host.dataset.importance, countryFilter: $('calendar-currency').value, colorTheme: 'light' }
   };
   const theme = () => document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
   function mount(host, name, config) {
@@ -40,17 +40,21 @@
   }
   chartSymbol.addEventListener('change', loadChart);
   $('news-market').addEventListener('change', () => mountNamed($('news-widget')));
-  for (const id of ['calendar-impact', 'calendar-currency']) $(id).addEventListener('change', () => mountNamed($('calendar-widget')));
+  const calendars = [...document.querySelectorAll('.cal-block')];
+  const drawCalendars = (fresh) => { for (const block of calendars) { const host = block.querySelector('.widget'); block.hidden = !$('calendar-impact').value.split(',').includes(block.dataset.level); if (fresh) mountNamed(host); } };
+  $('calendar-impact').addEventListener('change', () => drawCalendars(false));
+  $('calendar-currency').addEventListener('change', () => drawCalendars(true));
 
   // The calendar's columns are inside TradingView's frame. It is always drawn 1320px wide and scaled to fit,
   // so our column names stay above them. Narrow screens get TradingView's own compact layout without names.
   const CAL_WIDTH = 1320;
-  new ResizeObserver(([entry]) => {
-    const { width, height } = entry.contentRect, stage = $('cal-stage').style; if (!width) return;
-    const narrow = width < 860, scale = narrow ? 1 : width / CAL_WIDTH;
-    $('cal-fit').classList.toggle('narrow', narrow);
+  const fitCalendar = new ResizeObserver((entries) => { for (const { target, contentRect: { width, height } } of entries) {
+    if (!width) continue;
+    const stage = target.firstElementChild.style, narrow = width < 860, scale = narrow ? 1 : width / CAL_WIDTH;
+    target.classList.toggle('narrow', narrow);
     stage.width = narrow ? '100%' : `${CAL_WIDTH}px`; stage.height = `${height / scale}px`; stage.transform = narrow ? '' : `scale(${scale})`;
-  }).observe($('cal-fit'));
+  } });
+  document.querySelectorAll('.cal-fit').forEach((el) => fitCalendar.observe(el));
 
   // ---- navigation ----
   // page: [title, subtitle, panel (when it is not the page's own), VIP view]

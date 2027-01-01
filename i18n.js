@@ -148,6 +148,9 @@ Forex Factory calendar|Forex Factory کیلنڈر
 Which USD news matters most|ڈالر کی کون سی خبر زیادہ اہم ہے
 High|زیادہ
 Medium|درمیانی
+Low|کم
+rarely moves the market|مارکیٹ کم ہی ہلتی ہے
+Red is big news, yellow is medium, light yellow is small|لال بڑی خبر، پیلا درمیانی، ہلکا پیلا چھوٹی خبر
 prices often jump|قیمت اکثر تیزی سے ہلتی ہے
 can move the market|مارکیٹ ہل سکتی ہے
 His latest posts|ان کی تازہ پوسٹیں

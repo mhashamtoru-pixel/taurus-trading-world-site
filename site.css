@@ -118,8 +118,9 @@ th,td{text-align:start;padding:11px 12px;border-bottom:1px solid var(--line);whi
 .vip-tabs button{border:0;border-radius:10px;background:none;color:var(--muted);padding:9px 16px;font-weight:650;cursor:pointer}.vip-tabs button[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:0 2px 6px #1b355a33}
 .vip-note{background:var(--well);border-radius:14px;padding:17px;margin:14px 0}
 .subhead{margin-top:36px!important}.warn{margin:10px 0 0}.warn:empty{display:none}
-.impact{display:inline-flex;align-items:center;gap:7px;font-weight:700;white-space:nowrap}.impact::before{content:"";width:17px;height:13px;background:currentColor;clip-path:polygon(0 0,42% 0,54% 18%,100% 18%,100% 100%,0 100%)}
-.impact.high{color:var(--down)}.impact.medium{color:var(--warn)}.legend{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:10px;font-size:15px}
+.impact{--a:#9aa8ba66;--b:#9aa8ba66;--c:#9aa8ba66;display:inline-flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}.impact::before{content:"";flex:none;width:19px;height:16px;background:linear-gradient(var(--a),var(--a)) 0 100%/5px 7px no-repeat,linear-gradient(var(--b),var(--b)) 7px 100%/5px 11px no-repeat,linear-gradient(var(--c),var(--c)) 14px 100%/5px 16px no-repeat}
+.impact.high{--a:#e0281e;--b:#e0281e;--c:#e0281e}.impact.medium{--a:#f0b400;--b:#f0b400}.impact.low{--a:#f5dc7a}
+.legend{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:10px;font-size:15px}
 #event-guide td{white-space:normal;vertical-align:top}#event-guide td:first-child,#event-guide td:nth-child(3){white-space:nowrap}
 .foot{padding:20px 4px 0;margin-top:30px;color:var(--muted);font-size:14px;max-width:100ch}
 
@@ -140,8 +141,13 @@ details.admin-only{border-radius:14px;background:var(--well);margin-bottom:16px}
 .auth-brand{display:block;width:92px;height:92px;object-fit:cover;object-position:top;border-radius:50%;margin-bottom:18px;box-shadow:0 5px 0 var(--gold-deep),0 16px 24px -4px #0d1b2e66}
 .auth-card h1{font-size:28px;font-weight:780}.auth-message{min-height:24px;font-weight:600}
 
-.cal-fit{position:relative;height:min(78vh,820px);min-height:520px;margin-top:14px;overflow:hidden;border-radius:12px;box-shadow:0 0 0 1px var(--line);direction:ltr}
-.cal-stage{height:100%;display:flex;flex-direction:column;transform-origin:0 0}.cal-head{position:relative;flex:none;height:42px;background:linear-gradient(120deg,#173563,#0d2140);color:#fff;font-size:15px;font-weight:650}.cal-head span{position:absolute;top:0;line-height:42px;white-space:nowrap}
+.cal-block{margin-top:20px}.cal-title{margin:0 0 8px;font-size:17px}.cal-title>span:last-child{color:var(--muted);font-size:15px}
+.cal-fit{position:relative;height:400px;background:#fff;overflow:hidden;border-radius:12px;box-shadow:0 0 0 1px var(--line);direction:ltr}
+.cal-block.high .cal-fit{height:500px}
+/* TradingView draws every importance mark in the same blue. Each block holds one level, so its column can be recoloured from outside. */
+.tint{position:absolute;z-index:1;left:272px;width:22px;top:84px;bottom:0;pointer-events:none}.cal-fit.narrow .tint{display:none}
+.high .tint{backdrop-filter:hue-rotate(128deg) saturate(1.6)}.medium .tint{backdrop-filter:hue-rotate(172deg) saturate(2) brightness(1.9)}.low .tint{backdrop-filter:hue-rotate(172deg) saturate(1.3) brightness(2.3)}
+.cal-stage{position:relative;height:100%;display:flex;flex-direction:column;transform-origin:0 0}.cal-head{position:relative;flex:none;height:42px;background:linear-gradient(120deg,#173563,#0d2140);color:#fff;font-size:15px;font-weight:650}.cal-head span{position:absolute;top:0;line-height:42px;white-space:nowrap}
 .cal-head .mid{transform:translateX(-50%);font-size:13px}
 .widget.cal{flex:1;min-height:0;margin:0;border-radius:0}.cal-fit.narrow .cal-head{display:none}
 .cal-key{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 4px}.cal-key div{border-radius:12px;padding:11px 14px;background:var(--well)}.cal-key dt{font-weight:700}.cal-key dd{margin:2px 0 0;color:var(--muted);font-size:14px}
