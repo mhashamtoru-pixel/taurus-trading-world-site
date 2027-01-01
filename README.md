@@ -34,6 +34,10 @@ Members send a chart picture to the Supabase function `analyze-chart`, which che
 
 The message box shows fixed quick answers to everyone. The Supabase function `support-assistant` answers signed-in members first with Google Gemini, using only the facts written at the top of `supabase/functions/support-assistant/index.ts`, and passes the member to the team when it cannot help or when they press "Talk to the team". It stays quiet for 6 hours after a person from the team replies and 24 hours after passing someone on. Limits: 40 questions a day for a member, 400 for the site. It is on since 1 January 2027; `ASSISTANT_READY` in `supabase-client.js` switches it off. The admin can try it with a POST of `{"test": "question"}`, which saves nothing. It was set up with: run `supabase/migrations/20270107_support_ai.sql`, create the function (guests cannot use it), add the secret `GEMINI_API_KEY` (shared with the chart analyzer), test it with `localStorage.setItem('taurus-assistant-test', '1')`, then set `ASSISTANT_READY = true` in `supabase-client.js`. When VIP rules, brokers' terms or the app change, update the facts there and `READY_ANSWERS` too.
 
+## Phone notifications
+
+Saving an announcement, VIP post, signal, challenge, VIP request or message puts a row in `push_queue` (`supabase/migrations/20270108_push.sql`), and the Supabase function `push` sends it. Android app: through Firebase, secret `FIREBASE_SERVICE_ACCOUNT`. iPhone (site added to the home screen, `app.webmanifest`) and browsers: directly, with `sw.js`; the function makes its own key pair on the first run (`20270109_push_web.sql`). Never delete the row in `push_keys`, or every iPhone must turn notifications on again. The Android source is on the branch `app`; GitHub builds it unsigned to the branch `app-build` and it is signed elsewhere.
+
 `visits.js` counts visits into Supabase (`supabase/migrations/20270106_visits.sql`) and shows them at the top of the Admin page: people, pages, country, device, where they came from, and signed-in members. No IP address is stored and the admin's own browser is left out.
 
 ## Backup

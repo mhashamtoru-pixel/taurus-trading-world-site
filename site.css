@@ -177,7 +177,7 @@ details.admin-only{border-radius:14px;background:var(--well);margin-bottom:16px}
 [dir=rtl] .hero{background-position:left center}[dir=rtl] .hero.live{background:radial-gradient(55% 90% at 26% 58%,#28548f,transparent 72%),linear-gradient(240deg,#0d2140,#102a50)}.widget,#advanced-chart{direction:ltr}
 
 /* new app version */
-.app-update{margin:0 0 16px;padding:16px 18px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line)}.app-update[hidden]{display:none}.app-update .primary{display:table;margin-top:12px}
+.app-update{margin:0 0 16px;padding:16px 18px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--line)}.app-update[hidden]{display:none}.app-update .primary{display:table;margin-top:12px}.app-update p:empty,.push-row p:empty{display:none}.app-update p{margin:10px 0 0}.push-row{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.push-row[hidden]{display:none}.bell .push-row button{text-align:center;font-weight:700;color:var(--link)}.push-row p{margin:8px 2px 0}
 
 /* messages */
 .chat-button{position:fixed;z-index:25;inset-inline-end:22px;bottom:22px;width:60px;height:60px;display:grid;place-items:center;border:0;border-radius:50%;color:#1e1504;background:linear-gradient(#f5d891,#dbab49);box-shadow:0 1px 0 #fff4d4 inset,0 5px 0 var(--gold-deep),0 16px 26px -4px #0d1b2e80;cursor:pointer}

@@ -82,7 +82,7 @@
     poll: ['Weekly gold poll.', 'Say where gold closes on Friday and see what others think.'],
     quiz: ['Quiz and certificate.', 'Test what you know and take a certificate with your name.'],
     basics: ['Trading basics.', 'New to trading? Start here. Free for everyone.'],
-    app: ['Taurus on your phone.', 'Download the Android app.']
+    app: ['Taurus on your phone.', 'For Android and iPhone.']
   };
   if (navigator.userAgent.includes('TaurusApp')) $('tab-app').hidden = true;
   const tabs = [...document.querySelectorAll('.side-nav [data-page]')];

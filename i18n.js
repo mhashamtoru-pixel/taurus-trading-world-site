@@ -222,7 +222,7 @@ Send the TTW Team a message.|TTW ٹیم کو میسج کریں۔
 Journal.|جرنل۔
 Write down what you saw and how you decided.|جو دیکھا اور جو فیصلہ کیا، لکھ لیں۔
 Taurus on your phone.|ٹورس آپ کے فون پر۔
-Download the Android app.|اینڈرائیڈ ایپ ڈاؤن لوڈ کریں۔
+For Android and iPhone.|اینڈرائیڈ اور آئی فون کے لیے۔
 Sydney|سڈنی
 Tokyo|ٹوکیو
 London|لندن
@@ -258,6 +258,20 @@ Sign in to message the TTW Team. Only you and the team can read it.|TTW ٹیم �
 A new version of the app is ready.|ایپ کا نیا ورژن آ گیا ہے۔
 It sends signals, messages and news to your phone. It installs over this one, and you stay signed in.|یہ سگنل، میسج اور خبروں کی اطلاع آپ کے فون پر بھیجتا ہے۔ یہ اسی ایپ کے اوپر انسٹال ہوگا، اور آپ کا لاگ اِن رہے گا۔
 Download the new app|نئی ایپ ڈاؤن لوڈ کریں
+Get signals, messages and news on this phone.|سگنل، میسج اور خبروں کی اطلاع اس فون پر پائیں۔
+Turn on notifications|اطلاعیں چالو کریں
+Turn off notifications|اطلاعیں بند کریں
+Notifications are off on this device.|اس ڈیوائس پر اطلاعیں بند ہیں۔
+Notifications are on. Sign in to get messages and VIP signals too.|اطلاعیں چالو ہیں۔ میسج اور VIP سگنل کے لیے سائن اِن بھی رہیں۔
+Notifications could not be turned on. Check your connection and try again.|اطلاعیں چالو نہیں ہو سکیں۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔
+Notifications are blocked for Taurus. Allow them in the settings of your phone or browser.|ٹورس کی اطلاعیں بند کی ہوئی ہیں۔ فون یا براؤزر کی سیٹنگ میں اجازت دیں۔
+Taurus for iPhone|آئی فون کے لیے ٹورس
+Free, with no App Store. Taurus gets its own icon, opens in full screen and can send you notifications. Needs iOS 16.4 or newer.|مفت، App Store کے بغیر۔ ٹورس کا اپنا آئیکن بنتا ہے، پوری اسکرین پر کھلتا ہے اور اطلاعیں بھیج سکتا ہے۔ iOS 16.4 یا اس سے نیا چاہیے۔
+Open this site in Safari:|یہ سائٹ Safari میں کھولیں:
+Tap the Share button, the square with an arrow.|Share کا بٹن دبائیں، تیر والا چوکور نشان۔
+Tap Add to Home Screen, then Add. If you see Open as Web App, keep it on.|Add to Home Screen دبائیں، پھر Add۔ اگر Open as Web App لکھا آئے تو اسے آن رہنے دیں۔
+Open Taurus from its new icon and sign in there once.|ٹورس کو نئے آئیکن سے کھولیں اور وہاں ایک بار سائن اِن کریں۔
+Tap Turn on notifications, then Allow.|"اطلاعیں چالو کریں" دبائیں، پھر Allow۔
 Quick answers|فوری جواب
 Automatic answer|خودکار جواب
 AI assistant|AI مددگار

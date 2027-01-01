@@ -8,9 +8,10 @@
   <title>TAURUS TRADING WORLD</title>
   <link rel="canonical" href="https://taurustradingworld.github.io/">
   <link rel="icon" href="taurus-logo.png" type="image/png">
+  <link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Taurus">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Noto+Naskh+Arabic:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=27">
+  <link rel="stylesheet" href="site.css?v=28">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('taurus-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
@@ -37,7 +38,7 @@
       <button class="brand" type="button" data-open-page="overview" aria-label="Taurus Trading World, home"><i class="coin"></i><b>Taurus <span>Trading World</span></b></button>
       <div class="account-bar"><span id="account-label"></span><button class="icon-button" type="button" id="search-button" aria-label="Search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13zM15.500 15.500L20 20"/></svg></button><button class="icon-button" type="button" id="bell-button" aria-label="Notifications" aria-expanded="false" aria-controls="bell"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><i class="badge" id="bell-badge" hidden></i></button><button class="icon-button lang" type="button" id="lang-button"><span lang="ur">اردو</span></button><button class="icon-button" type="button" id="theme-button" aria-label="Switch between light and dark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg></button><button class="secondary" type="button" id="signin-button">Sign in</button><button class="secondary" type="button" id="signout-button" hidden>Sign out</button></div>
     </header>
-    <section class="bell" id="bell" aria-label="Notifications" hidden><h2>Notifications</h2><div id="bell-list"><p class="empty">Nothing new right now.</p></div></section>
+    <section class="bell" id="bell" aria-label="Notifications" hidden><h2>Notifications</h2><div id="bell-list"><p class="empty">Nothing new right now.</p></div><div class="push-row" id="push-row" hidden><button type="button" id="push-on">Turn on notifications</button><p class="muted" id="push-note" role="status"></p></div></section>
     <dialog class="search" id="search" aria-label="Search the site"><input id="search-text" type="search" placeholder="Type a page or a market" aria-label="Search the site" autocomplete="off"><div id="search-list"></div></dialog>
     <div class="frame">
     <aside aria-label="Main menu">
@@ -61,6 +62,7 @@
       <div class="page-head" id="page-head" hidden><i class="page-icon" id="page-icon" aria-hidden="true"></i><div><h1 id="page-title"></h1><p class="lead" id="page-subtitle"></p></div></div>
 
       <div class="app-update" id="app-update" hidden><b>A new version of the app is ready.</b> <span>It sends signals, messages and news to your phone. It installs over this one, and you stay signed in.</span> <a class="primary" href="https://taurustradingworld.github.io/taurus-trading.apk">Download the new app</a></div>
+      <div class="app-update" id="push-home" hidden><b>Get signals, messages and news on this phone.</b> <button class="primary" type="button" id="push-home-on">Turn on notifications</button><p class="muted" id="push-home-note" role="status"></p></div>
       <section id="panel-overview" aria-labelledby="tab-overview">
         <div class="hero" id="hero"><div class="hero-copy">
           <h1><span>Stay sharp.</span><span>Trade your plan.</span></h1>
@@ -399,6 +401,9 @@
           <ol class="steps"><li>Open the downloaded file on your phone.</li><li>If Android asks, allow your browser to install apps.</li><li>Tap Install, then open Taurus.</li></ol>
           <p class="muted">Only install the app from this site.</p>
         </div>
+        <div class="panel" id="iphone-app"><h2>Taurus for iPhone</h2><p class="muted">Free, with no App Store. Taurus gets its own icon, opens in full screen and can send you notifications. Needs iOS 16.4 or newer.</p>
+          <ol class="steps"><li>Open this site in Safari: <b dir="ltr">taurustradingworld.github.io</b></li><li>Tap the Share button, the square with an arrow.</li><li>Tap Add to Home Screen, then Add. If you see Open as Web App, keep it on.</li><li>Open Taurus from its new icon and sign in there once.</li><li>Tap Turn on notifications, then Allow.</li></ol>
+        </div>
       </section>
 
       <section id="panel-charts" aria-labelledby="tab-charts" hidden>
@@ -430,16 +435,16 @@
       <button type="button" id="menu-button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     </nav>
   </div>
-  <script src="i18n.js?v=27"></script>
-  <script src="journal.js?v=27"></script>
-  <script src="gold.js?v=27"></script>
-  <script src="site.js?v=27"></script>
-  <script src="bigtraders.js?v=27" defer></script>
+  <script src="i18n.js?v=28"></script>
+  <script src="journal.js?v=28"></script>
+  <script src="gold.js?v=28"></script>
+  <script src="site.js?v=28"></script>
+  <script src="bigtraders.js?v=28" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
-  <script src="visits.js?v=27" defer></script>
-  <script src="push.js?v=27" defer></script>
-  <script src="daily.js?v=27" defer></script>
-  <script src="analyzer.js?v=27" defer></script>
-  <script src="supabase-client.js?v=27" defer></script>
+  <script src="visits.js?v=28" defer></script>
+  <script src="push.js?v=28" defer></script>
+  <script src="daily.js?v=28" defer></script>
+  <script src="analyzer.js?v=28" defer></script>
+  <script src="supabase-client.js?v=28" defer></script>
 </body>
 </html>

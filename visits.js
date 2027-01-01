@@ -4,7 +4,7 @@
   const $ = (id) => document.getElementById(id), ID = 'taurus-visitor', ADMIN = 'taurus-admin-browser', solo = document.body.classList.contains('solo');
   const keep = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* this visit only */ } } };
   let id = keep.get(ID); if (!/^[0-9a-f-]{36}$/.test(id || '')) { id = crypto.randomUUID?.() || '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)); keep.set(ID, id); }
-  const device = navigator.userAgent.includes('TaurusApp') ? 'app' : /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'phone' : 'computer';
+  const device = navigator.userAgent.includes('TaurusApp') || navigator.standalone === true || matchMedia('(display-mode: standalone)').matches ? 'app' : /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'phone' : 'computer';
   const SOURCES = { google: /(^|\.)google\./, youtube: /(^|\.)(youtube\.com|youtu\.be)$/, whatsapp: /(^|\.)(whatsapp\.com|wa\.me)$/, facebook: /(^|\.)(facebook\.com|fb\.com)$/, instagram: /(^|\.)instagram\.com$/, tiktok: /(^|\.)tiktok\.com$/, x: /(^|\.)(x\.com|twitter\.com|t\.co)$/, telegram: /(^|\.)(telegram\.org|t\.me)$/ };
   let from = 'direct'; try { const h = new URL(document.referrer).hostname; if (h !== location.hostname) from = Object.keys(SOURCES).find((k) => SOURCES[k].test(h)) || 'other'; } catch { /* no referrer: typed, an app or a private link */ }
   let client = null, admin = false, ready = false, page = '', last = '';

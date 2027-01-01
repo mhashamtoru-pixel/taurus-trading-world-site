@@ -1,9 +1,9 @@
-// Sends the waiting phone notifications through Firebase. Name this function: push
+// Sends the waiting phone notifications: to the Android app through Firebase, to iPhones and browsers directly. Name this function: push
 // It needs one secret, FIREBASE_SERVICE_ACCOUNT: the whole JSON file from Firebase > Project settings > Service accounts.
 // That file is a password. It belongs only in Supabase secrets, never in the website, this repository or a chat.
 // Anyone may call this: it takes no input and only sends what the database has already put in the queue (20270108_push.sql).
 const reply = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
-type Job = { kind: string; title: string; body: string; phones: [string, 'en' | 'ur'][] };
+type Job = { kind: string; title: string; body: string; phones: [string, 'en' | 'ur', string | null, string | null][] };
 
 // kind: [page it opens, English title, English text, Urdu title, Urdu text]. {t} is the title of the post and {b} its text.
 const TEXTS: Record<string, [string, string, string, string, string]> = {
@@ -34,6 +34,33 @@ async function accessToken(account: { client_email: string; private_key: string 
   return pass.value;
 }
 
+// ---- iPhone and browsers (Web Push, RFC 8291 and 8292) ----
+const from64 = (s: string) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+const join = (...parts: Uint8Array[]) => { const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0)); let at = 0; for (const p of parts) { out.set(p, at); at += p.length; } return out; };
+const words = (s: string) => new TextEncoder().encode(s);
+async function hkdf(salt: Uint8Array, key: Uint8Array, info: Uint8Array, size: number) {
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info }, await crypto.subtle.importKey('raw', key, 'HKDF', false, ['deriveBits']), size * 8));
+}
+async function lock(text: string, p256dh: string, auth: string) {
+  const phone = from64(p256dh), pair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']) as CryptoKeyPair;
+  const mine = new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey)), salt = crypto.getRandomValues(new Uint8Array(16));
+  const shared = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: await crypto.subtle.importKey('raw', phone, { name: 'ECDH', namedCurve: 'P-256' }, false, []) }, pair.privateKey, 256));
+  const base = await hkdf(from64(auth), shared, join(words('WebPush: info\0'), phone, mine), 32);
+  const key = await crypto.subtle.importKey('raw', await hkdf(salt, base, words('Content-Encoding: aes128gcm\0'), 16), 'AES-GCM', false, ['encrypt']);
+  const sealed = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: await hkdf(salt, base, words('Content-Encoding: nonce\0'), 12) }, key, join(words(text), new Uint8Array([2]))));
+  return join(salt, new Uint8Array([0, 0, 16, 0, mine.length]), mine, sealed);
+}
+type Keys = { public: string; private: JsonWebKey };
+async function newKeys(): Promise<Keys> {
+  const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign']) as CryptoKeyPair;
+  return { public: url64(new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey))), private: await crypto.subtle.exportKey('jwk', pair.privateKey) };
+}
+async function proof(endpoint: string, keys: Keys) {
+  const claim = `${url64(JSON.stringify({ typ: 'JWT', alg: 'ES256' }))}.${url64(JSON.stringify({ aud: new URL(endpoint).origin, exp: Math.floor(Date.now() / 1000) + 43200, sub: 'https://taurustradingworld.github.io/' }))}`;
+  const key = await crypto.subtle.importKey('jwk', keys.private, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  return `vapid t=${claim}.${url64(new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, words(claim))))}, k=${keys.public}`;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method !== 'POST') return reply(405, { error: 'method' });
   const site = Deno.env.get('SUPABASE_URL');
@@ -46,19 +73,25 @@ Deno.serve(async (req: Request) => {
   const rpc = (name: string, body: unknown) => fetch(`${site}/rest/v1/rpc/${name}`, { method: 'POST', headers, body: JSON.stringify(body), signal: AbortSignal.timeout(15000) });
   try {
     const google = await accessToken(account); // before taking anything from the queue
+    const call = async (name: string, body: unknown) => { const k = await rpc(name, body); if (!k.ok) throw new Error(`${name} ${k.status} ${(await k.text()).slice(0, 200)}`); return k.json(); };
+    let keys: Keys | null = await call('ttw_push_keys', { p_public: null, p_private: null });
+    if (!keys) { const made = await newKeys(); keys = await call('ttw_push_keys', { p_public: made.public, p_private: made.private }) as Keys; }
     const r = await rpc('ttw_push_claim', {}); if (!r.ok) throw new Error(`claim ${r.status} ${(await r.text()).slice(0, 200)}`);
     const jobs: Job[] = await r.json(), gone: string[] = []; let sent = 0, failed = 0;
-    const work = jobs.flatMap((job) => TEXTS[job.kind] ? job.phones.map(([token, lang]) => ({ job, token, lang })) : []);
-    const one = async ({ job, token, lang }: (typeof work)[number]) => {
+    const work = jobs.flatMap((job) => TEXTS[job.kind] ? job.phones.map(([token, lang, p256dh, auth]) => ({ job, token, lang, p256dh, auth })) : []);
+    const one = async ({ job, token, lang, p256dh, auth }: (typeof work)[number]) => {
       const [page, ...t] = TEXTS[job.kind], fill = (s: string) => s.replace(/\{([tb])\}/g, (_, k) => k === 't' ? job.title : job.body).slice(0, 240);
+      const title = fill(lang === 'ur' ? t[2] : t[0]), body = fill(lang === 'ur' ? t[3] : t[1]);
       try {
-        const f = await fetch(`https://fcm.googleapis.com/v1/projects/${account.project_id}/messages:send`, {
-          method: 'POST', signal: AbortSignal.timeout(15000), headers: { Authorization: `Bearer ${google}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: { token, notification: { title: fill(lang === 'ur' ? t[2] : t[0]), body: fill(lang === 'ur' ? t[3] : t[1]) }, data: { page }, android: { priority: 'HIGH', ttl: '86400s', notification: { channel_id: 'updates' } } } })
-        });
+        const f = p256dh && auth
+          ? await fetch(token, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(15000), headers: { Authorization: await proof(token, keys!), 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '86400', Urgency: 'high' }, body: await lock(JSON.stringify({ title, body, page }), p256dh, auth) })
+          : await fetch(`https://fcm.googleapis.com/v1/projects/${account.project_id}/messages:send`, {
+            method: 'POST', signal: AbortSignal.timeout(15000), headers: { Authorization: `Bearer ${google}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: { token, notification: { title, body }, data: { page }, android: { priority: 'HIGH', ttl: '86400s', notification: { channel_id: 'updates' } } } })
+          });
         if (f.ok) { sent++; await f.body?.cancel(); return; }
         const why = await f.text(); failed++;
-        if (f.status === 404 || why.includes('UNREGISTERED')) gone.push(token); else console.error('fcm', f.status, why.slice(0, 300));
+        if (f.status === 404 || f.status === 410 || why.includes('UNREGISTERED')) gone.push(token); else console.error(p256dh ? 'web push' : 'fcm', f.status, why.slice(0, 300));
       } catch (e) { failed++; console.error('fcm', String(e).slice(0, 200)); }
     };
     await Promise.all(Array.from({ length: 40 }, async () => { for (let w = work.shift(); w; w = work.shift()) await one(w); }));

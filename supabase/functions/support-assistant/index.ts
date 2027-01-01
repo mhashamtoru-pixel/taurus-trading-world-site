@@ -14,7 +14,7 @@ ALREADY HAS AN ACCOUNT UNDER ANOTHER PARTNER: the steps are on "Join VIP" under 
 VIP PRICE: Taurus asks for no VIP fee; VIP comes with a trading account opened through the Taurus link. Taurus may earn a commission from the broker.
 APPROVAL TIME: checked by hand by the team; there is no fixed time. Only the team can approve.
 ACCOUNT: "Create account" on the sign-in screen needs an email and a password of at least 8 characters, then the link in the confirmation email must be opened (check spam). Forgotten password: type the email on the sign-in screen and press "Reset password".
-APP: Android only, 7.0 or newer. Menu > "Get the app" > download, open the file, allow the browser to install apps if asked, press Install. Install it only from this site. There is no iPhone app; the website works in the iPhone browser.
+APP: Android 7.0 or newer: Menu > "Get the app" > download, open the file, allow the browser to install apps if asked, press Install. Install it only from this site. iPhone (iOS 16.4 or newer), free and without the App Store: open the site in Safari, Share > Add to Home Screen > Add, open Taurus from its icon, sign in there once, then "Turn on notifications". The steps are on "Get the app".
 LANGUAGE: the button at the top of the site switches between English and Urdu.
 BROKER MATTERS: deposits, withdrawals, verification, login to the broker and bonuses are handled only by the broker's own support, not by Taurus.
 RISK: trading forex, gold and crypto with leverage is high risk and the whole deposit can be lost. Signals can lose. Nothing is guaranteed.
