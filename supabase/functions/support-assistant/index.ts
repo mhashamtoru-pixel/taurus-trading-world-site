@@ -52,7 +52,14 @@ Deno.serve(async (req: Request) => {
     const who = await fetch(`${site}/auth/v1/user`, { headers: { apikey: req.headers.get('apikey') ?? '', Authorization: authorization }, signal: AbortSignal.timeout(10000) });
     const member = who.ok ? String((await who.json()).id ?? '') : '';
     if (!member) return reply(401, { error: 'sign_in' });
-    const context: { upto: number; vip: boolean; request: string | null; history: { me: boolean; text: string }[] } | null = await rpc('ttw_ai_context', { p_member: member });
+    // The admin can try a question with {"test": "..."}. Nothing is saved.
+    const input = await req.text().then((t) => t.length < 5000 ? JSON.parse(t) : {}).catch(() => ({}));
+    const test = typeof input?.test === 'string' ? input.test.trim().slice(0, 600) : '';
+    if (test) {
+      const me = await fetch(`${site}/rest/v1/profiles?select=is_admin&user_id=eq.${member}`, { headers, signal: AbortSignal.timeout(10000) });
+      if (!me.ok || (await me.json())[0]?.is_admin !== true) return reply(403, { error: 'admins' });
+    }
+    const context: { upto: number; vip: boolean; request: string | null; history: { me: boolean; text: string }[] } | null = test ? { upto: 0, vip: false, request: null, history: [{ me: true, text: test }] } : await rpc('ttw_ai_context', { p_member: member });
     if (!context) return reply(200, { quiet: true });
     if (!await rpc('ttw_ai_take', { p_who: member, p_guest: false })) return reply(429, { error: 'limit' });
 
@@ -91,7 +98,7 @@ Rules:
     }
     if (!out) return reply(502, { error: status === 429 ? 'busy' : 'ai_failed' });
     const answer = String(out.answer).trim().slice(0, 1500), team = out.team === true;
-    if (!await rpc('ttw_ai_save', { p_member: member, p_upto: context.upto, p_body: answer, p_handoff: team })) return reply(200, { quiet: true });
+    if (!test && !await rpc('ttw_ai_save', { p_member: member, p_upto: context.upto, p_body: answer, p_handoff: team })) return reply(200, { quiet: true });
     return reply(200, { answer, team });
   } catch (e) {
     console.error('support-assistant', String(e).slice(0, 300)); return reply(502, { error: 'ai_failed' });
