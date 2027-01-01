@@ -86,10 +86,12 @@ Rules:
     let out: { answer?: unknown; team?: unknown } | null = null, status = 0;
     for (const model of MODELS) {
       try {
-        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        const ask = (shape: unknown) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
           method: 'POST', signal: AbortSignal.timeout(20000), headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ systemInstruction: { parts: [{ text: `${system}\nReply with JSON only: {"answer": "...", "team": true or false}` }] }, contents, generationConfig: { responseFormat: { text: { mimeType: 'application/json', schema } } } })
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: `${system}\nReply with JSON only: {"answer": "...", "team": true or false}` }] }, contents, generationConfig: shape })
         });
+        let r = await ask({ responseMimeType: 'application/json', responseJsonSchema: schema });
+        if (r.status === 400) { console.error('gemini shape refused', model, (await r.text()).slice(0, 300)); r = await ask({}); }
         status = r.status;
         if (!r.ok) { console.error('gemini', model, r.status, (await r.text()).slice(0, 300)); continue; }
         const text = ((await r.json()).candidates?.[0]?.content?.parts ?? []).filter((p: { thought?: boolean }) => !p.thought).map((p: { text?: string }) => p.text ?? '').join('');

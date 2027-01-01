@@ -56,7 +56,7 @@ Write summary, why, watch and doubt in ${urdu ? 'simple Urdu, in Urdu script, ke
     method: 'POST', signal: AbortSignal.timeout(60000), headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       contents: [{ role: 'user', parts: [{ inlineData: { mimeType: 'image/jpeg', data: image } }, { text: structured ? prompt : `${prompt}\nSchema: ${JSON.stringify(schema)}` }] }],
-      ...(structured ? { generationConfig: { responseFormat: { text: { mimeType: 'application/json', schema } } } } : {})
+      ...(structured ? { generationConfig: { responseMimeType: 'application/json', responseJsonSchema: schema } } : {})
     })
   });
   try {
