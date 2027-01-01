@@ -568,7 +568,7 @@
     ['I forgot my password', 'Press Sign in, type your email and press Reset password. We send you a link. Check your spam folder too.']
   ];
   const FIXED = ['I want to talk to the TTW Team.', 'The TTW Team has your conversation now. They will reply here.']; // saved in English, shown in the reader's language
-  let thread = null, chatRun = 0, guestTalk = [], waiting = false;
+  let thread = null, chatRun = 0;
   const bubble = (text, kind = '', label = '') => { const el = node('div', text, `bubble${kind}`); el.dir = / auto/.test(kind) ? document.documentElement.dir || 'ltr' : (text.match(/[\u0600-\u06FF]/g) ?? []).length * 2 > (text.match(/[A-Za-z\u0900-\u097F]/g) ?? []).length ? 'rtl' : 'ltr'; if (label) el.append(node('small', label)); return el; };
   function readyQuestions() {
     const box = node('div', '', 'chat-asks'); box.append(node('p', 'Quick answers', 'muted'));
@@ -581,13 +581,6 @@
     return r.json();
   }
   const showTyping = () => { const t = bubble('Writing an answer…', ' typing auto'); $('chat-body').append(t); $('chat-body').scrollTop = $('chat-body').scrollHeight; return t; };
-  async function guestAsk(text) {
-    const talk = guestTalk; talk.push({ me: true, text }); $('chat-text').value = ''; $('chat-body').append(bubble(text, ' mine')); const typing = showTyping(); waiting = true;
-    let out = {}; try { out = await askAssistant({ history: talk.slice(-8) }); } catch { /* handled below */ }
-    waiting = false; typing.remove(); if (talk !== guestTalk || profile) return;
-    if (out.answer) { talk.push({ me: false, text: out.answer }); $('chat-body').append(bubble(out.answer, '', 'AI assistant')); } else { talk.pop(); $('chat-text').value = text; $('chat-body').append(node('p', out.error === 'limit' ? 'That is all the AI can answer for now. Use the quick answers, or sign in to message the TTW Team.' : 'The AI did not answer. Try again, or sign in to message the TTW Team.', 'muted')); }
-    $('chat-body').scrollTop = $('chat-body').scrollHeight;
-  }
   $('chat-team').addEventListener('click', async () => {
     const b = $('chat-team'); b.disabled = true; const { error } = await client.rpc('ttw_ask_team', { p_body: FIXED[0] }); b.disabled = false;
     say('chat-note', error ? chatProblem(error) : ''); if (!error) { await refreshChat(); $('chat-body').scrollTop = $('chat-body').scrollHeight; }
@@ -603,8 +596,8 @@
     if (!profile) {
       badge(0); if (!chatOpen()) return;
       const go = node('button', 'Sign in or create an account', 'primary'); go.type = 'button'; go.addEventListener('click', () => { toggleChat(false); openAuth(); });
-      $('chat-form').hidden = $('chat-ai').hidden = !assistant; $('chat-team').hidden = true; $('chat-back').hidden = true; say('chat-title', 'TTW Team'); if (waiting) return;
-      body.replaceChildren(readyQuestions(), node('p', 'Sign in to message the TTW Team. Only you and the team can read it.', 'muted'), go, ...guestTalk.map((m) => m.me ? bubble(m.text, ' mine') : bubble(m.text, '', 'AI assistant'))); return;
+      $('chat-form').hidden = $('chat-ai').hidden = $('chat-team').hidden = true; $('chat-back').hidden = true; say('chat-title', 'TTW Team');
+      body.replaceChildren(readyQuestions(), node('p', 'Sign in to message the TTW Team. Only you and the team can read it.', 'muted'), go); return;
     }
     const me = profile.is_admin ? thread?.id : currentUser.id;
     $('chat-ai').hidden = $('chat-team').hidden = !assistant || profile.is_admin;
@@ -637,15 +630,14 @@
     if (unread) { await client.rpc('mark_messages_read', { p_member: me }); if (profile?.is_admin && !stale()) refreshChat(); }
   }
   function toggleChat(open) { $('chat').hidden = !open; $('chat-button').setAttribute('aria-expanded', String(open)); say('chat-note', ''); delete $('chat-body').dataset.last; if (open) refreshChat().then(() => { if (!$('chat-form').hidden) $('chat-text').focus(); }); else $('chat-button').focus(); }
-  function resetChat() { thread = null; guestTalk = []; $('chat-body').replaceChildren(); delete $('chat-body').dataset.last; $('chat-text').value = ''; return refreshChat(); }
+  function resetChat() { thread = null; $('chat-body').replaceChildren(); delete $('chat-body').dataset.last; $('chat-text').value = ''; return refreshChat(); }
   $('chat-button').addEventListener('click', () => toggleChat(!chatOpen()));
   $('chat-close').addEventListener('click', () => toggleChat(false));
   $('chat-back').addEventListener('click', () => { thread = null; $('chat-body').replaceChildren(); say('chat-note', ''); refreshChat(); });
   $('chat').addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleChat(false); });
   $('chat-text').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(hover:hover)').matches) { e.preventDefault(); $('chat-form').requestSubmit(); } });
   $('chat-form').addEventListener('submit', async (event) => {
-    event.preventDefault(); const body = $('chat-text').value.trim(), button = event.target.querySelector('button'); if (!body || waiting) return;
-    if (!profile) { if (assistant && !currentUser) { button.disabled = true; await guestAsk(body.slice(0, 600)); button.disabled = false; } return; }
+    event.preventDefault(); const body = $('chat-text').value.trim(), button = event.target.querySelector('button'); if (!body || !profile) return;
     button.disabled = true;
     const { error } = await client.from('support_messages').insert({ member_id: profile.is_admin ? thread.id : currentUser.id, from_admin: profile.is_admin, body });
     button.disabled = false; say('chat-note', error ? chatProblem(error) : ''); if (error) return;

@@ -265,8 +265,6 @@ The TTW Team has your conversation now. They will reply here.|آپ کی بات �
 The TTW Team has your message and will reply here.|آپ کا میسج TTW ٹیم کے پاس ہے، وہ یہیں جواب دیں گے۔
 Google's AI answers first and can be wrong. Do not send passwords or private details.|پہلے Google کا AI جواب دیتا ہے اور غلط ہو سکتا ہے۔ پاس ورڈ یا ذاتی معلومات نہ بھیجیں۔
 Ask about VIP, your account or the app. An AI assistant answers first, and the TTW Team takes over when it cannot help.|VIP، اپنے اکاؤنٹ یا ایپ کے بارے میں پوچھیں۔ پہلے AI مددگار جواب دیتا ہے، اور جہاں وہ مدد نہ کر سکے وہاں TTW ٹیم جواب دیتی ہے۔
-That is all the AI can answer for now. Use the quick answers, or sign in to message the TTW Team.|ابھی AI مزید جواب نہیں دے سکتا۔ فوری جواب دیکھیں، یا سائن اِن کر کے TTW ٹیم کو میسج کریں۔
-The AI did not answer. Try again, or sign in to message the TTW Team.|AI نے جواب نہیں دیا۔ دوبارہ کوشش کریں، یا سائن اِن کر کے TTW ٹیم کو میسج کریں۔
 How do I get VIP?|VIP کیسے ملے گا؟
 Open a trading account with a listed broker through the Taurus link, create an account here, then send your trading account number on the Join VIP page. The team checks it and unlocks VIP.|Taurus کے لنک سے کسی درج بروکر پر ٹریڈنگ اکاؤنٹ کھولیں، یہاں اکاؤنٹ بنائیں، پھر "VIP بنیں" صفحے پر اپنا ٹریڈنگ اکاؤنٹ نمبر بھیجیں۔ ٹیم دیکھ کر VIP کھول دیتی ہے۔
 Do I have to pay for VIP?|کیا VIP کے پیسے لگتے ہیں؟

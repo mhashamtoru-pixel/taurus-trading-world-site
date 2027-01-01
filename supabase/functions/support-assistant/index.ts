@@ -1,5 +1,5 @@
 // Answers questions about the site in the message box. Name this function: support-assistant
-// Turn OFF "Verify JWT" for it: guests may ask too, and the function checks a member's sign-in itself.
+// Leave "Verify JWT" ON. Only signed-in members may ask, and the function checks the sign-in itself as well.
 // It needs one secret, GEMINI_API_KEY, from https://aistudio.google.com/apikey. Never put that key in the website.
 // Limits and saved messages are handled by supabase/migrations/20270107_support_ai.sql.
 const ORIGINS = ['https://taurustradingworld.github.io', 'https://mhashamtoru-pixel.github.io', 'https://taurustradingworld.pages.dev'];
@@ -35,9 +35,6 @@ Deno.serve(async (req: Request) => {
   let secret = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
   try { secret = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}').default ?? secret; } catch { /* the older key is used */ }
   if (!key || !secret || !site) return reply(503, { error: 'not_ready' });
-  let raw = ''; try { raw = await req.text(); } catch { /* empty */ }
-  if (raw.length > 20000) return reply(413, { error: 'too_big' });
-  let input: Record<string, unknown>; try { input = JSON.parse(raw) ?? {}; } catch { return reply(400, { error: 'bad_request' }); }
 
   const headers: Record<string, string> = { apikey: secret, 'Content-Type': 'application/json' };
   if (!secret.startsWith('sb_')) headers.Authorization = `Bearer ${secret}`; // the newer keys are not tokens
@@ -48,37 +45,26 @@ Deno.serve(async (req: Request) => {
   };
 
   try {
-    // A member is known from their sign-in. Their messages come from the database, a guest's from the page.
-    const authorization = req.headers.get('Authorization'); let member = '', context: { upto: number; vip: boolean; request: string | null; history: { me: boolean; text: string }[] } | null = null, history: { me: boolean; text: string }[];
-    if (authorization) {
-      const who = await fetch(`${site}/auth/v1/user`, { headers: { apikey: req.headers.get('apikey') ?? '', Authorization: authorization }, signal: AbortSignal.timeout(10000) });
-      if (!who.ok) return reply(401, { error: 'sign_in' });
-      member = (await who.json()).id;
-      context = await rpc('ttw_ai_context', { p_member: member });
-      if (!context) return reply(200, { quiet: true });
-      history = context.history;
-    } else {
-      history = (Array.isArray(input.history) ? input.history : []).slice(-8).map((m) => ({ me: m?.me === true, text: String(m?.text ?? '').slice(0, 600) })).filter((m) => m.text.trim());
-      if (!history.length || !history.at(-1)!.me) return reply(400, { error: 'bad_request' });
-    }
-    let who = member;
-    if (!member) { // a code that changes every day, so the address itself is never kept
-      const ip = req.headers.get('cf-connecting-ip') ?? (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim();
-      const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${ip}|${new Date().toISOString().slice(0, 10)}|${secret}`));
-      who = 'g:' + [...new Uint8Array(hash)].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('');
-    }
-    if (!await rpc('ttw_ai_take', { p_who: who, p_guest: !member })) return reply(429, { error: 'limit' });
+    // The messages come from the database, never from the page.
+    const authorization = req.headers.get('Authorization') ?? '';
+    if (!authorization) return reply(401, { error: 'sign_in' });
+    const who = await fetch(`${site}/auth/v1/user`, { headers: { apikey: req.headers.get('apikey') ?? '', Authorization: authorization }, signal: AbortSignal.timeout(10000) });
+    const member = who.ok ? String((await who.json()).id ?? '') : '';
+    if (!member) return reply(401, { error: 'sign_in' });
+    const context: { upto: number; vip: boolean; request: string | null; history: { me: boolean; text: string }[] } | null = await rpc('ttw_ai_context', { p_member: member });
+    if (!context) return reply(200, { quiet: true });
+    if (!await rpc('ttw_ai_take', { p_who: member, p_guest: false })) return reply(429, { error: 'limit' });
 
     const brokers = await fetch(`${site}/rest/v1/brokers?select=name,referral_url,partner_code&is_active=eq.true&order=id`, { headers, signal: AbortSignal.timeout(10000) }).then((r) => r.ok ? r.json() : []).catch(() => []);
     const system = `You are the AI assistant in the message box of Taurus Trading World. Answer questions about the site using only the facts below.
 ${FACTS}
 BROKERS LISTED NOW: ${brokers.map((b: { name: string; referral_url: string; partner_code: string }) => `${b.name}${b.referral_url ? `, link ${b.referral_url}` : ''}${b.partner_code ? `, partner code ${b.partner_code}` : ''}`).join('; ') || 'see the Join VIP page'}.
-THE PERSON: ${member ? `signed in, VIP is ${context!.vip ? 'on' : 'off'}, latest VIP request: ${context!.request ?? 'none sent'}.` : 'a guest who is not signed in.'}
+THE PERSON: signed in, VIP is ${context.vip ? 'on' : 'off'}, latest VIP request: ${context.request ?? 'none sent'}.
 
 Rules:
 - Reply in the language and script of the person's last message: Urdu script, Roman Urdu, Hindi or English. Simple, warm, short: two to four sentences, or short numbered steps. Plain text, no markdown.
 - If the facts do not answer it, do not guess. Say you are not sure and set "team" to true. Also set "team" to true for a complaint, a payment or account problem, a VIP request that is waiting or rejected, or when they ask for a person.
-- ${member ? 'When "team" is true, tell them the TTW Team will reply in this same chat. Never promise a time.' : 'When "team" is true, tell them to sign in and message the TTW Team here, because the team can only reply to members.'}
+- When "team" is true, tell them the TTW Team will reply in this same chat. Never promise a time.
 - Never tell anyone to buy or sell, never give a price target or a prediction, and never say profit is certain. You cannot approve VIP or change an account.
 - Never ask for a password, a card number or a code. If someone sends one, tell them to change it and not to share it.
 - If asked, say plainly that you are an AI.
@@ -86,7 +72,7 @@ Rules:
     // Long numbers and emails are taken out before anything goes to Google.
     const hide = (t: string) => t.replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '[email]').replace(/\d(?:[ -]?\d){5,}/g, '[number]');
     const contents: { role: string; parts: { text: string }[] }[] = [];
-    for (const m of history) { const role = m.me ? 'user' : 'model', last = contents.at(-1); if (last?.role === role) last.parts.push({ text: hide(m.text) }); else if (contents.length || m.me) contents.push({ role, parts: [{ text: hide(m.text) }] }); }
+    for (const m of context.history) { const role = m.me ? 'user' : 'model', last = contents.at(-1); if (last?.role === role) last.parts.push({ text: hide(m.text) }); else if (contents.length || m.me) contents.push({ role, parts: [{ text: hide(m.text) }] }); }
 
     let out: { answer?: unknown; team?: unknown } | null = null, status = 0;
     for (const model of MODELS) {
@@ -104,7 +90,7 @@ Rules:
     }
     if (!out) return reply(502, { error: status === 429 ? 'busy' : 'ai_failed' });
     const answer = String(out.answer).trim().slice(0, 1500), team = out.team === true;
-    if (member && !await rpc('ttw_ai_save', { p_member: member, p_upto: context!.upto, p_body: answer, p_handoff: team })) return reply(200, { quiet: true });
+    if (!await rpc('ttw_ai_save', { p_member: member, p_upto: context.upto, p_body: answer, p_handoff: team })) return reply(200, { quiet: true });
     return reply(200, { answer, team });
   } catch (e) {
     console.error('support-assistant', String(e).slice(0, 300)); return reply(502, { error: 'ai_failed' });
