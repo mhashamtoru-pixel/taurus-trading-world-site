@@ -115,6 +115,7 @@ table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px;font-va
 th,td{text-align:start;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}
 .empty{color:var(--muted);padding:10px 0;margin:0}
 .steps{margin:12px 0;padding-inline-start:22px}.steps li{margin:7px 0;padding-inline-start:4px}.steps li::marker{color:var(--link);font-weight:800}
+#switch-partner h3{margin:20px 0 0}.copy-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}.copy-row[hidden]{display:none}.copy-row code{padding:9px 12px;border-radius:10px;background:var(--well);overflow-wrap:anywhere;user-select:all}
 .broker{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-radius:16px;padding:17px 20px;margin-top:14px;background:var(--well)}.broker h3{font-size:23px;font-weight:800}.broker p{margin:3px 0 0}
 .post{padding:12px 0 0;margin-top:12px;border-top:1px solid var(--line)}.post h3{font-size:17px}.post p{margin:4px 0 0;white-space:pre-wrap}
 .request,.upload-card{border-radius:16px;padding:17px;margin-top:14px;background:var(--well)}

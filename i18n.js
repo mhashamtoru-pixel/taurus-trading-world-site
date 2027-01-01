@@ -267,6 +267,20 @@ Google's AI answers first and can be wrong. Do not send passwords or private det
 Ask about VIP, your account or the app. An AI assistant answers first, and the TTW Team takes over when it cannot help.|VIP، اپنے اکاؤنٹ یا ایپ کے بارے میں پوچھیں۔ پہلے AI مددگار جواب دیتا ہے، اور جہاں وہ مدد نہ کر سکے وہاں TTW ٹیم جواب دیتی ہے۔
 How do I get VIP?|VIP کیسے ملے گا؟
 Open a trading account with a listed broker through the Taurus link, create an account here, then send your trading account number on the Join VIP page. The team checks it and unlocks VIP.|Taurus کے لنک سے کسی درج بروکر پر ٹریڈنگ اکاؤنٹ کھولیں، یہاں اکاؤنٹ بنائیں، پھر "VIP بنیں" صفحے پر اپنا ٹریڈنگ اکاؤنٹ نمبر بھیجیں۔ ٹیم دیکھ کر VIP کھول دیتی ہے۔
+My account is under another partner|میرا اکاؤنٹ کسی اور کے ریفرل میں ہے
+With Exness you can ask to change partner and then open a new account. XM does not move an existing account. The steps are on the Join VIP page, under "Already have an Exness or XM account?"|Exness میں آپ پارٹنر بدلنے کی درخواست دے کر نیا اکاؤنٹ کھول سکتے ہیں۔ XM پرانا اکاؤنٹ منتقل نہیں کرتا۔ پورا طریقہ "VIP بنیں" صفحے پر "پہلے سے Exness یا XM اکاؤنٹ ہے؟" کے نیچے لکھا ہے۔
+Already have an Exness or XM account?|پہلے سے Exness یا XM اکاؤنٹ ہے؟
+If you opened it through someone else, it is under their referral, so we cannot see it. This is how to move.|اگر آپ نے وہ کسی اور کے ذریعے کھولا تھا تو وہ ان کے ریفرل میں ہے، اس لیے ہمیں نظر نہیں آتا۔ ہماری طرف آنے کا طریقہ یہ ہے۔
+Sign in to your Exness Personal Area, open the support chat and type:|اپنے Exness Personal Area میں لاگ اِن کریں، سپورٹ چیٹ کھولیں اور لکھیں:
+Open the form the chat gives you. Choose the reason that fits you, such as Trading signals, and paste our link as the new partner:|چیٹ جو فارم دے اسے کھولیں۔ جو وجہ آپ پر ٹھیک بیٹھے وہ چنیں، جیسے Trading signals، اور نئے پارٹنر کی جگہ ہمارا یہ لنک ڈالیں:
+Copy link|لنک کاپی کریں
+Copied|کاپی ہو گیا
+Press and hold to copy|دبا کر رکھیں اور کاپی کریں
+Send the form. Exness usually answers by email in about three working days. Exness decides, and it can say no.|فارم بھیج دیں۔ Exness عموماً تین کام کے دنوں میں ای میل سے جواب دیتا ہے۔ فیصلہ Exness کا ہے، اور وہ انکار بھی کر سکتا ہے۔
+After it is approved, open a new trading account in the same Personal Area. Your old accounts stay with the old partner.|منظوری کے بعد اسی Personal Area میں نیا ٹریڈنگ اکاؤنٹ کھولیں۔ پرانے اکاؤنٹ پرانے پارٹنر کے پاس ہی رہتے ہیں۔
+Send us the number of the new account below.|نئے اکاؤنٹ کا نمبر نیچے ہمیں بھیج دیں۔
+You can move your balance to the new account with an internal transfer. If your old partner pays you cashback, it will not cover the new account. The names in the form can change.|آپ اپنی رقم internal transfer سے نئے اکاؤنٹ میں لا سکتے ہیں۔ اگر پرانا پارٹنر آپ کو کیش بیک دیتا ہے تو وہ نئے اکاؤنٹ پر نہیں ملے گا۔ فارم میں لکھے نام بدل بھی سکتے ہیں۔
+XM does not move an existing trading account to another partner, and our XM link is for people who are new to XM. Please do not make a second XM profile to get around this. Message us first, or use Exness.|XM پرانے ٹریڈنگ اکاؤنٹ کو دوسرے پارٹنر کے پاس منتقل نہیں کرتا، اور ہمارا XM لنک صرف ان لوگوں کے لیے ہے جو XM پر نئے ہیں۔ اس کے لیے XM پر دوسری پروفائل نہ بنائیں۔ پہلے ہمیں میسج کریں، یا Exness استعمال کریں۔
 Do I have to pay for VIP?|کیا VIP کے پیسے لگتے ہیں؟
 Taurus asks for no VIP fee. VIP comes with a trading account opened through our link, and Taurus may earn a commission from the broker.|Taurus کوئی VIP فیس نہیں لیتا۔ VIP ہمارے لنک سے کھولے گئے ٹریڈنگ اکاؤنٹ کے ساتھ ملتا ہے، اور Taurus کو بروکر سے کمیشن مل سکتا ہے۔
 When will my VIP be approved?|میرا VIP کب منظور ہوگا؟

@@ -308,6 +308,7 @@
 
   function renderBrokers() {
     const open = brokers.filter((b) => b.is_active);
+    const exness = safeUrl(brokers.find((b) => b.is_active && /exness/i.test(b.name))?.referral_url ?? ''); $('switch-row').hidden = !exness; $('switch-link').textContent = exness || '';
     const host = $('broker-list'); host.replaceChildren();
     if (!open.length) host.append(node('p', 'Broker links are being added. Please check back soon.', 'empty'));
     for (const b of open) {
@@ -561,6 +562,7 @@
   let assistant = ASSISTANT_READY; try { if (localStorage.getItem('taurus-assistant-test') === '1') assistant = true; } catch { /* not testing */ }
   const READY_ANSWERS = [
     ['How do I get VIP?', 'Open a trading account with a listed broker through the Taurus link, create an account here, then send your trading account number on the Join VIP page. The team checks it and unlocks VIP.'],
+    ['My account is under another partner', 'With Exness you can ask to change partner and then open a new account. XM does not move an existing account. The steps are on the Join VIP page, under "Already have an Exness or XM account?"'],
     ['Do I have to pay for VIP?', 'Taurus asks for no VIP fee. VIP comes with a trading account opened through our link, and Taurus may earn a commission from the broker.'],
     ['When will my VIP be approved?', 'The team checks each account number by hand, so there is no fixed time. Your status shows on the Join VIP page.'],
     ['Is profit certain with signals?', 'No. Signals can lose, and trading with leverage can lose your whole deposit. Every recorded result, wins and losses, is in the signal report.'],
@@ -581,6 +583,7 @@
     return r.json();
   }
   const showTyping = () => { const t = bubble('Writing an answer…', ' typing auto'); $('chat-body').append(t); $('chat-body').scrollTop = $('chat-body').scrollHeight; return t; };
+  $('switch-copy').addEventListener('click', async () => { const b = $('switch-copy'); try { await navigator.clipboard.writeText($('switch-link').textContent); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren($('switch-link')); b.textContent = 'Press and hold to copy'; } setTimeout(() => { b.textContent = 'Copy link'; }, 2500); });
   $('chat-team').addEventListener('click', async () => {
     const b = $('chat-team'); b.disabled = true; const { error } = await client.rpc('ttw_ask_team', { p_body: FIXED[0] }); b.disabled = false;
     say('chat-note', error ? chatProblem(error) : ''); if (!error) { await refreshChat(); $('chat-body').scrollTop = $('chat-body').scrollHeight; }

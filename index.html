@@ -10,7 +10,7 @@
   <link rel="icon" href="taurus-logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Noto+Naskh+Arabic:wght@400..700&display=swap">
-  <link rel="stylesheet" href="site.css?v=23">
+  <link rel="stylesheet" href="site.css?v=24">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('taurus-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
@@ -239,6 +239,18 @@
           <div id="broker-list"><p class="empty">Loading brokers…</p></div>
           <p class="muted">Taurus may earn a commission from the broker when you trade through these links. Leveraged trading can lose all the money you deposit. Check that the broker is allowed to serve your country.</p>
         </div>
+        <div class="panel" id="switch-partner"><h2>Already have an Exness or XM account?</h2>
+          <p class="muted">If you opened it through someone else, it is under their referral, so we cannot see it. This is how to move.</p>
+          <h3>Exness</h3>
+          <ol class="steps"><li>Sign in to your Exness Personal Area, open the support chat and type: <b dir="ltr">change partner</b></li>
+            <li>Open the form the chat gives you. Choose the reason that fits you, such as Trading signals, and paste our link as the new partner:<div class="copy-row" id="switch-row" hidden><code id="switch-link" dir="ltr"></code><button class="secondary" type="button" id="switch-copy">Copy link</button></div></li>
+            <li>Send the form. Exness usually answers by email in about three working days. Exness decides, and it can say no.</li>
+            <li>After it is approved, open a new trading account in the same Personal Area. Your old accounts stay with the old partner.</li>
+            <li>Send us the number of the new account below.</li></ol>
+          <p class="muted">You can move your balance to the new account with an internal transfer. If your old partner pays you cashback, it will not cover the new account. The names in the form can change.</p>
+          <h3>XM</h3>
+          <p>XM does not move an existing trading account to another partner, and our XM link is for people who are new to XM. Please do not make a second XM profile to get around this. Message us first, or use Exness.</p>
+          <button class="secondary" type="button" data-open-page="support">Message the TTW Team</button></div>
         <div class="panel"><h2>What is free and what is VIP</h2><div class="table-wrap"><table class="compare"><thead><tr><th></th><th>Free</th><th>VIP</th></tr></thead><tbody><tr><td>Live charts and market quotes</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>News, calendar, Trump news and Fed watch</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>Trade journal and lot size calculator</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>Gold rate per tola, chart game and weekly poll</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>Trading basics, quiz and certificate</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>Messages to the TTW Team</td><td><b class=up>Yes</b></td><td><b class="up">Yes</b></td></tr><tr><td>VIP signals with entry, stop loss and target</td><td>—</td><td><b class="up">Yes</b></td></tr><tr><td>Signal report with wins and losses</td><td>—</td><td><b class="up">Yes</b></td></tr><tr><td>Challenges</td><td>—</td><td><b class="up">Yes</b></td></tr><tr><td>Learning videos</td><td>—</td><td><b class="up">Yes</b></td></tr><tr><td>Announcements and live session links</td><td>—</td><td><b class="up">Yes</b></td></tr></tbody></table></div><p class="muted">VIP has no monthly fee when you open a trading account through a Taurus link.</p></div>
         <div class="panel"><h2>Send your account number</h2>
           <div id="claim-signin"><p class="muted">Sign in first, so we know which member to unlock.</p><button class="primary" type="button" id="claim-signin-button">Sign in or create an account</button></div>
@@ -417,15 +429,15 @@
       <button type="button" id="menu-button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     </nav>
   </div>
-  <script src="i18n.js?v=23"></script>
-  <script src="journal.js?v=23"></script>
-  <script src="gold.js?v=23"></script>
-  <script src="site.js?v=23"></script>
-  <script src="bigtraders.js?v=23" defer></script>
+  <script src="i18n.js?v=24"></script>
+  <script src="journal.js?v=24"></script>
+  <script src="gold.js?v=24"></script>
+  <script src="site.js?v=24"></script>
+  <script src="bigtraders.js?v=24" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
-  <script src="visits.js?v=23" defer></script>
-  <script src="daily.js?v=23" defer></script>
-  <script src="analyzer.js?v=23" defer></script>
-  <script src="supabase-client.js?v=23" defer></script>
+  <script src="visits.js?v=24" defer></script>
+  <script src="daily.js?v=24" defer></script>
+  <script src="analyzer.js?v=24" defer></script>
+  <script src="supabase-client.js?v=24" defer></script>
 </body>
 </html>
