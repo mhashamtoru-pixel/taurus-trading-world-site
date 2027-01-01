@@ -74,5 +74,3 @@ Write summary, why, watch and doubt in ${urdu ? 'simple Urdu, in Urdu script, ke
   }
   await rpc('ttw_chart_return'); return reply(502, { error: status === 429 ? 'busy' : 'ai_failed' });
 });
-  }
-});
